@@ -42,12 +42,17 @@ function getSigningSecret() {
 
 const SIGNING_SECRET = getSigningSecret();
 
-function hashSecretServer(secret, salt) {
+function legacySha256Hash(secret, salt) {
   return crypto.createHash('sha256').update(`${String(salt || '')}::${String(secret || '')}`, 'utf8').digest('hex');
 }
 
+function hashSecretServer(secret, salt) {
+  const derived = crypto.scryptSync(String(secret || ''), String(salt || ''), 64, { N: 16384, r: 8, p: 1 }).toString('hex');
+  return `scrypt$${derived}`;
+}
+
 function makeSalt() {
-  return crypto.randomBytes(12).toString('hex');
+  return crypto.randomBytes(16).toString('hex');
 }
 
 function safeEqualHex(a, b) {
@@ -61,16 +66,25 @@ function safeEqualHex(a, b) {
   }
 }
 
+function verifyStoredHash(plainPass, salt, storedHash) {
+  const stored = String(storedHash || '');
+  if (!stored) return false;
+  if (stored.startsWith('scrypt$')) {
+    const expectedHex = stored.slice(7);
+    const derivedHex = crypto.scryptSync(String(plainPass), String(salt || ''), 64, { N: 16384, r: 8, p: 1 }).toString('hex');
+    return safeEqualHex(derivedHex, expectedHex);
+  }
+  return safeEqualHex(legacySha256Hash(plainPass, salt), stored);
+}
+
 function verifyPasswordServer(user, plainPass) {
   if (!user || !plainPass) return false;
   const pass = String(plainPass);
-  if (user.passwordHash) {
-    const computed = hashSecretServer(pass, user.passwordSalt || '');
-    if (safeEqualHex(computed, user.passwordHash)) return true;
+  if (user.passwordHash && verifyStoredHash(pass, user.passwordSalt || '', user.passwordHash)) {
+    return true;
   }
-  if (user.provisionalHash) {
-    const computedProv = hashSecretServer(pass, user.provisionalSalt || '');
-    if (safeEqualHex(computedProv, user.provisionalHash)) return true;
+  if (user.provisionalHash && verifyStoredHash(pass, user.provisionalSalt || '', user.provisionalHash)) {
+    return true;
   }
   return false;
 }
@@ -494,10 +508,41 @@ function ensureDefaultAdminInStore() {
   });
 }
 
+function isAllowedScriptUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return false;
+  let parsed;
+  try {
+    parsed = new URL(s);
+  } catch (_) {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  if (parsed.username || parsed.password) return false;
+  const host = parsed.hostname.toLowerCase();
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  ) {
+    return false;
+  }
+  return (
+    host === 'script.google.com' ||
+    host.endsWith('.script.google.com') ||
+    host === 'script.googleusercontent.com' ||
+    host.endsWith('.googleusercontent.com')
+  );
+}
+
 function cleanConfigUrl(u) {
   const s = String(u || '').trim();
   if (!s || /TU_SCRIPT_ID/i.test(s)) return '';
-  return s;
+  return isAllowedScriptUrl(s) ? s : '';
 }
 
 function cleanConfigToken(t) {
@@ -664,6 +709,11 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+app.use((_req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 app.use(attachAuthUser);
@@ -682,14 +732,21 @@ app.use(express.static(__dirname, {
 
 app.get('/api/config', (req, res) => {
   const cfg = readSavedConfig();
+  const isAdmin = req.authUser?.role === 'admin';
   res.json({
+    configured: Boolean(cfg.scriptUrl),
     scriptUrl: cfg.scriptUrl,
-    scriptToken: cfg.scriptToken
+    hasToken: Boolean(cfg.scriptToken),
+    scriptToken: isAdmin ? cfg.scriptToken : ''
   });
 });
 
-app.post('/api/config', (req, res) => {
-  const url = (req.body?.scriptUrl || req.body?.url || '').trim();
+app.post('/api/config', requireAdmin, (req, res) => {
+  const rawUrl = (req.body?.scriptUrl || req.body?.url || '').trim();
+  if (rawUrl && !isAllowedScriptUrl(rawUrl)) {
+    return res.status(400).json({ ok: false, error: 'URL no permitida. Solo se aceptan enlaces HTTPS de Google Apps Script (script.google.com).' });
+  }
+  const url = cleanConfigUrl(rawUrl);
   const token = (req.body?.scriptToken || req.body?.token || '').trim();
   const saved = writeSavedConfig(url, token);
   res.json({ ok: true, config: saved });
@@ -770,6 +827,12 @@ app.post('/api/auth/login', async (req, res) => {
 
   clearLoginFailures(rl.key);
   const now = new Date().toISOString();
+  if (user.passwordHash && !String(user.passwordHash).startsWith('scrypt$') && verifyStoredHash(password, user.passwordSalt || '', user.passwordHash)) {
+    const upgradedSalt = makeSalt();
+    user.passwordSalt = upgradedSalt;
+    user.passwordHash = hashSecretServer(password, upgradedSalt);
+    user.passwordUpdatedAt = now;
+  }
   user.lastLoginAt = now;
   appendServerAuditLog(store, 'INICIO_SESION', user, 'Ingreso autorizado desde pantalla de inicio', user.username, req);
   const saved = writeSavedUsers(store);
@@ -1107,19 +1170,24 @@ app.post('/api/users', requireAdmin, async (req, res) => {
 // =========================================================
 // PROXY GOOGLE DRIVE (PRESERVA HASHES EN DRIVE SIN EXPONERLOS AL BROWSER)
 // =========================================================
-app.post('/api/drive/sync', async (req, res) => {
+app.post('/api/drive/sync', requireAuth, async (req, res) => {
   try {
     const cfg = readSavedConfig();
+    const isAdmin = req.authUser?.role === 'admin';
     const reqUrl = (req.body?.targetUrl || req.body?.url || req.body?.scriptUrl || '').trim();
     const reqToken = (req.body?.token || req.body?.scriptToken || '').trim();
 
-    if (reqUrl) {
+    if (reqUrl && !isAllowedScriptUrl(reqUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL no permitida para sincronización.' });
+    }
+
+    if (isAdmin && reqUrl) {
       writeSavedConfig(reqUrl, reqToken);
     }
 
-    const targetUrl = (cfg.scriptUrl || reqUrl).trim();
-    if (!targetUrl) {
-      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor ni en la app.' });
+    const targetUrl = (cfg.scriptUrl || (isAdmin ? cleanConfigUrl(reqUrl) : '')).trim();
+    if (!targetUrl || !isAllowedScriptUrl(targetUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor.' });
     }
     const payload = req.body?.payload ? { ...req.body.payload } : { ...req.body };
     delete payload.targetUrl;
@@ -1147,7 +1215,7 @@ app.post('/api/drive/sync', async (req, res) => {
 
     if (cfg.scriptToken) {
       payload.token = cfg.scriptToken;
-    } else if (!payload.token && reqToken) {
+    } else if (isAdmin && !payload.token && reqToken) {
       payload.token = reqToken;
     }
 
@@ -1192,20 +1260,30 @@ app.post('/api/drive/sync', async (req, res) => {
 
 app.get('/api/drive/get', async (req, res) => {
   try {
+    const action = String(req.query?.action || 'getAll').trim();
+    const isPublicBootAction = action === 'getUsersAndAuth' || action === 'ping';
+    if (!isPublicBootAction && !req.authUser) {
+      return res.status(401).json({ ok: false, error: 'Sesión requerida para descargar datos completos.' });
+    }
+
     const cfg = readSavedConfig();
+    const isAdmin = req.authUser?.role === 'admin';
     const reqUrl = (req.query?.url || '').trim();
     const reqToken = (req.query?.token || '').trim();
 
-    if (reqUrl) {
+    if (reqUrl && !isAllowedScriptUrl(reqUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL no permitida.' });
+    }
+
+    if (isAdmin && reqUrl) {
       writeSavedConfig(reqUrl, reqToken);
     }
 
-    const targetUrl = (cfg.scriptUrl || reqUrl).trim();
-    const token = cfg.scriptToken || reqToken;
-    const action = req.query?.action || 'getAll';
+    const targetUrl = (cfg.scriptUrl || (isAdmin ? cleanConfigUrl(reqUrl) : '')).trim();
+    const token = cfg.scriptToken || (isAdmin ? reqToken : '');
 
-    if (!targetUrl) {
-      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor ni en la app.' });
+    if (!targetUrl || !isAllowedScriptUrl(targetUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor.' });
     }
 
     const cleanBase = targetUrl.replace(/\?.*$/, '');

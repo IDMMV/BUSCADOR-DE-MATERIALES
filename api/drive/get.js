@@ -6,29 +6,41 @@ import {
   DRIVE_TIMEOUT_MS,
   resolveAuthUser,
   writeTmpUsers,
-  sanitizeUsersList
+  sanitizeUsersList,
+  isAllowedScriptUrl,
+  cleanConfigUrl
 } from '../_auth-lib.js';
 
 export default async function handler(req, res) {
-  corsHeaders(res, 'GET, OPTIONS');
+  corsHeaders(res, 'GET, OPTIONS', req);
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
 
   try {
+    const action = String(req.query?.action || 'getAll').trim();
+    const authUser = await resolveAuthUser(req);
+    const isPublicBootAction = action === 'getUsersAndAuth' || action === 'ping';
+    if (!isPublicBootAction && !authUser) {
+      return res.status(401).json({ ok: false, error: 'Sesión requerida para descargar datos completos.' });
+    }
+
     const cfg = getSavedConfig();
+    const isAdmin = authUser?.role === 'admin';
     const reqUrl = (req.query?.url || '').trim();
     const reqToken = (req.query?.token || '').trim();
-    if (reqUrl) {
+    if (reqUrl && !isAllowedScriptUrl(reqUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL no permitida.' });
+    }
+    if (isAdmin && reqUrl) {
       saveConfig(reqUrl, reqToken);
     }
-    const targetUrl = (cfg.scriptUrl || reqUrl).trim();
-    const token = cfg.scriptToken || reqToken || '';
-    const action = req.query?.action || 'getAll';
+    const targetUrl = (cfg.scriptUrl || (isAdmin ? cleanConfigUrl(reqUrl) : '')).trim();
+    const token = cfg.scriptToken || (isAdmin ? reqToken : '');
 
-    if (!targetUrl) {
-      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor ni en la app.' });
+    if (!targetUrl || !isAllowedScriptUrl(targetUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor.' });
     }
 
     const cleanBase = targetUrl.replace(/\?.*$/, '');
@@ -48,7 +60,6 @@ export default async function handler(req, res) {
       return res.status(502).json({ ok: false, error: 'Respuesta no válida de Google Apps Script: ' + text.slice(0, 200) });
     }
 
-    const authUser = await resolveAuthUser(req);
     if (data && data.ok) {
       if (action === 'getAll' && data.data && data.data.app) {
         if (Array.isArray(data.data.app.userAccounts) || Array.isArray(data.data.app.authLogs)) {

@@ -10,17 +10,64 @@ const TMP_CONFIG_FILE = '/tmp/server-config.json';
 const TMP_USERS_FILE = '/tmp/users.json';
 const BUNDLED_CONFIG_FILE = path.join(process.cwd(), 'data', 'server-config.json');
 
-export function corsHeaders(res, methods = 'GET, POST, OPTIONS') {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+export function corsHeaders(res, methods = 'GET, POST, OPTIONS', req = null) {
+  const origin = String(req?.headers?.origin || '').trim();
+  const host = String(req?.headers?.['x-forwarded-host'] || req?.headers?.host || '').split(',')[0].trim();
+  let allowOrigin = '';
+  if (origin) {
+    try {
+      const oUrl = new URL(origin);
+      if (host && oUrl.host === host) {
+        allowOrigin = origin;
+      }
+    } catch (_) {}
+  }
+  if (allowOrigin) {
+    res.setHeader('Access-Control-Allow-Origin', allowOrigin);
+    res.setHeader('Access-Control-Allow-Credentials', 'true');
+  }
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', methods);
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Cache-Control', 'no-store, max-age=0');
+}
+
+export function isAllowedScriptUrl(rawUrl) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return false;
+  let parsed;
+  try {
+    parsed = new URL(s);
+  } catch (_) {
+    return false;
+  }
+  if (parsed.protocol !== 'https:') return false;
+  if (parsed.username || parsed.password) return false;
+  const host = parsed.hostname.toLowerCase();
+  if (
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^169\.254\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+  ) {
+    return false;
+  }
+  return (
+    host === 'script.google.com' ||
+    host.endsWith('.script.google.com') ||
+    host === 'script.googleusercontent.com' ||
+    host.endsWith('.googleusercontent.com')
+  );
 }
 
 export function cleanConfigUrl(u) {
   const s = String(u || '').trim();
   if (!s || /TU_SCRIPT_ID/i.test(s)) return '';
-  return s;
+  return isAllowedScriptUrl(s) ? s : '';
 }
 
 export function cleanConfigToken(t) {
@@ -68,12 +115,17 @@ function getSigningSecret() {
   return crypto.createHash('sha256').update(seed, 'utf8').digest('hex');
 }
 
-export function hashSecretServer(secret, salt) {
+export function legacySha256Hash(secret, salt) {
   return crypto.createHash('sha256').update(`${String(salt || '')}::${String(secret || '')}`, 'utf8').digest('hex');
 }
 
+export function hashSecretServer(secret, salt) {
+  const derived = crypto.scryptSync(String(secret || ''), String(salt || ''), 64, { N: 16384, r: 8, p: 1 }).toString('hex');
+  return `scrypt$${derived}`;
+}
+
 export function makeSalt() {
-  return crypto.randomBytes(12).toString('hex');
+  return crypto.randomBytes(16).toString('hex');
 }
 
 export function safeEqualHex(a, b) {
@@ -87,16 +139,25 @@ export function safeEqualHex(a, b) {
   }
 }
 
+export function verifyStoredHash(plainPass, salt, storedHash) {
+  const stored = String(storedHash || '');
+  if (!stored) return false;
+  if (stored.startsWith('scrypt$')) {
+    const expectedHex = stored.slice(7);
+    const derivedHex = crypto.scryptSync(String(plainPass), String(salt || ''), 64, { N: 16384, r: 8, p: 1 }).toString('hex');
+    return safeEqualHex(derivedHex, expectedHex);
+  }
+  return safeEqualHex(legacySha256Hash(plainPass, salt), stored);
+}
+
 export function verifyPasswordServer(user, plainPass) {
   if (!user || !plainPass) return false;
   const pass = String(plainPass);
-  if (user.passwordHash) {
-    const computed = hashSecretServer(pass, user.passwordSalt || '');
-    if (safeEqualHex(computed, user.passwordHash)) return true;
+  if (user.passwordHash && verifyStoredHash(pass, user.passwordSalt || '', user.passwordHash)) {
+    return true;
   }
-  if (user.provisionalHash) {
-    const computedProv = hashSecretServer(pass, user.provisionalSalt || '');
-    if (safeEqualHex(computedProv, user.provisionalHash)) return true;
+  if (user.provisionalHash && verifyStoredHash(pass, user.provisionalSalt || '', user.provisionalHash)) {
+    return true;
   }
   return false;
 }

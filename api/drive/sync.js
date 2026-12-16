@@ -8,11 +8,14 @@ import {
   hydrateUsersFromDrive,
   mergeAuthLogs,
   writeTmpUsers,
-  sanitizeUsersList
+  sanitizeUsersList,
+  resolveAuthUser,
+  isAllowedScriptUrl,
+  cleanConfigUrl
 } from '../_auth-lib.js';
 
 export default async function handler(req, res) {
-  corsHeaders(res, 'POST, OPTIONS');
+  corsHeaders(res, 'POST, OPTIONS', req);
 
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
@@ -22,19 +25,29 @@ export default async function handler(req, res) {
     return res.status(405).json({ ok: false, error: 'Método no permitido' });
   }
 
+  const authUser = await resolveAuthUser(req);
+  if (!authUser) {
+    return res.status(401).json({ ok: false, error: 'Sesión requerida o expirada. Inicia sesión nuevamente.' });
+  }
+
   try {
     const body = parseBody(req);
     const cfg = getSavedConfig();
+    const isAdmin = authUser.role === 'admin';
     const reqUrl = (body?.targetUrl || body?.url || body?.scriptUrl || '').trim();
     const reqToken = (body?.token || body?.scriptToken || '').trim();
 
-    if (reqUrl) {
+    if (reqUrl && !isAllowedScriptUrl(reqUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL no permitida para sincronización.' });
+    }
+
+    if (isAdmin && reqUrl) {
       saveConfig(reqUrl, reqToken);
     }
 
-    const targetUrl = (cfg.scriptUrl || reqUrl).trim();
-    if (!targetUrl) {
-      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor o en la app.' });
+    const targetUrl = (cfg.scriptUrl || (isAdmin ? cleanConfigUrl(reqUrl) : '')).trim();
+    if (!targetUrl || !isAllowedScriptUrl(targetUrl)) {
+      return res.status(400).json({ ok: false, error: 'URL de Google Apps Script no configurada en el servidor.' });
     }
 
     const payload = body?.payload ? { ...body.payload } : { ...body };
@@ -62,7 +75,7 @@ export default async function handler(req, res) {
 
     if (cfg.scriptToken) {
       payload.token = cfg.scriptToken;
-    } else if (!payload.token && reqToken) {
+    } else if (isAdmin && !payload.token && reqToken) {
       payload.token = reqToken;
     }
 

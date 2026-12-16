@@ -7,6 +7,9 @@ import {
   clearLoginFailures,
   hydrateUsersFromDrive,
   verifyPasswordServer,
+  verifyStoredHash,
+  makeSalt,
+  hashSecretServer,
   appendServerAuditLog,
   writeTmpUsers,
   signSessionToken,
@@ -16,7 +19,7 @@ import {
 } from '../_auth-lib.js';
 
 export default async function handler(req, res) {
-  corsHeaders(res, 'POST, OPTIONS');
+  corsHeaders(res, 'POST, OPTIONS', req);
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ ok: false, error: 'Método no permitido' });
 
@@ -74,6 +77,12 @@ export default async function handler(req, res) {
 
   clearLoginFailures(rl.key);
   const now = new Date().toISOString();
+  if (user.passwordHash && !String(user.passwordHash).startsWith('scrypt$') && verifyStoredHash(password, user.passwordSalt || '', user.passwordHash)) {
+    const upgradedSalt = makeSalt();
+    user.passwordSalt = upgradedSalt;
+    user.passwordHash = hashSecretServer(password, upgradedSalt);
+    user.passwordUpdatedAt = now;
+  }
   user.lastLoginAt = now;
   appendServerAuditLog(store, 'INICIO_SESION', user, 'Ingreso autorizado desde pantalla de inicio', user.username, req);
   const saved = writeTmpUsers(store);

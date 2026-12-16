@@ -1264,7 +1264,7 @@ body.bm-authenticated #enterpriseLoginOverlay {
 <button class="btn primary" id="loadStock">📥 Cargar y validar stock</button>
 <div class="stock-status stale" id="stockStatus">⚠ Stock no actualizado hoy. Carga el Excel diario de SAP.</div>
 <div class="stock-help">Columnas reconocidas: Material, Texto breve de material, Centro, Almacén, Lote, Libre utilización y Unidad medida base. ALIM, CE y LOTE se completan automáticamente al copiar o exportar.</div>
-</section><section class="panel"><div class="head"><h2>1. Buscar materiales</h2><div class="head-actions"><button class="btn secondary hidden" id="v46ToggleOrderDataBtn" type="button" title="Mostrar u ocultar los datos del pedido">📋 Mostrar datos del pedido</button><button class="btn primary" id="openImageCatalogBtn" type="button" title="Explorar y pedir materiales viendo su imagen y stock">🖼️ Buscar por imagen</button><button class="btn secondary" id="v439GoToOrder" type="button">📋 Ir a pedido seleccionado</button><span class="badge" id="count"></span></div></div><div class="search"><input id="q" placeholder="Buscar por matrícula, descripción, alias o nombre de plantilla..."/><button aria-label="Buscar por voz" class="mic" id="voiceSearch" title="Buscar por voz">🎤</button><button aria-label="Limpiar búsqueda" id="clear" title="Limpiar búsqueda">×</button></div><div class="results" id="results"></div></section></section>
+</section><section class="panel"><div class="head"><h2>1. Buscar materiales</h2><div class="head-actions"><button class="btn secondary hidden" id="v46ToggleOrderDataBtn" type="button" title="Mostrar u ocultar los datos del pedido">📋 Mostrar datos del pedido</button><button class="btn primary" id="openImageCatalogBtn" type="button" title="Explorar y pedir materiales viendo su imagen y stock">🖼️ Buscar por imagen</button><button class="btn secondary" id="v439GoToOrder" type="button">📋 Ir a pedido seleccionado</button><span class="badge" id="count"></span></div></div><div class="search"><input id="q" placeholder="Buscar por matrícula, descripción, alias o plantilla... ( / o Ctrl+K )"/><button aria-label="Buscar por voz" class="mic" id="voiceSearch" title="Buscar por voz">🎤</button><button aria-label="Limpiar búsqueda" id="clear" title="Limpiar búsqueda">×</button></div><div class="results" id="results"></div></section></section>
 <section class="view" id="orderView"><main class="layout"><section class="panel" id="orderPanel"><div class="head v39-history-head" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><h2 style="margin:0;display:inline-flex;align-items:center;gap:10px" id="v45OrderTitleText">2. Pedido seleccionado <span class="badge" id="cartCount">0 materiales</span></h2><p class="small" style="margin:4px 0 0 0;color:var(--muted)" id="v45OrderSubtitleText">Verifica el supervisor, fecha y cantidades antes de grabar o imprimir tu pedido.</p></div><div class="v39-history-actions" id="orderHeaderActions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="v31FinalizeOrder" class="btn success v31-finalize" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px">💾 Grabar pedido</button><button type="button" id="v31PrintOrderTop" class="btn secondary" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px" title="Imprimir documento de pedido">🖨️ Imprimir pedido</button><button type="button" id="v449ClearAllOrdersBtn" class="btn danger v449-clear-all" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px">🗑️ Borrar pedidos</button></div></div><div class="v438-back-row" style="margin-bottom:14px"><button type="button" class="btn secondary v438-back-btn" id="v438BackToSearch">← Volver a buscar materiales</button></div><div class="fields-and-actions-row" style="margin:14px 0" id="v46OrderFieldsWrap"><div class="fields" style="width:100%;margin:0"><label class="field" id="v46TipoMovWrap">Tipo de movimiento<select id="puesto"><option value="PEDIDO">PEDIDO</option><option value="RESERVA">RESERVA</option><option value="RECUPERO">RECUPERO</option><option value="DEVOLUCION">DEVOLUCIÓN</option></select></label><label class="field" id="v45OmWrap">OM<input id="omPedido" inputmode="numeric" placeholder="Ej.: 6000021031"/></label><label class="field" id="v45DestWrap">Supervisor<select id="dest"></select></label><label class="field fg-reserva" id="fieldReserva" style="display:none">N° Reserva (SAP)<input id="reservaPedido" inputmode="numeric" placeholder="Ej.: 100045892"/></label><label class="field" id="v45FechaWrap">Fecha<input id="fechaPedido" type="date"/></label><label class="field" id="v45MovilWrap">Unidad móvil<select id="movil"></select></label><label class="field" id="v45AlimWrap">Alimentador<input id="alimentadorPedido" list="alimentadoresList" placeholder="Ej.: A-01" autocomplete="off"/><datalist id="alimentadoresList"></datalist></label><label class="field" id="v45DistWrap">Distrito<input id="distritoPedido" placeholder="Ej.: Vitarte"/></label></div></div><select class="hidden" id="ce"><option value="1003">1003 - San Juan</option><option value="1004">1004 - Vitarte</option></select><div class="auto-fields-note">El Centro se toma del selector superior. ALIM, CE y LOTE se completan automáticamente desde el Excel diario de stock SAP.</div><p class="small">La cantidad inicia en 0 (amarillo). Al colocar un valor mayor a 0 cambia a verde. Puedes dictar cantidades con el micrófono.</p><div class="tablewrap"><table><thead><tr><th>Matrícula</th><th>Descripción</th><th>Cant.</th><th>Unidad</th><th></th></tr></thead><tbody id="cart"></tbody></table><div class="empty" id="empty">Agrega materiales desde el buscador.</div></div><div class="sap-preview-wrap"><div class="sap-preview-title"><div><h3>Vista previa exacta para SAP / Excel</h3><p class="small">Muestra almacén, centro y lote de donde se obtiene cada cantidad.</p></div><span class="badge" id="previewRowsCount">0 filas</span></div><div class="sap-preview"><table><thead><tr><th>MATRÍCULA</th><th>DESCRIPCIÓN</th><th>C1</th><th>CANT</th><th>UNIDAD</th><th>TP</th><th>C2</th><th>C3</th><th>ALIM</th><th>CE</th><th>OPERACIÓN</th><th>LOTE</th><th>TIPO DE APROVISIONAMIENTO</th><th>POS</th><th>DESTINATARIO</th><th>PUESTO DE DESCARGA</th><th>UBICACIÓN FINAL</th></tr></thead><tbody id="sapPreviewBody"></tbody></table><div class="preview-empty" id="sapPreviewEmpty">Agrega materiales y completa sus cantidades para generar la vista previa.</div></div></div><div class="actions" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="copy" style="font-weight:700">📋 Copiar para SAP</button><button class="btn success" id="excel" style="font-weight:700">📊 Exportar Excel</button><button class="btn secondary" id="csv" style="font-weight:700">📄 Exportar CSV</button><button class="btn danger" id="clean" style="font-weight:700">🧹 Limpiar vista previa</button></div><div class="pending-panel hidden" id="pendingPanel"><div class="head"><h3>⏳ Pendientes por coordinar</h3><span class="badge" id="pendingCount">0</span></div><div id="pendingList"></div></div><p class="status" id="status"></p></section></main></section>
 
 <section class="view" id="stockView"><section class="stock-toolbar">
@@ -1518,9 +1518,49 @@ function handleMatImgError(imgEl,code){
   showMatImgFallbackEmpty(imgEl, code);
 }
 window.handleMatImgError=handleMatImgError;
-function migrateState(x){x=x&&Array.isArray(x.materials)?x:clone(BASE_DATA);let baseByCode=new Map(BASE_DATA.materials.map(m=>[String(m.code),m]));x.materials.forEach(m=>{m.unit=normalizedUnit(m);let b=baseByCode.get(String(m.code));let own=Array.isArray(m.aliases)?m.aliases:[];let fallbackImg=(b&&String(b.image||'').trim())||EMBEDDED_IMAGE_BY_CODE.get(String(m.code))||'';if(b){let fresh=Array.isArray(b.aliases)?b.aliases:[];let sourceAliases=m._aliasesEdited?own:[...own,...fresh];m.aliases=[...new Set(sourceAliases.map(a=>String(a).trim().toUpperCase()).filter(a=>a&&!['3','UND','UN','L','0','10','GG01'].includes(a)))];if(!m.description)m.description=b.description;}else{m.aliases=[...new Set(own.map(a=>String(a).trim().toUpperCase()).filter(Boolean))];}if(m._imageDeleted){m.image='';m.driveUrl='';m.driveFileId='';}else if(!m._imageCustom&&fallbackImg&&(/\?v=461$/i.test(fallbackImg)||(isBuiltInCatalogImg(m.image)&&(!String(m.driveUrl||'').trim()||/^\/material-images\//i.test(String(m.image||'')))))){if(m.image!==fallbackImg){m.image=fallbackImg;if(/\?v=461$/i.test(fallbackImg)){m.imageDriveUrl=fallbackImg;m.driveUrl='';}else{m._imagePendingDrive=true;}}}});for(let b of BASE_DATA.materials){if(!x.materials.some(m=>String(m.code)===String(b.code))){let nb=clone(b);if(!nb._imageDeleted&&!nb._imageCustom&&isBuiltInCatalogImg(nb.image)){const embImg=EMBEDDED_IMAGE_BY_CODE.get(String(nb.code));if(embImg&&nb.image!==embImg)nb.image=embImg;}x.materials.push(nb);}}x.supervisors=Array.isArray(x.supervisors)?x.supervisors:[];x.supervisorInitials={...DEFAULT_SUPERVISOR_INITIALS,...(x.supervisorInitials||{})};x.supervisors.forEach(n=>{if(!x.supervisorInitials[n])x.supervisorInitials[n]=deriveInitials(n)});x.templates=Array.isArray(x.templates)?x.templates:[];x.userAccounts=Array.isArray(x.userAccounts)?x.userAccounts:[];x.deletedUserIds=Array.isArray(x.deletedUserIds)?x.deletedUserIds:[];x.authLogs=Array.isArray(x.authLogs)?x.authLogs:[];x.authSettings={...(x.authSettings&&typeof x.authSettings==='object'?x.authSettings:{}),requireLogin:true,allowGuest:false};return x}
-function load(){try{const raw=localStorage.getItem(KEY);const parsed=raw?JSON.parse(raw):null;const migrated=migrateState(parsed);if(raw){try{localStorage.setItem(KEY,JSON.stringify(migrated))}catch(_){}}return migrated}catch{return migrateState(clone(BASE_DATA))}}
-function save(){state=migrateState(state);localStorage.setItem(KEY,JSON.stringify(state));if(typeof queueSync==='function')queueSync('app');if(typeof scheduleDriveSync==='function')scheduleDriveSync(800,'app');}function fill(el,a){let cur=el.value;el.innerHTML=a.map(x=>`<option>${esc(x)}</option>`).join('');if(a.includes(cur))el.value=cur}function localISODate(){let d=new Date(),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10)}
+const ADMIN_LISTS_KEY='bm_admin_lists_v1';
+const SCHEDULE_CACHE_KEY='bm_daily_schedule_v1';
+function normalizeDailySchedule(ds){
+  const empty={date:'',label:'',updatedAt:'',updatedBy:'',items:[],supMap:{}};
+  if(!ds||typeof ds!=='object')return empty;
+  const items=Array.isArray(ds.items)?ds.items.filter(it=>it&&typeof it==='object'&&String(it.om||'').trim()).slice(0,250).map(it=>({
+    om:String(it.om||'').trim(),
+    description:String(it.description||'').trim().slice(0,220),
+    alimentador:String(it.alimentador||'').trim().toUpperCase(),
+    kv:String(it.kv||'').trim().toUpperCase(),
+    circuito:String(it.circuito||'').trim().slice(0,80),
+    responsableRaw:String(it.responsableRaw||'').trim().toUpperCase(),
+    supervisor:String(it.supervisor||'').trim().toUpperCase(),
+    centro:(String(it.centro||'')==='1003'||String(it.centro||'')==='1004')?String(it.centro):'',
+    unidad:String(it.unidad||'').trim().toUpperCase(),
+    unidades:Array.isArray(it.unidades)?[...new Set(it.unidades.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:[],
+    fecha:String(it.fecha||'').trim()
+  })):[];
+  const supMap={};
+  if(ds.supMap&&typeof ds.supMap==='object'){
+    Object.entries(ds.supMap).forEach(([k,v])=>{
+      const key=String(k||'').trim().toUpperCase();
+      if(!key||!v||typeof v!=='object')return;
+      supMap[key]={
+        rawName:String(v.rawName||'').trim(),
+        grupo:String(v.grupo||'').trim(),
+        centro:(String(v.centro||'')==='1003'||String(v.centro||'')==='1004')?String(v.centro):'',
+        unidades:Array.isArray(v.unidades)?[...new Set(v.unidades.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:[]
+      };
+    });
+  }
+  return {
+    date:String(ds.date||'').trim(),
+    label:String(ds.label||'').trim().slice(0,120),
+    updatedAt:String(ds.updatedAt||'').trim(),
+    updatedBy:String(ds.updatedBy||'').trim(),
+    items,
+    supMap
+  };
+}
+function migrateState(x){x=x&&Array.isArray(x.materials)?x:clone(BASE_DATA);let baseByCode=new Map(BASE_DATA.materials.map(m=>[String(m.code),m]));x.materials.forEach(m=>{m.unit=normalizedUnit(m);let b=baseByCode.get(String(m.code));let own=Array.isArray(m.aliases)?m.aliases:[];let fallbackImg=(b&&String(b.image||'').trim())||EMBEDDED_IMAGE_BY_CODE.get(String(m.code))||'';if(b){let fresh=Array.isArray(b.aliases)?b.aliases:[];let sourceAliases=m._aliasesEdited?own:[...own,...fresh];m.aliases=[...new Set(sourceAliases.map(a=>String(a).trim().toUpperCase()).filter(a=>a&&!['3','UND','UN','L','0','10','GG01'].includes(a)))];if(!m.description)m.description=b.description;}else{m.aliases=[...new Set(own.map(a=>String(a).trim().toUpperCase()).filter(Boolean))];}if(m._imageDeleted){m.image='';m.driveUrl='';m.driveFileId='';}else if(!m._imageCustom&&fallbackImg&&(/\?v=461$/i.test(fallbackImg)||(isBuiltInCatalogImg(m.image)&&(!String(m.driveUrl||'').trim()||/^\/material-images\//i.test(String(m.image||'')))))){if(m.image!==fallbackImg){m.image=fallbackImg;if(/\?v=461$/i.test(fallbackImg)){m.imageDriveUrl=fallbackImg;m.driveUrl='';}else{m._imagePendingDrive=true;}}}});for(let b of BASE_DATA.materials){if(!x.materials.some(m=>String(m.code)===String(b.code))){let nb=clone(b);if(!nb._imageDeleted&&!nb._imageCustom&&isBuiltInCatalogImg(nb.image)){const embImg=EMBEDDED_IMAGE_BY_CODE.get(String(nb.code));if(embImg&&nb.image!==embImg)nb.image=embImg;}x.materials.push(nb);}}x.supervisors=Array.isArray(x.supervisors)?[...new Set(x.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))]:[];x.supervisorInitials={...DEFAULT_SUPERVISOR_INITIALS,...(x.supervisorInitials||{})};x.supervisors.forEach(n=>{if(!x.supervisorInitials[n])x.supervisorInitials[n]=deriveInitials(n)});x.units=Array.isArray(x.units)?[...new Set(x.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:(Array.isArray(BASE_DATA.units)?[...BASE_DATA.units]:[]);x.deletedUnits=Array.isArray(x.deletedUnits)?[...new Set(x.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100):[];x.templates=Array.isArray(x.templates)?x.templates:[];x.dailySchedule=normalizeDailySchedule(x.dailySchedule);x.userAccounts=Array.isArray(x.userAccounts)?x.userAccounts:[];x.deletedUserIds=Array.isArray(x.deletedUserIds)?x.deletedUserIds:[];x.authLogs=Array.isArray(x.authLogs)?x.authLogs:[];x.authSettings={...(x.authSettings&&typeof x.authSettings==='object'?x.authSettings:{}),requireLogin:true,allowGuest:false};return x}
+function load(){try{const raw=localStorage.getItem(KEY);const parsed=raw?JSON.parse(raw):null;const migrated=migrateState(parsed);try{const listsRaw=localStorage.getItem(ADMIN_LISTS_KEY);const lists=listsRaw?JSON.parse(listsRaw):null;if(lists&&typeof lists==='object'&&String(lists.updatedAt||'')>String(migrated._listsUpdatedAt||'')){if(Array.isArray(lists.units))migrated.units=[...new Set(lists.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))];if(Array.isArray(lists.deletedUnits))migrated.deletedUnits=[...new Set(lists.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100);if(Array.isArray(lists.supervisors)&&lists.supervisors.length)migrated.supervisors=[...new Set(lists.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))];if(lists.supervisorInitials&&typeof lists.supervisorInitials==='object')migrated.supervisorInitials={...migrated.supervisorInitials,...lists.supervisorInitials};migrated._listsUpdatedAt=lists.updatedAt;}}catch(_){}try{const schedRaw=localStorage.getItem(SCHEDULE_CACHE_KEY);const sched=schedRaw?JSON.parse(schedRaw):null;if(sched&&typeof sched==='object'&&String(sched.updatedAt||'')>String(migrated.dailySchedule?.updatedAt||'')){migrated.dailySchedule=normalizeDailySchedule(sched);}}catch(_){}if(raw){try{localStorage.setItem(KEY,JSON.stringify(migrated))}catch(_){}}return migrated}catch{return migrateState(clone(BASE_DATA))}}
+function save(){state=migrateState(state);try{localStorage.setItem(ADMIN_LISTS_KEY,JSON.stringify({units:state.units,deletedUnits:state.deletedUnits||[],supervisors:state.supervisors,supervisorInitials:state.supervisorInitials,updatedAt:state._listsUpdatedAt||new Date().toISOString()}));}catch(_){}try{localStorage.setItem(SCHEDULE_CACHE_KEY,JSON.stringify(state.dailySchedule));}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_e){try{if(Array.isArray(state.materials)){const baseMap=new Map((BASE_DATA?.materials||[]).map(b=>[String(b.code),b]));state.materials.forEach(m=>{if(m&&typeof m.image==='string'&&m.image.startsWith('data:image/')){if(m.driveUrl&&!m._imagePendingDrive){m.image=m.driveUrl;}else if(!m._imageCustom){const b=baseMap.get(String(m.code));if(b?.image)m.image=b.image;}}});}localStorage.setItem(KEY,JSON.stringify(state));}catch(__){try{const compactCopy={...state,authLogs:Array.isArray(state.authLogs)?state.authLogs.slice(0,100):[]};localStorage.setItem(KEY,JSON.stringify(compactCopy));}catch(___){}}}if(typeof queueSync==='function')queueSync('app');if(typeof scheduleDriveSync==='function')scheduleDriveSync(800,'app');}function fill(el,a){let cur=el.value;el.innerHTML=a.map(x=>`<option>${esc(x)}</option>`).join('');if(a.includes(cur))el.value=cur}function localISODate(){let d=new Date(),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10)}
 function showView(id){
   const adminProtected=['newMatView','supView','unitsView','usersView'];
   if(adminProtected.includes(id)&&typeof isAdmin==='function'&&!isAdmin()){
@@ -1543,6 +1583,7 @@ function showView(id){
   if(id==='templatesView'&&typeof window.renderTemplatesView==='function')setTimeout(window.renderTemplatesView,0);
   if(id==='usersView'&&typeof window.renderUsersAdminView==='function')setTimeout(window.renderUsersAdminView,0);
   if(id==='suppliersView'&&typeof window.renderSuppliersDirectory==='function')setTimeout(window.renderSuppliersDirectory,0);
+  if((id==='unitsView'||id==='supView')&&typeof renderAdmin==='function')setTimeout(renderAdmin,0);
   window.scrollTo({top:0,behavior:'smooth'})
 }
 function openConfigPage(page){const pageMap={'new-mat':'newMatView','mat':'newMatView','sup':'supView','units':'unitsView'};showView(pageMap[page]||'newMatView')}
@@ -1608,7 +1649,33 @@ function renderStockStatus(){let el=$('#stockStatus'),fresh=stockMeta.date===tod
 function cleanHeader(x){return norm(x).replace(/\s+/g,' ')}
 function pickCol(row,names){let keys=Object.keys(row);for(let n of names){let k=keys.find(k=>cleanHeader(k)===n||cleanHeader(k).includes(n));if(k!=null)return row[k]}return''}
 function parseStockWorkbook(file){return new Promise((resolve,reject)=>{if(!window.XLSX)return reject(new Error('No se cargó el lector de Excel. Abre la app una vez con internet o verifica xlsx.full.min.js.'));let fr=new FileReader();fr.onload=e=>{try{let wb=XLSX.read(e.target.result,{type:'array'}),all=[];wb.SheetNames.forEach(sn=>{let arr=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''});arr.forEach(r=>{let material=String(pickCol(r,['material'])).trim().replace(/\.0$/,''),centro=String(pickCol(r,['centro'])).trim(),almacen=String(pickCol(r,['almacen'])).trim().toUpperCase(),lote=String(pickCol(r,['lote'])).trim().toUpperCase(),libre=Number(String(pickCol(r,['libre utilizacion','libre utilización','libre'])).replace(/,/g,''))||0,unidad=String(pickCol(r,['unidad medida base','unidad medida','um'])).trim().toUpperCase(),texto=String(pickCol(r,['texto breve de material','texto breve','descripcion'])).trim();if(material&&centro&&libre>0)all.push({material,centro,almacen,lote,libre,unidad,texto})})});resolve(all)}catch(err){reject(err)}};fr.onerror=reject;fr.readAsArrayBuffer(file)})}
-function stockFor(code,center=$('#centroGlobal')?.value||$('#ce').value){return stockRows.filter(x=>x.material===String(code)&&x.centro===String(center)&&x.libre>0)}
+let __stockIndexMap=new Map(),__stockIndexRowsRef=null,__stockIndexLen=-1,__stockIndexRev='';
+function rebuildStockIndex(){
+  const map=new Map();
+  const list=Array.isArray(stockRows)?stockRows:[];
+  for(let i=0;i<list.length;i++){
+    const r=list[i];
+    if(!r||!(Number(r.libre)>0))continue;
+    const k=String(r.material)+'|'+String(r.centro);
+    let arr=map.get(k);
+    if(!arr){arr=[];map.set(k,arr);}
+    arr.push(r);
+  }
+  __stockIndexMap=map;
+  __stockIndexRowsRef=stockRows;
+  __stockIndexLen=list.length;
+  __stockIndexRev=String(stockMeta?.revision||stockMeta?.loadedAt||'');
+  return map;
+}
+function stockFor(code,center=$('#centroGlobal')?.value||$('#ce').value){
+  const list=Array.isArray(stockRows)?stockRows:[];
+  const rev=String(stockMeta?.revision||stockMeta?.loadedAt||'');
+  if(__stockIndexRowsRef!==stockRows||__stockIndexLen!==list.length||__stockIndexRev!==rev){
+    rebuildStockIndex();
+  }
+  const hit=__stockIndexMap.get(String(code)+'|'+String(center));
+  return hit?hit.slice():[];
+}
 function availableStock(code){return stockFor(code).reduce((a,x)=>a+x.libre,0)}
 function allocateStock(code,qty){let left=Number(qty)||0,out=[];for(let x of stockFor(code).sort((a,b)=>b.libre-a.libre)){if(left<=0)break;let take=Math.min(left,x.libre);out.push({...x,qty:take});left-=take}return{rows:out,missing:Math.max(0,left)}}
 async function importStock(){
@@ -3740,6 +3807,45 @@ function bind(){
   if($('#ce')) $('#ce').onchange=()=>{$('#centroGlobal').value=$('#ce').value;cart.forEach(m=>m.available=availableStock(m.code));renderCart()};
   if($('#goOrder')) $('#goOrder').onclick=()=>showView('orderView');
   if($('#clear')) $('#clear').onclick=()=>{$('#q').value='';selectedCode='';renderResults();$('#q').focus()};
+  if($('#q') && !$('#q').dataset.bmEnterBound){
+    $('#q').dataset.bmEnterBound='1';
+    $('#q').addEventListener('keydown',e=>{
+      if(e.key==='Enter' && !e.shiftKey){
+        const rawVal=$('#q').value||'';
+        const raw=searchText(rawVal);
+        if(!raw)return;
+        if(typeof window.bmIsMultiSearchQuery==='function'&&window.bmIsMultiSearchQuery(rawVal))return;
+        const list=typeof window.bmGetSearchResults==='function'?window.bmGetSearchResults():filtered();
+        if(!list.length)return;
+        const exact=list.find(m=>searchText(m.code||'')===raw||(m.aliases||[]).some(a=>searchText(a)===raw));
+        const target=exact || (list.length===1 ? list[0] : null);
+        if(target){
+          e.preventDefault();
+          add(target.code);
+        }
+      }
+    });
+  }
+  if(!window.__bmSearchShortcutBound){
+    window.__bmSearchShortcutBound=true;
+    document.addEventListener('keydown',e=>{
+      if(document.querySelector('dialog[open]')) return;
+      const isCtrlK=(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k';
+      const active=document.activeElement;
+      const typing=active&&active.matches('input,textarea,select,[contenteditable="true"]');
+      const isSlash=e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!typing;
+      if(isCtrlK||isSlash){
+        e.preventDefault();
+        if(typeof showView==='function'&&!document.getElementById('searchView')?.classList.contains('active')){
+          showView('searchView');
+        }
+        const qEl=document.getElementById('q');
+        if(qEl){
+          setTimeout(()=>{qEl.focus();qEl.select();},20);
+        }
+      }
+    });
+  }
   if($('#voiceSearch')) $('#voiceSearch').onclick=e=>startVoice($('#q'),e.currentTarget);
   document.addEventListener('click',e=>{
     let b=e.target.closest('[data-voice]');if(b){e.preventDefault();startVoice($('#'+b.dataset.voice),b,b.dataset.append==='true')}
@@ -3770,10 +3876,28 @@ function bind(){
   if($('#removeImage')) $('#removeImage').onclick=()=>{currentImage='';if($('#mimage'))$('#mimage').value='';renderImagePreview()};
   if($('#adminSearch')) $('#adminSearch').oninput=renderMaterialList;
   if($('#materialList')) $('#materialList').onclick=e=>{let b=e.target.closest('[data-edit]');if(b)openMaterialEditor(b.dataset.edit)};
-  if($('#addSup')) $('#addSup').onclick=()=>{let v=$('#newSup')?.value.trim().toUpperCase(),ini=$('#newSupInitials')?.value.trim().toUpperCase()||deriveInitials(v);if(v&&!state.supervisors.includes(v)){state.supervisors.push(v);state.supervisorInitials=state.supervisorInitials||{};state.supervisorInitials[v]=ini;save();renderAdmin();if($('#newSup'))$('#newSup').value='';if($('#newSupInitials'))$('#newSupInitials').value=''}};
-  if($('#addUnit')) $('#addUnit').onclick=()=>{let v=$('#newUnit')?.value.trim().toUpperCase();if(v&&!state.units.includes(v)){state.units.push(v);save();renderAdmin();if($('#newUnit'))$('#newUnit').value=''}};
-  if($('#supList')) $('#supList').onclick=e=>{let del=e.target.closest('[data-dsup]');if(del){let i=+del.dataset.dsup,name=state.supervisors[i];state.supervisors.splice(i,1);if(state.supervisorInitials)delete state.supervisorInitials[name];save();renderAdmin();return}let upd=e.target.closest('[data-save-sup]');if(upd){let i=+upd.dataset.saveSup,oldName=state.supervisors[i],name=document.querySelector(`[data-sup-name="${i}"]`).value.trim().toUpperCase(),ini=document.querySelector(`[data-sup-initials="${i}"]`).value.trim().toUpperCase()||deriveInitials(name);if(!name)return;state.supervisors[i]=name;state.supervisorInitials=state.supervisorInitials||{};delete state.supervisorInitials[oldName];state.supervisorInitials[name]=ini;save();renderAdmin();msg('Supervisor e iniciales actualizados.',false,'#adminStatus')}};
-  if($('#unitList')) $('#unitList').onclick=e=>{let b=e.target.closest('[data-dunit]');if(b){state.units.splice(+b.dataset.dunit,1);save();renderAdmin()}};
+  const addSupFromInput=()=>{let v=$('#newSup')?.value.trim().toUpperCase(),ini=$('#newSupInitials')?.value.trim().toUpperCase()||deriveInitials(v);if(!v){msg('Ingresa el nombre del supervisor.',true);return;}state.supervisors=Array.isArray(state.supervisors)?state.supervisors:[];if(state.supervisors.includes(v)){msg(`El supervisor ${v} ya está registrado.`,true);return;}state.supervisors.push(v);state.supervisorInitials=state.supervisorInitials||{};state.supervisorInitials[v]=ini;state._listsUpdatedAt=new Date().toISOString();save();renderAdmin();if($('#newSup')){$('#newSup').value='';$('#newSup').focus();}if($('#newSupInitials'))$('#newSupInitials').value='';msg(`✓ Supervisor ${v} guardado.`);};
+  if($('#addSup')) $('#addSup').onclick=addSupFromInput;
+  if($('#newSup')) $('#newSup').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSupFromInput();}});
+  if($('#newSupInitials')) $('#newSupInitials').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addSupFromInput();}});
+  const addUnitFromInput=()=>{
+    let v=String($('#newUnit')?.value||'').trim().toUpperCase();
+    if(!v){msg('Ingresa la placa o nombre de la unidad móvil.',true);$('#newUnit')?.focus();return;}
+    state.units=Array.isArray(state.units)?state.units:[];
+    if(state.units.includes(v)){msg(`La unidad ${v} ya está registrada.`,true);$('#newUnit')?.select();return;}
+    state.units.push(v);
+    if(Array.isArray(state.deletedUnits)) state.deletedUnits=state.deletedUnits.filter(u=>u!==v);
+    state._listsUpdatedAt=new Date().toISOString();
+    save();
+    renderAdmin();
+    if($('#newUnit')){$('#newUnit').value='';$('#newUnit').focus();}
+    if(typeof syncToDrive==='function'&&navigator.onLine){const c=typeof syncConfig==='function'?syncConfig():null;if(c?.url)syncToDrive({isManual:false,silentUi:true}).catch(()=>{});}
+    msg(`✓ Unidad ${v} agregada y guardada.`);
+  };
+  if($('#addUnit')) $('#addUnit').onclick=addUnitFromInput;
+  if($('#newUnit')) $('#newUnit').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addUnitFromInput();}});
+  if($('#supList')) $('#supList').onclick=e=>{let del=e.target.closest('[data-dsup]');if(del){let i=+del.dataset.dsup,name=state.supervisors[i];state.supervisors.splice(i,1);if(state.supervisorInitials)delete state.supervisorInitials[name];state._listsUpdatedAt=new Date().toISOString();save();renderAdmin();msg(`Supervisor ${name} eliminado.`);return}let upd=e.target.closest('[data-save-sup]');if(upd){let i=+upd.dataset.saveSup,oldName=state.supervisors[i],name=document.querySelector(`[data-sup-name="${i}"]`).value.trim().toUpperCase(),ini=document.querySelector(`[data-sup-initials="${i}"]`).value.trim().toUpperCase()||deriveInitials(name);if(!name)return;state.supervisors[i]=name;state.supervisorInitials=state.supervisorInitials||{};delete state.supervisorInitials[oldName];state.supervisorInitials[name]=ini;state._listsUpdatedAt=new Date().toISOString();save();renderAdmin();msg('Supervisor e iniciales actualizados.')}};
+  if($('#unitList')) $('#unitList').onclick=e=>{let b=e.target.closest('[data-dunit]');if(b){let idx=+b.dataset.dunit;let removed=state.units[idx];state.units.splice(idx,1);if(removed){state.deletedUnits=Array.from(new Set([...(Array.isArray(state.deletedUnits)?state.deletedUnits:[]),removed])).slice(-100);}state._listsUpdatedAt=new Date().toISOString();save();renderAdmin();if(removed)msg(`Unidad ${removed} eliminada.`);}};
   if($('#downloadData')) $('#downloadData').onclick=exportData;
   if($('#downloadJson')) $('#downloadJson').onclick=()=>dl(JSON.stringify(state,null,2),'materiales_respaldo.json','application/json');
   if($('#reset')) $('#reset').onclick=()=>{const doReset=()=>{localStorage.removeItem(KEY);location.reload()};if(typeof window.customConfirm==='function')window.customConfirm('¿Restablecer todos los datos originales? Esta acción recargará la aplicación.',doReset,null,{title:'Restablecer datos',okText:'Sí, restablecer',isDanger:true})};
@@ -3879,7 +4003,7 @@ function cleanScriptPlaceholder(v){
   return s;
 }
 window.SERVER_CONFIG = window.SERVER_CONFIG || {};
-window.fetchServerConfigPromise = fetch('/api/config')
+window.fetchServerConfigPromise = fetch('/api/config', { headers: bmGetClientAuthHeaders() })
   .then(r => r.ok ? r.json() : null)
   .then(cfgServer => {
     if(cfgServer && typeof cfgServer === 'object'){
@@ -3928,6 +4052,15 @@ async function ensureConfigReady(){
   return syncConfig();
 }
 
+function bmGetClientAuthHeaders(extra = {}){
+  const headers = { ...extra };
+  try{
+    const tok = sessionStorage.getItem('bm_auth_token_v1') || localStorage.getItem('bm_auth_token_v1') || '';
+    if(tok) headers['Authorization'] = 'Bearer ' + tok;
+  }catch(_){}
+  return headers;
+}
+
 async function callGoogleScript(action, method='GET', payload=null){
   let cfg = syncConfig();
   if((!cfg.url || !cfg.token) && window.fetchServerConfigPromise){
@@ -3950,7 +4083,7 @@ async function callGoogleScript(action, method='GET', payload=null){
       if(!postBody.action) postBody.action = action;
       response = await fetch('/api/drive/sync', {
         method:'POST',
-        headers:{'Content-Type':'application/json'},
+        headers:bmGetClientAuthHeaders({'Content-Type':'application/json'}),
         body:JSON.stringify(postBody),
         cache:'no-store',
         signal:controller.signal
@@ -3959,6 +4092,7 @@ async function callGoogleScript(action, method='GET', payload=null){
       const qs = `url=${encodeURIComponent(url)}&token=${encodeURIComponent(token)}&action=${encodeURIComponent(action)}&_=${Date.now()}`;
       response = await fetch(`/api/drive/get?${qs}`, {
         method:'GET',
+        headers:bmGetClientAuthHeaders(),
         cache:'no-store',
         signal:controller.signal
       });
@@ -4007,7 +4141,7 @@ function saveSyncConfig(){
   }
   fetch('/api/config', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: bmGetClientAuthHeaders({ 'Content-Type': 'application/json' }),
     body: JSON.stringify({ scriptUrl: url, scriptToken: token })
   }).catch(err => console.warn('Persistir config en servidor:', err));
 
@@ -4151,6 +4285,7 @@ function scheduleDriveSync(delay=900, reason='app'){
 
 function renderRecoveredData(){
   try{if(typeof populateSelectors==='function')populateSelectors()}catch(e){console.warn('populateSelectors',e)}
+  try{if(typeof renderAdmin==='function')renderAdmin()}catch(e){console.warn('renderAdmin',e)}
   try{if(typeof renderResults==='function')renderResults()}catch(e){console.warn('renderResults',e)}
   try{if(typeof renderCart==='function')renderCart()}catch(e){console.warn('renderCart',e)}
   try{if(typeof renderAliasTable==='function')renderAliasTable()}catch(e){console.warn('renderAliasTable',e)}
@@ -4173,6 +4308,66 @@ function renderRecoveredData(){
   try{if(typeof renderStatusV27==='function')renderStatusV27()}catch(e){console.warn('renderStatusV27',e)}
   try{if(typeof renderMaterialsExcelTable==='function')renderMaterialsExcelTable()}catch(e){console.warn('renderMaterialsExcelTable',e)}
   try{if(typeof renderSyncState==='function')renderSyncState()}catch(e){console.warn('renderSyncState',e)}
+  try{if(typeof window.bmRefreshScheduleBar==='function')window.bmRefreshScheduleBar()}catch(e){console.warn('bmRefreshScheduleBar',e)}
+}
+
+function mergeAppStateSafely(localState, remoteState){
+  if(!remoteState || typeof remoteState !== 'object') return localState;
+  const local = localState && typeof localState === 'object' ? localState : {};
+  const remote = { ...remoteState };
+
+  // Fusionar historial de pedidos sin perder registros creados en paralelo en otra PC
+  const localHist = Array.isArray(local.orderHistory) ? local.orderHistory : [];
+  const remoteHist = Array.isArray(remote.orderHistory) ? remote.orderHistory : [];
+  const histMap = new Map();
+  const orderKey = o => String(o?.id || `${o?.om||''}_${o?.centro||''}_${o?.createdAt||''}`);
+  const orderScore = o => {
+    const ts = String(o?.updatedAt || o?.fechaGuardadoHistorial || o?.createdAt || '');
+    const flags = (o?.controlArchivado ? 2 : 0) + (o?.devolucionArchivada ? 2 : 0) + (String(o?.reserva||'').trim() ? 1 : 0);
+    return `${ts}|${flags}`;
+  };
+  [...remoteHist, ...localHist].forEach(o => {
+    if(!o || typeof o !== 'object') return;
+    const k = orderKey(o);
+    const prev = histMap.get(k);
+    if(!prev) histMap.set(k, o);
+    else {
+      const mergedOrder = orderScore(o) >= orderScore(prev) ? { ...prev, ...o } : { ...o, ...prev };
+      mergedOrder.controlArchivado = Boolean(prev.controlArchivado || o.controlArchivado);
+      mergedOrder.devolucionArchivada = Boolean(prev.devolucionArchivada || o.devolucionArchivada);
+      mergedOrder.guardadoEnHistorial = Boolean(prev.guardadoEnHistorial || o.guardadoEnHistorial);
+      if(!String(mergedOrder.reserva||'').trim()){
+        mergedOrder.reserva = String(o.reserva || prev.reserva || '').trim();
+      }
+      histMap.set(k, mergedOrder);
+    }
+  });
+  remote.orderHistory = Array.from(histMap.values())
+    .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+
+  // Fusionar ediciones de control y devoluciones por clave
+  remote.controlEdits = { ...(remote.controlEdits || {}), ...(local.controlEdits || {}) };
+  remote.reservasEdits = { ...(remote.reservasEdits || {}), ...(local.reservasEdits || {}) };
+
+  // Fusionar plantillas, supervisores y unidades
+  const tplMap = new Map();
+  [...(Array.isArray(remote.templates) ? remote.templates : []), ...(Array.isArray(local.templates) ? local.templates : [])]
+    .forEach(t => { if(t && (t.id || t.name)) tplMap.set(String(t.id || t.name), t); });
+  remote.templates = Array.from(tplMap.values());
+  remote.supervisors = Array.from(new Set([...(Array.isArray(remote.supervisors) ? remote.supervisors : []), ...(Array.isArray(local.supervisors) ? local.supervisors : [])]));
+  const localNewerLists = String(local._listsUpdatedAt || '') > String(remote._listsUpdatedAt || '');
+  const deletedUnits = Array.from(new Set([...(Array.isArray(remote.deletedUnits) ? remote.deletedUnits : []), ...(Array.isArray(local.deletedUnits) ? local.deletedUnits : [])].map(u => String(u || '').trim().toUpperCase()).filter(Boolean)));
+  const deletedSet = new Set(deletedUnits);
+  const mergedUnits = Array.from(new Set([...(Array.isArray(remote.units) ? remote.units : []), ...(Array.isArray(local.units) ? local.units : [])].map(u => String(u || '').trim().toUpperCase()).filter(Boolean)));
+  remote.units = mergedUnits.filter(u => !deletedSet.has(u) || (localNewerLists && Array.isArray(local.units) && local.units.includes(u)));
+  remote.deletedUnits = deletedUnits.filter(u => !remote.units.includes(u)).slice(-100);
+  remote._listsUpdatedAt = localNewerLists ? local._listsUpdatedAt : (remote._listsUpdatedAt || local._listsUpdatedAt || '');
+
+  const localSched = normalizeDailySchedule(local.dailySchedule);
+  const remoteSched = normalizeDailySchedule(remote.dailySchedule);
+  remote.dailySchedule = String(localSched.updatedAt || '') > String(remoteSched.updatedAt || '') ? localSched : remoteSched;
+
+  return remote;
 }
 
 async function restoreFromDrive(options={}){
@@ -4225,7 +4420,8 @@ async function restoreFromDrive(options={}){
           m.image = localM.image;
         }
       });
-      state=migrateState(data.app);
+      const mergedApp = force ? data.app : mergeAppStateSafely(state, data.app);
+      state=migrateState(mergedApp);
       if(typeof window.bmMergeUsersAndLogsIntoState==='function'){
         window.bmMergeUsersAndLogsIntoState({
           userAccounts: prevUsers,
@@ -4233,7 +4429,7 @@ async function restoreFromDrive(options={}){
           authLogs: prevLogs
         });
       }
-      localStorage.setItem(KEY,JSON.stringify(state));
+      try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(_){}
       recoveredSomething = true;
     }else if(!stockOnly && typeof window.bmMergeUsersAndLogsIntoState==='function' && (data.app?.userAccounts || data.app?.authLogs)){
       window.bmMergeUsersAndLogsIntoState(data.app);
@@ -5903,26 +6099,51 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     rowCenterMap[c] = next;
     return next;
   }
+  function compactSearchStr(s){
+    return normv(s).replace(/[\s\/\-_.]+/g, '');
+  }
+  function parseSearchMode(qRaw){
+    const raw = String(qRaw || '').trim();
+    if (!raw) return { isMultiSearch: false, multiTokens: [], query: '' };
+    if (/[,;\n\r\t]/.test(raw)) {
+      const multiTokens = [...new Set(raw.split(/[,;\n\r\t]+/).map(normv).filter(Boolean))].slice(0, 100);
+      return { isMultiSearch: multiTokens.length > 1, multiTokens, query: normv(raw) };
+    }
+    const spaceTokens = raw.split(/\s+/).map(normv).filter(Boolean);
+    const allSapCodes = spaceTokens.length >= 2 && spaceTokens.every(t => /^(?:M-)?\d{5,}$/.test(t));
+    if (allSapCodes) {
+      const multiTokens = [...new Set(spaceTokens)].slice(0, 100);
+      return { isMultiSearch: multiTokens.length > 1, multiTokens, query: normv(raw) };
+    }
+    return { isMultiSearch: false, multiTokens: [], query: normv(raw) };
+  }
   function currentMaterials(){
     const qRaw = $v('#q')?.value || '';
-    const rawTokens = qRaw.trim().split(/[\s,;\n\r\t]+/).filter(Boolean);
+    const { isMultiSearch, multiTokens, query: q } = parseSearchMode(qRaw);
 
     let all = state.materials || [];
-    if (!qRaw.trim()) return all;
+    if (!q) return all;
 
-    const normTokens = [...new Set(rawTokens.map(normv))].slice(0, 100);
-
-    if (normTokens.length > 1) {
+    if (isMultiSearch) {
       const matched = [];
       const matchedCodes = new Set();
-      normTokens.forEach(tok => {
+      multiTokens.forEach(tok => {
         if (!tok) return;
-        let found = all.find(m => !matchedCodes.has(String(m.code)) && (normv(m.code) === tok || (m.aliases || []).map(normv).includes(tok)));
+        const tokCode = tok.replace(/^M-/, '');
+        const tokCompact = compactSearchStr(tok);
+        let found = all.find(m => !matchedCodes.has(String(m.code)) && (
+          normv(m.code) === tokCode ||
+          (m.aliases || []).some(a => normv(a) === tok || (tokCompact.length >= 2 && compactSearchStr(a) === tokCompact))
+        ));
         if (found) {
           matched.push(found);
           matchedCodes.add(String(found.code));
-        } else {
-          let partials = all.filter(m => !matchedCodes.has(String(m.code)) && (normv(m.code).includes(tok) || normv(m.description).includes(tok)));
+        } else if (tok.length >= 2) {
+          let partials = all.filter(m => !matchedCodes.has(String(m.code)) && (
+            normv(m.code).includes(tokCode) ||
+            normv(m.description).includes(tok) ||
+            (m.aliases || []).some(a => normv(a).includes(tok))
+          ));
           partials.forEach(p => {
             if (!matchedCodes.has(String(p.code))) {
               matched.push(p);
@@ -5934,29 +6155,40 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
       return matched;
     }
 
-    const q = normv(qRaw);
+    const qCompact = compactSearchStr(q);
     const score = m => {
       const code = normv(m.code), desc = normv(m.description), aliases = (m.aliases || []).map(normv);
+      const compactAliases = aliases.map(compactSearchStr);
       if (code === q) return 10000;
       if (code.startsWith(q)) return 9000;
       if (code.includes(q)) return 8000;
-      if (aliases.includes(q)) return 7000;
+      if (aliases.includes(q)) return 7500;
+      if (qCompact.length >= 2 && compactAliases.includes(qCompact)) return 7000;
       if (aliases.some(a => a.startsWith(q))) return 6000;
       if (aliases.some(a => a.includes(q))) return 5000;
+      if (qCompact.length >= 3 && compactAliases.some(ca => ca.includes(qCompact))) return 4500;
       if (desc === q) return 4000;
       if (desc.startsWith(q)) return 3000;
       if (desc.includes(q)) return 2000;
       const parts = q.split(/\s+/).filter(Boolean);
       if (parts.length > 0) {
-        if (parts.every(x => code.includes(x))) return 1500;
-        if (parts.every(x => aliases.some(a => a.includes(x)))) return 1200;
+        const matchToken = (text, tok) => {
+          if (tok.length === 1) {
+            return new RegExp('(?:^|[^A-Z0-9])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?:$|[^A-Z0-9])').test(text);
+          }
+          return text.includes(tok);
+        };
+        if (parts.every(x => matchToken(code, x))) return 1500;
+        if (parts.every(x => aliases.some(a => matchToken(a, x)))) return 1200;
         const hay = [code, desc, ...aliases].join(' ');
-        if (parts.every(x => hay.includes(x))) return 1000;
+        if (parts.every(x => matchToken(hay, x))) return 1000;
       }
       return 0;
     };
     return all.map(m => [m, score(m)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(x => x[0]);
   }
+  window.bmGetSearchResults = currentMaterials;
+  window.bmIsMultiSearchQuery = q => parseSearchMode(q).isMultiSearch;
   function buildRowWarnHtml(code, valOrSplit, mode, unit, isNoStockLimit){
     if(isNoStockLimit) return '';
     const s3 = totalStock(code, '1003'), s4 = totalStock(code, '1004');
@@ -5991,8 +6223,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
   }
   window.renderResults=function(){
     const qRaw = $v('#q')?.value || '';
-    const rawTokens = qRaw.trim().split(/[\s,;\n\r\t]+/).filter(Boolean);
-    const isMultiSearch = rawTokens.length > 1;
+    const { isMultiSearch, multiTokens: rawTokens } = parseSearchMode(qRaw);
     const isDev = typeof window.isDevolucion === 'function' ? window.isDevolucion() : false;
     const isNoStockLimit = isDev;
 
@@ -7791,6 +8022,70 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
   }
   window.printHistoryDocument = printHistoryDocument;
 
+  let histPage = 1;
+  let histPageSize = 60; // 0 = ver todos
+
+  function repeatOrderFromHistory(orderKey){
+    const { target: ord } = findOrderByControlKey39(orderKey);
+    if(!ord || !Array.isArray(ord.items) || !ord.items.length){
+      return msg('Este registro no contiene materiales para repetir.', true);
+    }
+    const applyRepeat = () => {
+      const targetCenter = String(ord.centro || '').includes('1004') ? '1004' : (String(ord.centro || '').includes('1003') ? '1003' : ($('#centroGlobal')?.value || '1003'));
+      if($('#centroGlobal') && ['1003','1004'].includes(targetCenter)){
+        $('#centroGlobal').value = targetCenter;
+        if($('#ce')) $('#ce').value = targetCenter;
+      }
+      const mov = String(ord.movimiento || 'PEDIDO').toUpperCase();
+      if($('#puesto') && ['PEDIDO','RESERVA','RECUPERO','DEVOLUCION'].includes(mov)){
+        $('#puesto').value = mov;
+        $('#puesto').dispatchEvent(new Event('change', { bubbles: true }));
+      }
+      if($('#dest') && ord.supervisor && Array.from($('#dest').options).some(o => o.value === ord.supervisor)){
+        $('#dest').value = ord.supervisor;
+      }
+      if($('#movil') && ord.unidadRecojo && Array.from($('#movil').options).some(o => o.value === ord.unidadRecojo)){
+        $('#movil').value = ord.unidadRecojo;
+      }
+      if($('#alimentadorPedido') && ord.alimentador) $('#alimentadorPedido').value = ord.alimentador;
+      if($('#distritoPedido') && ord.distrito) $('#distritoPedido').value = ord.distrito;
+      if($('#omPedido')) $('#omPedido').value = '';
+      if($('#reservaPedido')) $('#reservaPedido').value = '';
+
+      cart = ord.items.map(it => {
+        const code = String(it.code || it.MATRICULA || '').trim();
+        const mat = (state.materials || []).find(m => String(m.code) === code);
+        const qtyVal = String(Number(it.qty || it.CANT || 0) || '');
+        if(mat){
+          return { ...clone(mat), qty: qtyVal, available: availableStock(mat.code), allocations: null };
+        }
+        return {
+          code,
+          description: String(it.description || it.DESCRIPCION || ''),
+          unit: String(it.unit || it.UNIDAD || 'UND'),
+          aliases: [],
+          qty: qtyVal,
+          available: availableStock(code),
+          allocations: null
+        };
+      });
+      if(typeof renderCart === 'function') renderCart();
+      if(typeof showView === 'function') showView('orderView');
+      msg(`🔁 Pedido repetido con ${cart.length} material(es). Revisa el N° de OM y cantidades antes de grabar.`);
+    };
+
+    if(Array.isArray(cart) && cart.length > 0 && typeof window.customConfirm === 'function'){
+      window.customConfirm(
+        `Tu carrito actual tiene ${cart.length} material(es).\n\n¿Deseas reemplazarlo con los ${ord.items.length} material(es) de este pedido?`,
+        applyRepeat,
+        null,
+        { title: 'Repetir pedido del historial', okText: '🔁 Sí, cargar pedido', okClass: 'btn primary' }
+      );
+    } else {
+      applyRepeat();
+    }
+  }
+
   function renderHistory37(){
     const view = $('#historyView'); if(!view) return;
     const all = detailRows37();
@@ -7806,7 +8101,14 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
 
     const isFiltered = histFilterType !== 'ALL' || histFilterSearch || histFilterReserva || histFilterMatricula || histFilterDateFrom || histFilterDateTo || histFilterCenter !== 'ALL' || histFilterSupervisor !== 'ALL';
 
-    const detailHtml = filtered.map(r => {
+    const effectiveSize = histPageSize > 0 ? histPageSize : Math.max(1, filtered.length);
+    const totalPages = Math.max(1, Math.ceil(filtered.length / effectiveSize));
+    if(histPage > totalPages) histPage = totalPages;
+    if(histPage < 1) histPage = 1;
+    const startIdx = (histPage - 1) * effectiveSize;
+    const pagedRows = histPageSize > 0 ? filtered.slice(startIdx, startIdx + effectiveSize) : filtered;
+
+    const detailHtml = pagedRows.map(r => {
       let badgeStyle = '';
       let badgeIcon = '';
       if (r.tipo === 'RESERVA') {
@@ -7843,6 +8145,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
         <td>${esc(r.lote || '---')}</td>
         <td>${esc(r.unidadRecojo || '---')}</td>
         <td>${typeof window.bmFormatOperatorBadge === 'function' ? window.bmFormatOperatorBadge(r.creadoPor, r.creadoPorNombre) : esc(r.creadoPor || '---')}</td>
+        <td style="text-align:center;white-space:nowrap"><button type="button" class="btn secondary" data-repeat-order="${esc(r.orderKey)}" style="padding:4px 9px;font-size:11.5px;font-weight:700" title="Cargar los materiales de este pedido en el carrito actual">🔁 Repetir</button></td>
       </tr>`;
     }).join('');
 
@@ -7938,21 +8241,47 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
               <th>LOTE</th>
               <th>UNIDAD RECOJO</th>
               <th>REGISTRADO POR</th>
+              <th style="text-align:center">ACCIÓN</th>
             </tr>
           </thead>
           <tbody>${detailHtml}</tbody>
         </table>
         ${!filtered.length ? '<div class="v39-empty">No se encontraron materiales en el historial con los filtros aplicados.</div>' : ''}
       </div>
+      ${filtered.length > 0 ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px">
+        <span style="color:var(--muted)">Mostrando ${startIdx + 1}–${Math.min(startIdx + pagedRows.length, filtered.length)} de <b>${filtered.length}</b> registros</span>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="btn secondary" id="histPrevPageBtn" ${histPage <= 1 || histPageSize === 0 ? 'disabled' : ''}>← Anterior</button>
+          <span style="font-weight:700">Página ${histPage} / ${totalPages}</span>
+          <button type="button" class="btn secondary" id="histNextPageBtn" ${histPage >= totalPages || histPageSize === 0 ? 'disabled' : ''}>Siguiente →</button>
+          <select id="histPageSizeSelect" style="padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-weight:700">
+            <option value="60" ${histPageSize === 60 ? 'selected' : ''}>60 por página</option>
+            <option value="120" ${histPageSize === 120 ? 'selected' : ''}>120 por página</option>
+            <option value="0" ${histPageSize === 0 ? 'selected' : ''}>Ver todos (${filtered.length})</option>
+          </select>
+        </div>
+      </div>` : ''}
     </div>`;
 
     $('#v39ExportDetail')?.addEventListener('click', exportDetail37);
     $('#v39PrintHistory')?.addEventListener('click', printHistoryDocument);
 
+    view.querySelectorAll('[data-repeat-order]').forEach(btn => {
+      btn.addEventListener('click', () => repeatOrderFromHistory(btn.dataset.repeatOrder));
+    });
+    $('#histPrevPageBtn')?.addEventListener('click', () => { if(histPage > 1){ histPage--; renderHistory37(); } });
+    $('#histNextPageBtn')?.addEventListener('click', () => { if(histPage < totalPages){ histPage++; renderHistory37(); } });
+    $('#histPageSizeSelect')?.addEventListener('change', (e) => {
+      histPageSize = Number(e.target.value) || 0;
+      histPage = 1;
+      renderHistory37();
+    });
+
     // Pill event listeners
     view.querySelectorAll('[data-hist-type]').forEach(btn => {
       btn.addEventListener('click', () => {
         histFilterType = btn.dataset.histType;
+        histPage = 1;
         renderHistory37();
       });
     });
@@ -7961,6 +8290,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     const searchInp = $('#histSearchInput');
     searchInp?.addEventListener('input', (e) => {
       histFilterSearch = e.target.value;
+      histPage = 1;
       renderHistory37();
       const nextInput = $('#histSearchInput');
       if (nextInput) {
@@ -7973,6 +8303,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     const resInp = $('#histReservaInput');
     resInp?.addEventListener('input', (e) => {
       histFilterReserva = e.target.value;
+      histPage = 1;
       renderHistory37();
       const nextInput = $('#histReservaInput');
       if (nextInput) {
@@ -7985,6 +8316,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     const matInp = $('#histMatriculaInput');
     matInp?.addEventListener('input', (e) => {
       histFilterMatricula = e.target.value;
+      histPage = 1;
       renderHistory37();
       const nextInput = $('#histMatriculaInput');
       if (nextInput) {
@@ -7996,20 +8328,24 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     // Dates
     $('#histDateFrom')?.addEventListener('change', (e) => {
       histFilterDateFrom = e.target.value;
+      histPage = 1;
       renderHistory37();
     });
     $('#histDateTo')?.addEventListener('change', (e) => {
       histFilterDateTo = e.target.value;
+      histPage = 1;
       renderHistory37();
     });
 
     // Center and Supervisor
     $('#histCenterSelect')?.addEventListener('change', (e) => {
       histFilterCenter = e.target.value;
+      histPage = 1;
       renderHistory37();
     });
     $('#histSupervisorSelect')?.addEventListener('change', (e) => {
       histFilterSupervisor = e.target.value;
+      histPage = 1;
       renderHistory37();
     });
 
@@ -8023,6 +8359,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
       histFilterDateTo = '';
       histFilterCenter = 'ALL';
       histFilterSupervisor = 'ALL';
+      histPage = 1;
       renderHistory37();
     });
   }
@@ -13618,6 +13955,10 @@ html[data-theme="dark"] .v47-force-pw-box{background:#451a03;color:#fde68a;borde
       if(pInp) pInp.value = '';
       applyUserDefaultsToOrderForm(data.user);
       loadUsersFromServer().catch(() => {});
+      if(typeof restoreFromDrive === 'function' && navigator.onLine){
+        const cfgNow = typeof syncConfig === 'function' ? syncConfig() : null;
+        if(cfgNow?.url) restoreFromDrive({ silent: true }).catch(() => {});
+      }
       updateDriveLoginPill('☁️ Sesión validada en servidor y respaldada en Drive');
       if(typeof msg === 'function') msg(`Bienvenido, ${data.user.fullName || data.user.username}.`);
 
@@ -14221,6 +14562,1102 @@ html[data-theme="dark"] .v47-force-pw-box{background:#451a03;color:#fde68a;borde
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initV46, { once: true });
   else initV46();
+})();
+</script>
+
+<style id="v475DailyScheduleStyles">
+.order-data-search .v30-order-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 6px!important}
+.bm-sched-head-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bm-sched-head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
+.bm-sched-select{min-height:30px!important;height:30px!important;padding:3px 8px!important;border-radius:7px!important;border:1px solid var(--blue,#1d70b8)!important;background:var(--panel,#fff)!important;color:var(--text,#0f172a)!important;font-size:12px!important;font-weight:700!important;max-width:340px;cursor:pointer}
+.bm-sched-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px!important;min-height:30px!important;border-radius:7px!important;font-size:12px!important;font-weight:700!important;cursor:pointer;white-space:nowrap}
+.bm-sched-btn-primary{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
+.bm-sched-btn-primary:hover{background:#dbeafe}
+.bm-sched-btn-soft{background:var(--bg,#f8fafc);color:var(--text,#0f172a);border:1px solid var(--line,#cbd5e1)}
+.bm-sched-btn-soft:hover{background:#e2e8f0}
+html[data-theme="dark"] .bm-sched-btn-primary{background:#172554;color:#93c5fd;border-color:#1d4ed8}
+html[data-theme="dark"] .bm-sched-btn-soft{background:#1e293b;color:#e2e8f0;border-color:#334155}
+.bm-sched-badge{display:inline-flex;align-items:center;justify-content:center;padding:1px 6px;border-radius:999px;background:#1d4ed8;color:#fff;font-size:10.5px;font-weight:800}
+.bm-sched-group-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0 6px;padding:5px 9px;border-radius:8px;background:#f0f9ff;border:1px solid #bae6fd;font-size:11.5px;color:#0c4a6e}
+html[data-theme="dark"] .bm-sched-group-bar{background:#0c233a;border-color:#1e4976;color:#bae6fd}
+.bm-sched-group-bar .bm-chip-unit{padding:2px 8px;border-radius:6px;border:1px solid #7dd3fc;background:#fff;color:#0369a1;font-weight:800;font-size:11px;cursor:pointer;transition:.15s}
+.bm-sched-group-bar .bm-chip-unit.active{background:#0284c7;color:#fff;border-color:#0284c7}
+html[data-theme="dark"] .bm-sched-group-bar .bm-chip-unit{background:#102a43;color:#7dd3fc;border-color:#0284c7}
+html[data-theme="dark"] .bm-sched-group-bar .bm-chip-unit.active{background:#0284c7;color:#fff}
+dialog#dailyScheduleDialog{border:none;border-radius:14px;padding:0;max-width:980px;width:min(96vw,980px);max-height:92vh;background:var(--panel,#fff);color:var(--text,#0f172a);box-shadow:0 24px 60px rgba(15,23,42,.35)}
+dialog#dailyScheduleDialog::backdrop{background:rgba(15,23,42,.6);backdrop-filter:blur(2px)}
+.bm-ds-wrap{display:flex;flex-direction:column;max-height:92vh}
+.bm-ds-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#e2e8f0)}
+.bm-ds-head h3{margin:2px 0 0;font-size:18px}
+.bm-ds-body{padding:14px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
+.bm-ds-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.bm-ds-grid{grid-template-columns:1fr}.bm-sched-select{max-width:100%;width:100%}}
+.bm-ds-card{border:1px solid var(--line,#cbd5e1);border-radius:10px;padding:12px;background:var(--bg,#f8fafc);display:flex;flex-direction:column;gap:8px}
+.bm-ds-card h4{margin:0;font-size:13.5px;color:var(--navy,#0f2942);display:flex;align-items:center;gap:6px}
+html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
+.bm-ds-textarea{width:100%;min-height:92px;padding:8px 10px;border:1px solid var(--line,#cbd5e1);border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--panel,#fff);color:var(--text,#0f172a);resize:vertical}
+.bm-ds-table-wrap{max-height:270px;overflow:auto;border:1px solid var(--line,#cbd5e1);border-radius:9px;background:var(--panel,#fff)}
+.bm-ds-table{width:100%;border-collapse:collapse;font-size:12px}
+.bm-ds-table th{position:sticky;top:0;background:var(--navy,#0f2942);color:#fff;padding:7px 8px;text-align:left;font-size:11px;white-space:nowrap;z-index:2}
+.bm-ds-table td{padding:5px 7px;border-bottom:1px solid var(--line,#e2e8f0);vertical-align:middle}
+.bm-ds-table input,.bm-ds-table select{padding:4px 6px;border:1px solid var(--line,#cbd5e1);border-radius:6px;font-size:11.5px;background:var(--bg,#f8fafc);color:var(--text,#0f172a);width:100%}
+.bm-ds-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 18px;border-top:1px solid var(--line,#e2e8f0);background:var(--bg,#f8fafc)}
+</style>
+
+<dialog id="dailyScheduleDialog" aria-label="Programación diaria de OMs y unidades">
+  <div class="bm-ds-wrap">
+    <div class="bm-ds-head">
+      <div>
+        <div class="ey">AUTOLLENADO DE DATOS DEL PEDIDO</div>
+        <h3>📅 Programación diaria de OMs y Unidades</h3>
+        <p class="small" style="margin:3px 0 0;color:var(--muted)">Sube tu Excel de programación tal cual lo preparas (DRE-FR-006 + Grupo de Trabajo), descarga la plantilla o pega tus filas una sola vez.</p>
+      </div>
+      <button type="button" class="btn secondary" id="bmDsCloseBtn">✕</button>
+    </div>
+
+    <div class="bm-ds-body">
+      <div class="bm-ds-grid">
+        <div class="bm-ds-card">
+          <h4>1️⃣ Subir archivo Excel completo o usar plantilla</h4>
+          <p class="small" style="margin:0;color:var(--muted)">Si subes tu Excel completo (.xlsx/.xls), la web cruza automáticamente la hoja de <b>OMs</b> con la hoja de <b>Grupos / Unidades / Sede</b> en un solo paso.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="file" id="bmDsFileInput" accept=".xlsx,.xls,.csv" style="display:none"/>
+            <button type="button" class="btn primary" id="bmDsUploadBtn" style="font-weight:700">📤 Subir Excel (.xlsx / .xls)</button>
+            <button type="button" class="btn secondary" id="bmDsTemplateBtn" style="font-weight:700">📥 Descargar plantilla Excel</button>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:2px">
+            <span>📅 Fecha programada:</span>
+            <input type="date" id="bmDsDateInput" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)"/>
+          </label>
+        </div>
+
+        <div class="bm-ds-card">
+          <h4>2️⃣ O pegar filas directo desde Excel (Ctrl+V)</h4>
+          <textarea id="bmDsPasteOm" class="bm-ds-textarea" placeholder="Pega aquí las filas copiadas de tu Excel (Tabla 1 de OMs o Plantilla con columna UNIDAD)."></textarea>
+          <details id="bmDsGroupDetails" style="font-size:12px">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">➕ Opcional: pegar tabla de Grupos / Unidades (si tu tabla 1 no tiene columna Unidad)</summary>
+            <textarea id="bmDsPasteGroup" class="bm-ds-textarea" style="margin-top:6px;min-height:74px" placeholder="Pega aquí el bloque 'GRUPO DE TRABAJO EN LA OPERACION' (Abreviatura, Grupo, Horario, Unidades, Sede)."></textarea>
+          </details>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn primary" id="bmDsParsePasteBtn" style="font-weight:700">⚡ Procesar texto pegado</button>
+            <span class="small" id="bmDsParseStatus" style="color:var(--muted)"></span>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <strong style="font-size:13px">Vista previa de OMs cargadas:</strong>
+          <span class="badge" id="bmDsCountBadge">0 OMs</span>
+          <span class="small" id="bmDsSupMapBadge" style="color:var(--muted)"></span>
+        </div>
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
+          <input type="checkbox" id="bmDsAddNewUnitsChk" checked/>
+          Agregar placas nuevas de la programación a Unidades móviles
+        </label>
+      </div>
+
+      <div class="bm-ds-table-wrap">
+        <table class="bm-ds-table">
+          <thead>
+            <tr>
+              <th>OM</th>
+              <th>Alim. / Distrito</th>
+              <th>Supervisor</th>
+              <th>Almacén</th>
+              <th>Unidad móvil</th>
+              <th>Descripción</th>
+              <th style="width:36px"></th>
+            </tr>
+          </thead>
+          <tbody id="bmDsPreviewBody">
+            <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Sube tu Excel o pega filas arriba para previsualizar las OMs del día.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="bm-ds-foot">
+      <button type="button" class="btn danger" id="bmDsClearBtn">🗑️ Borrar programación</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn secondary" id="bmDsCancelBtn">Cerrar</button>
+        <button type="button" class="btn success" id="bmDsSaveBtn" style="font-weight:800">💾 Guardar programación y sincronizar</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script id="v475DailyScheduleModule">
+(function(){
+  'use strict';
+
+  const MONTHS_ES = {
+    ene:1,enero:1,feb:2,febrero:2,mar:3,marzo:3,abr:4,abril:4,may:5,mayo:5,jun:6,junio:6,
+    jul:7,julio:7,ago:8,agosto:8,sep:9,set:9,sept:9,septiembre:9,setiembre:9,
+    oct:10,octubre:10,nov:11,noviembre:11,dic:12,diciembre:12
+  };
+
+  let draftItems = [];
+  let draftSupMap = {};
+  let draftDate = '';
+  let draftLabel = '';
+
+  const escH = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const stripAcc = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const normKey = v => stripAcc(v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  function getSchedule(){
+    if(typeof state === 'undefined' || !state) return { date:'', label:'', updatedAt:'', updatedBy:'', items:[], supMap:{} };
+    if(typeof normalizeDailySchedule === 'function'){
+      state.dailySchedule = normalizeDailySchedule(state.dailySchedule);
+    } else if(!state.dailySchedule){
+      state.dailySchedule = { date:'', label:'', updatedAt:'', updatedBy:'', items:[], supMap:{} };
+    }
+    return state.dailySchedule;
+  }
+
+  function parseSpanishDate(val){
+    if(val === null || val === undefined || val === '') return '';
+    if(typeof val === 'number' && val > 30000 && val < 70000){
+      try{
+        if(window.XLSX?.SSF?.parse_date_code){
+          const d = XLSX.SSF.parse_date_code(val);
+          if(d && d.y && d.m && d.d){
+            return `${String(d.y).padStart(4,'0')}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`;
+          }
+        }
+      }catch(_){}
+    }
+    const raw = stripAcc(String(val)).trim();
+    if(!raw) return '';
+    const iso = raw.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+    if(iso) return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
+
+    const dmy = raw.match(/\b(\d{1,2})[-/](\d{1,2})[-/](20\d{2})\b/);
+    if(dmy) return `${dmy[3]}-${dmy[2].padStart(2,'0')}-${dmy[1].padStart(2,'0')}`;
+
+    const esLong = raw.toLowerCase().match(/\b(\d{1,2})\s*(?:de\s*)?([a-z]{3,12})(?:\s*(?:de\s*)?(20\d{2}))?\b/);
+    if(esLong && MONTHS_ES[esLong[2]]){
+      const day = String(Number(esLong[1])).padStart(2,'0');
+      const mon = String(MONTHS_ES[esLong[2]]).padStart(2,'0');
+      const yr = esLong[3] || String(new Date().getFullYear());
+      return `${yr}-${mon}-${day}`;
+    }
+    return '';
+  }
+
+  function parseCentro(val){
+    const up = stripAcc(val).toUpperCase();
+    if(!up) return '';
+    if(up.includes('1004') || up.includes('VITARTE') || /\bVIT\b/.test(up)) return '1004';
+    if(up.includes('1003') || up.includes('SAN JUAN') || /\bSJ[ML]?\b/.test(up)) return '1003';
+    return '';
+  }
+
+  function extractUnits(val){
+    const raw = stripAcc(val).toUpperCase();
+    if(!raw) return [];
+    const plates = raw.match(/\b[A-Z0-9]{2,4}-[A-Z0-9]{2,4}\b/g) || [];
+    if(plates.length) return [...new Set(plates.map(p => p.trim()))];
+    const parts = raw.split(/[\r\n,;/|]+/).map(s => s.trim()).filter(s => /^[A-Z0-9-]{5,10}$/.test(s));
+    return [...new Set(parts)];
+  }
+
+  function matchSupervisor(rawName){
+    const sups = Array.isArray(state?.supervisors) ? state.supervisors : [];
+    const inits = (state?.supervisorInitials && typeof state.supervisorInitials === 'object') ? state.supervisorInitials : {};
+    const clean = stripAcc(rawName).toUpperCase().replace(/\./g, ' ').replace(/\s+/g, ' ').trim();
+    if(!clean) return '';
+    const compact = clean.replace(/\s+/g, '');
+
+    // 1. Exact match in state.supervisors
+    const exact = sups.find(s => normKey(s) === compact);
+    if(exact) return exact;
+
+    // 2. Match via initials + surname (e.g. "U. TORRES" -> initials "UT" + surname "TORRES" -> "HTORRES")
+    const tokens = clean.split(' ').filter(Boolean);
+    const firstInitial = tokens[0]?.[0] || '';
+    const lastName = tokens.length > 1 ? tokens[tokens.length - 1] : compact;
+    const candidateInit = tokens.length > 1 ? (firstInitial + (lastName[0] || '')) : '';
+
+    if(candidateInit){
+      const byInitAndLast = sups.find(s => {
+        const si = normKey(inits[s] || '');
+        const sn = normKey(s);
+        return si === candidateInit && lastName.length >= 3 && sn.endsWith(lastName);
+      });
+      if(byInitAndLast) return byInitAndLast;
+    }
+
+    // 3. Unique surname match (>= 4 chars)
+    if(lastName.length >= 4){
+      const bySurname = sups.filter(s => normKey(s).endsWith(lastName));
+      if(bySurname.length === 1) return bySurname[0];
+    }
+
+    // 4. Return compact form if no catalog match
+    return compact;
+  }
+
+  function lookupDistrictForAlim(alim){
+    const dict = window.ALIMENTADORES || {};
+    const raw = stripAcc(alim).toUpperCase().replace(/[–—]/g, '-').replace(/\s+/g, '');
+    if(!raw) return '';
+    if(Array.isArray(dict[raw]) && dict[raw].length) return dict[raw].join(' / ');
+    const hy = raw.replace(/^([A-ZÑ]+)-?(\d+)$/, '$1-$2');
+    if(Array.isArray(dict[hy]) && dict[hy].length) return dict[hy].join(' / ');
+    const noHy = raw.replace(/[^A-Z0-9]/g, '');
+    for(const [k, v] of Object.entries(dict)){
+      if(k.replace(/[^A-Z0-9]/g, '') === noHy && Array.isArray(v) && v.length) return v.join(' / ');
+    }
+    return '';
+  }
+
+  function parseTSVWithQuotes(text){
+    const rows = [];
+    let row = [];
+    let cell = '';
+    let inQuotes = false;
+    const s = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+    for(let i = 0; i < s.length; i++){
+      const ch = s[i];
+      if(inQuotes){
+        if(ch === '"' && s[i + 1] === '"'){
+          cell += '"';
+          i++;
+        } else if(ch === '"'){
+          inQuotes = false;
+        } else {
+          cell += ch;
+        }
+      } else {
+        if(ch === '"'){
+          inQuotes = true;
+        } else if(ch === '\t'){
+          row.push(cell.trim());
+          cell = '';
+        } else if(ch === '\n'){
+          row.push(cell.trim());
+          if(row.some(x => x !== '')) rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+    }
+    row.push(cell.trim());
+    if(row.some(x => x !== '')) rows.push(row);
+    return rows;
+  }
+
+  function sheetToMergedMatrix(ws){
+    const matrix = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
+    const merges = Array.isArray(ws['!merges']) ? ws['!merges'] : [];
+    merges.forEach(m => {
+      if(!m || !m.s || !m.e) return;
+      const topVal = matrix[m.s.r]?.[m.s.c];
+      if(topVal === undefined || topVal === null || String(topVal).trim() === '') return;
+      for(let r = m.s.r; r <= m.e.r; r++){
+        if(!matrix[r]) matrix[r] = [];
+        for(let c = m.s.c; c <= m.e.c; c++){
+          if(matrix[r][c] === undefined || matrix[r][c] === null || String(matrix[r][c]).trim() === ''){
+            matrix[r][c] = topVal;
+          }
+        }
+      }
+    });
+    return matrix;
+  }
+
+  function extractScheduleFromMatrices(matrices){
+    const items = [];
+    const supMap = {};
+    const groupUnitsMap = {};
+    let detectedDate = '';
+    let detectedLabel = '';
+
+    const putSupEntry = (rawSup, centro, unidades, grupo) => {
+      const cleanRaw = String(rawSup || '').trim();
+      if(!cleanRaw || /^(ABREVIATURA|GRUPO|HORARIO|UNIDADES|SEDE|ADM|ANA|COOR|DM|ENTR|INS|VAC|LIC|PRUE|SUPERV)$/i.test(stripAcc(cleanRaw))) return;
+      const matched = matchSupervisor(cleanRaw);
+      const compactRaw = normKey(cleanRaw);
+      const keys = [...new Set([matched, compactRaw].filter(Boolean))];
+      keys.forEach(k => {
+        const prev = supMap[k] || { rawName: cleanRaw, grupo: '', centro: '', unidades: [] };
+        supMap[k] = {
+          rawName: prev.rawName || cleanRaw,
+          grupo: grupo || prev.grupo || '',
+          centro: centro || prev.centro || '',
+          unidades: [...new Set([...(prev.unidades || []), ...(unidades || [])])]
+        };
+      });
+    };
+
+    // Pass 1: Extract dates & Group/Units tables across all matrices
+    matrices.forEach(matrix => {
+      if(!Array.isArray(matrix) || !matrix.length) return;
+
+      // Scan top rows for document FECHA (skip ISO format revision box rows like CÓDIGO/REVISIÓN/APROBADO/PÁGINA)
+      for(let r = 0; r < Math.min(matrix.length, 15); r++){
+        const row = matrix[r] || [];
+        const rowJoined = stripAcc(row.map(x => String(x ?? '')).join(' ')).toUpperCase();
+        if(/\b(CODIGO|REVISION|APROBADO|PAGINA)\b/.test(rowJoined)) continue;
+        for(let c = 0; c < row.length; c++){
+          const cellStr = String(row[c] ?? '').trim();
+          if(!cellStr) continue;
+          if(/fecha/i.test(stripAcc(cellStr))){
+            const nextStr = String(row[c + 1] ?? '').trim();
+            const candidate = (cellStr.includes(':') ? cellStr.split(':').slice(1).join(':') : nextStr || cellStr).trim();
+            const iso = parseSpanishDate(candidate);
+            if(iso && (!detectedDate || iso > detectedDate)){
+              detectedDate = iso;
+              detectedLabel = candidate;
+            }
+          }
+        }
+      }
+
+      // Detect "PROGRAMACION DE UNIDADES" (Placa | Horario | Sede | Grupo)
+      for(let r = 0; r < matrix.length; r++){
+        const rowNorm = (matrix[r] || []).map(x => stripAcc(x).toUpperCase().trim());
+        const placaCol = rowNorm.findIndex(x => /^(JUEVES|LUNES|MARTES|MIERCOLES|VIERNES|SABADO|DOMINGO|PLACA|UNIDAD|\d{1,2}-[A-Z]{3})/.test(x));
+        const sedeCol = rowNorm.findIndex((x, idx) => idx > placaCol && (x === 'SEDE' || x === 'BASE' || x === 'ALMACEN'));
+        const grpCol = rowNorm.findIndex((x, idx) => idx > placaCol && x === 'GRUPO');
+        if(placaCol >= 0 && sedeCol >= 0 && grpCol >= 0){
+          for(let rr = r + 1; rr < matrix.length; rr++){
+            const rrRow = matrix[rr] || [];
+            const units = extractUnits(rrRow[placaCol]);
+            const grp = String(rrRow[grpCol] ?? '').trim();
+            const centro = parseCentro(rrRow[sedeCol]);
+            if(!units.length && !grp) continue;
+            if(grp && /^\d+$/.test(grp)){
+              if(!groupUnitsMap[grp]) groupUnitsMap[grp] = { centro: '', unidades: [] };
+              if(centro && !groupUnitsMap[grp].centro) groupUnitsMap[grp].centro = centro;
+              units.forEach(u => {
+                if(!groupUnitsMap[grp].unidades.includes(u)) groupUnitsMap[grp].unidades.push(u);
+              });
+            }
+          }
+        }
+
+        // Detect "GRUPO DE TRABAJO EN LA OPERACION" (Abreviatura | Grupo | Horario | Unidades | Sede)
+        const abrevCol = rowNorm.findIndex(x => x.includes('ABREVIATURA') || x === 'SUPERVISOR' || x === 'RESPONSABLE');
+        const unitsCol = rowNorm.findIndex(x => x === 'UNIDADES' || x === 'UNIDAD' || x.includes('UNIDADES'));
+        const sedeGrpCol = rowNorm.findIndex(x => x === 'SEDE' || x === 'ALMACEN' || x === 'BASE');
+        if(abrevCol >= 0 && (unitsCol >= 0 || sedeGrpCol >= 0)){
+          // Group column is usually right next to Abreviatura or explicitly named GRUPO
+          let gCol = rowNorm.findIndex((x, idx) => idx > abrevCol && (x === 'GRUPO' || /^\d{1,2}-[A-Z]{3}$/.test(x)));
+          if(gCol < 0 && abrevCol + 1 < rowNorm.length && abrevCol + 1 !== unitsCol && abrevCol + 1 !== sedeGrpCol){
+            gCol = abrevCol + 1;
+          }
+          let curGrp = '', curCentro = '', curUnits = [];
+          const grpFallback = {};
+          for(let rr = r + 1; rr < matrix.length; rr++){
+            const rrRow = matrix[rr] || [];
+            const supCell = String(rrRow[abrevCol] ?? '').trim();
+            const grpCell = gCol >= 0 ? String(rrRow[gCol] ?? '').trim() : '';
+            const uCell = unitsCol >= 0 ? extractUnits(rrRow[unitsCol]) : [];
+            const cCell = sedeGrpCol >= 0 ? parseCentro(rrRow[sedeGrpCol]) : '';
+
+            if(grpCell && grpCell !== curGrp){
+              curGrp = grpCell;
+              curCentro = cCell || grpFallback[curGrp]?.centro || groupUnitsMap[curGrp]?.centro || '';
+              curUnits = uCell.length ? uCell : (grpFallback[curGrp]?.unidades || groupUnitsMap[curGrp]?.unidades || []);
+            } else {
+              if(cCell) curCentro = cCell;
+              if(uCell.length) curUnits = uCell;
+            }
+            if(curGrp && /^\d+$/.test(curGrp)){
+              if(!grpFallback[curGrp]) grpFallback[curGrp] = { centro: '', unidades: [] };
+              if(curCentro) grpFallback[curGrp].centro = curCentro;
+              if(curUnits.length) grpFallback[curGrp].unidades = [...new Set([...grpFallback[curGrp].unidades, ...curUnits])];
+            }
+            if(supCell && (curCentro || curUnits.length)){
+              const mergedUnits = [...new Set([...(curUnits || []), ...(groupUnitsMap[curGrp]?.unidades || [])])];
+              putSupEntry(supCell, curCentro || groupUnitsMap[curGrp]?.centro || '', mergedUnits, curGrp);
+            }
+          }
+        }
+      }
+    });
+
+    // Pass 2: Extract OM table rows across all matrices
+    matrices.forEach(matrix => {
+      if(!Array.isArray(matrix) || !matrix.length) return;
+      let headerIdx = -1;
+      let cols = { om:-1, desc:-1, alim:-1, kv:-1, circ:-1, resp:-1, unit:-1, centro:-1, fecha:-1 };
+
+      for(let r = 0; r < matrix.length; r++){
+        const rowNorm = (matrix[r] || []).map(x => stripAcc(x).toUpperCase().replace(/\./g,'').trim());
+        const omIdx = rowNorm.findIndex(x => x === 'OM' || x === 'ORDEN' || x === 'NRO OM' || x === 'NUMERO OM');
+        if(omIdx >= 0){
+          const alimIdx = rowNorm.findIndex(x => x === 'ALIM' || x.startsWith('ALIMENTADOR'));
+          const respIdx = rowNorm.findIndex(x => x.includes('RESPONSABLE') || x.includes('SUPERVISOR') || x === 'ENCARGADO');
+          const descIdx = rowNorm.findIndex(x => x.includes('DESCRIPCION'));
+          if(alimIdx >= 0 || respIdx >= 0 || descIdx >= 0){
+            headerIdx = r;
+            cols = {
+              om: omIdx,
+              desc: descIdx,
+              alim: alimIdx,
+              kv: rowNorm.findIndex(x => x === 'KV'),
+              circ: rowNorm.findIndex(x => x.includes('CIRCUITO')),
+              resp: respIdx,
+              unit: rowNorm.findIndex(x => x.includes('UNIDAD') || x === 'PLACA' || x === 'MOVIL'),
+              centro: rowNorm.findIndex(x => x === 'ALMACEN' || x === 'CENTRO' || x === 'SEDE'),
+              fecha: rowNorm.findIndex(x => x === 'FECHA')
+            };
+            break;
+          }
+        }
+      }
+
+      const startRow = headerIdx >= 0 ? headerIdx + 1 : 0;
+      for(let r = startRow; r < matrix.length; r++){
+        const row = (matrix[r] || []).map(x => String(x ?? '').trim());
+        if(!row.some(Boolean)) continue;
+
+        let om = '';
+        let desc = '';
+        let alim = '';
+        let kv = '';
+        let circ = '';
+        let respRaw = '';
+        let explicitUnits = [];
+        let explicitCentro = '';
+        let rowFecha = '';
+
+        if(headerIdx >= 0){
+          const rawOm = (row[cols.om] || '').replace(/\.0$/, '').trim();
+          if(!/^\d{5,12}$/.test(rawOm)) continue;
+          om = rawOm;
+          desc = cols.desc >= 0 ? (row[cols.desc] || '') : '';
+          alim = cols.alim >= 0 ? (row[cols.alim] || '').toUpperCase() : '';
+          kv = cols.kv >= 0 ? (row[cols.kv] || '').toUpperCase() : '';
+          circ = cols.circ >= 0 ? (row[cols.circ] || '') : '';
+          respRaw = cols.resp >= 0 ? (row[cols.resp] || '').toUpperCase() : '';
+          explicitUnits = cols.unit >= 0 ? extractUnits(row[cols.unit]) : [];
+          explicitCentro = cols.centro >= 0 ? parseCentro(row[cols.centro]) : '';
+          rowFecha = cols.fecha >= 0 ? parseSpanishDate(row[cols.fecha]) : '';
+        } else {
+          // Headerless paste fallback: detect columns by pattern!
+          const omPos = row.findIndex(c => /^\d{6,12}$/.test(c.replace(/\.0$/, '')));
+          if(omPos < 0) continue;
+          om = row[omPos].replace(/\.0$/, '');
+          row.forEach((cell, idx) => {
+            if(idx === omPos || !cell) return;
+            const dIso = !rowFecha ? parseSpanishDate(cell) : '';
+            if(dIso){ rowFecha = dIso; return; }
+            const cFound = !explicitCentro ? parseCentro(cell) : '';
+            if(cFound && /^(1003|1004|VITARTE|SAN JUAN)/i.test(stripAcc(cell))){ explicitCentro = cFound; return; }
+            const uFound = extractUnits(cell);
+            if(uFound.length && /^[A-Z0-9-]{5,10}$/i.test(cell.trim())){ explicitUnits.push(...uFound); return; }
+            if(!alim && (/^[A-Z]{1,3}-\d{1,3}$/i.test(cell) || /^SET\s+[A-Z0-9]+$/i.test(cell) || lookupDistrictForAlim(cell))){
+              alim = cell.toUpperCase();
+              return;
+            }
+            if(!kv && /^\d+(?:[.,]\d+)?\s*KV$/i.test(cell)){ kv = cell.toUpperCase(); return; }
+            if(!respRaw && (/^[A-ZÁÉÍÓÚÑ]{1,2}\.\s*[A-ZÁÉÍÓÚÑ]{3,}$/i.test(cell) || (Array.isArray(state?.supervisors) && state.supervisors.includes(normKey(cell))))){
+              respRaw = cell.toUpperCase();
+              return;
+            }
+            if(!desc && cell.length >= 8){ desc = cell; }
+          });
+        }
+
+        const matchedSup = matchSupervisor(respRaw);
+        const supEntry = supMap[matchedSup] || supMap[normKey(respRaw)] || null;
+        const allUnits = [...new Set([...explicitUnits, ...(supEntry?.unidades || [])])];
+        const primaryUnit = explicitUnits[0] || allUnits[0] || '';
+        const finalCentro = explicitCentro || supEntry?.centro || '';
+        const finalFecha = rowFecha || detectedDate || '';
+        if(!detectedDate && finalFecha) detectedDate = finalFecha;
+
+        items.push({
+          om,
+          description: desc,
+          alimentador: alim,
+          kv,
+          circuito: circ,
+          responsableRaw: respRaw,
+          supervisor: matchedSup || normKey(respRaw),
+          centro: finalCentro,
+          unidad: primaryUnit,
+          unidades: allUnits,
+          fecha: finalFecha
+        });
+      }
+    });
+
+    // Deduplicate OMs (keep latest/most complete)
+    const byOm = new Map();
+    items.forEach(it => {
+      const prev = byOm.get(it.om);
+      if(!prev){
+        byOm.set(it.om, it);
+      } else {
+        byOm.set(it.om, {
+          ...prev,
+          ...it,
+          unidad: it.unidad || prev.unidad,
+          centro: it.centro || prev.centro,
+          unidades: [...new Set([...(prev.unidades||[]), ...(it.unidades||[])])]
+        });
+      }
+    });
+
+    return {
+      date: detectedDate,
+      label: detectedLabel,
+      items: Array.from(byOm.values()),
+      supMap
+    };
+  }
+
+  function downloadScheduleTemplate(){
+    if(!window.XLSX){
+      if(typeof msg === 'function') msg('No se cargó el generador de Excel.', true);
+      return;
+    }
+    const today = (document.getElementById('fechaPedido')?.value || (typeof localISODate === 'function' ? localISODate() : new Date().toISOString().slice(0,10)));
+    const rows = [
+      {
+        'FECHA': today,
+        'OM': '6000025843',
+        'DESCRIPCIÓN': 'PROTECCION PARA CAMBIO DE TRAFO SAB 3064 PROGR. FEN',
+        'ALIM.': 'PR-11',
+        'RESPONSABLE': 'U. TORRES',
+        'UNIDAD': 'CLT-852',
+        'ALMACEN': '1003'
+      },
+      {
+        'FECHA': today,
+        'OM': '6000024329',
+        'DESCRIPCIÓN': 'PROTECCION POR CONTACTO DE ANIMALES EN 50235A (COMPLETAR)',
+        'ALIM.': 'MA-42',
+        'RESPONSABLE': 'I. DAMIAN',
+        'UNIDAD': 'F5X-815',
+        'ALMACEN': '1004'
+      },
+      {
+        'FECHA': today,
+        'OM': '6000025804',
+        'DESCRIPCIÓN': 'CAMBIO DE MENSULA Y AISLADOR PIN FASE R Y S',
+        'ALIM.': 'SC-21',
+        'RESPONSABLE': 'S. LINARES',
+        'UNIDAD': 'F5W-883',
+        'ALMACEN': '1004'
+      }
+    ];
+    const ws = XLSX.utils.json_to_sheet(rows, { header: ['FECHA','OM','DESCRIPCIÓN','ALIM.','RESPONSABLE','UNIDAD','ALMACEN'] });
+    ws['!cols'] = [{wch:13},{wch:14},{wch:54},{wch:10},{wch:16},{wch:13},{wch:11}];
+    ws['!autofilter'] = { ref: 'A1:G4' };
+
+    const guide = [
+      { 'INSTRUCCIONES DE USO': '1. Reemplaza las filas de ejemplo por tus OMs del día (puedes copiar y pegar desde tu formato DRE-FR-006).' },
+      { 'INSTRUCCIONES DE USO': '2. Columna ALMACEN: coloca 1003 (San Juan) o 1004 (Vitarte).' },
+      { 'INSTRUCCIONES DE USO': '3. Columna UNIDAD: coloca la placa asignada (ej. F5X-815).' },
+      { 'INSTRUCCIONES DE USO': '4. También puedes subir DIRECTAMENTE tu Excel completo (con la hoja Solicitud + la hoja Grupo de Trabajo) sin usar esta plantilla y la web cruzará ambas tablas sola.' }
+    ];
+    const wsGuide = XLSX.utils.json_to_sheet(guide);
+    wsGuide['!cols'] = [{wch:95}];
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'PROGRAMACION_OM');
+    XLSX.utils.book_append_sheet(wb, wsGuide, 'INSTRUCCIONES');
+    XLSX.writeFile(wb, `Plantilla_Programacion_OM_${today}.xlsx`);
+    if(typeof msg === 'function') msg('📥 Plantilla descargada (Plantilla_Programacion_OM.xlsx).');
+  }
+
+  function ensureUnitInSelectAndCatalog(unit, addToCatalog = true){
+    const clean = String(unit || '').trim().toUpperCase();
+    if(!clean) return;
+    if(addToCatalog && typeof state !== 'undefined' && state){
+      if(!Array.isArray(state.units)) state.units = [];
+      if(!state.units.includes(clean)){
+        state.units.push(clean);
+      }
+      if(Array.isArray(state.deletedUnits)){
+        state.deletedUnits = state.deletedUnits.filter(u => u !== clean);
+      }
+    }
+    const movil = document.getElementById('movil');
+    if(movil && !Array.from(movil.options).some(o => o.value === clean || o.text === clean)){
+      const opt = document.createElement('option');
+      opt.value = clean;
+      opt.textContent = clean;
+      movil.appendChild(opt);
+    }
+  }
+
+  function setFieldClean(el, val){
+    if(!el) return;
+    el.value = val;
+    el.closest('label.field, .field, label')?.classList.remove('v30-field-missing');
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  function applyScheduleItemToOrderForm(item, opts = {}){
+    if(!item || typeof item !== 'object') return false;
+    const omEl = document.getElementById('omPedido');
+    const destEl = document.getElementById('dest');
+    const centerEl = document.getElementById('centroGlobal');
+    const fechaEl = document.getElementById('fechaPedido');
+    const movilEl = document.getElementById('movil');
+    const alimEl = document.getElementById('alimentadorPedido');
+
+    if(omEl && !opts.keepOmInput) setFieldClean(omEl, item.om);
+    const useDate = item.fecha || getSchedule().date || '';
+    if(fechaEl && useDate) setFieldClean(fechaEl, useDate);
+
+    if(destEl && item.supervisor){
+      const matchOpt = Array.from(destEl.options).find(o => normKey(o.value || o.text) === normKey(item.supervisor));
+      if(matchOpt){
+        setFieldClean(destEl, matchOpt.value || matchOpt.text);
+      }
+    }
+
+    if(centerEl && (item.centro === '1003' || item.centro === '1004')){
+      if(centerEl.value !== item.centro){
+        setFieldClean(centerEl, item.centro);
+      }
+    }
+
+    const useUnit = item.unidad || (Array.isArray(item.unidades) ? item.unidades[0] : '') || '';
+    if(movilEl && useUnit){
+      ensureUnitInSelectAndCatalog(useUnit, false);
+      setFieldClean(movilEl, useUnit);
+    }
+
+    if(alimEl && item.alimentador){
+      setFieldClean(alimEl, item.alimentador);
+      if(typeof window.updateDistrict === 'function'){
+        window.updateDistrict(true);
+      }
+    }
+
+    if(typeof renderScheduleBar === 'function') renderScheduleBar();
+    if(!opts.silent && typeof msg === 'function'){
+      const distVal = document.getElementById('distritoPedido')?.value || '';
+      msg(`⚡ OM ${item.om} cargada: ${item.supervisor || item.responsableRaw || ''} · ${item.alimentador || ''}${distVal ? ' (' + distVal + ')' : ''}${useUnit ? ' · ' + useUnit : ''}`);
+    }
+    return true;
+  }
+
+  function renderModalPreview(){
+    const tbody = document.getElementById('bmDsPreviewBody');
+    const countBadge = document.getElementById('bmDsCountBadge');
+    const supBadge = document.getElementById('bmDsSupMapBadge');
+    if(!tbody) return;
+    if(countBadge) countBadge.textContent = `${draftItems.length} OM${draftItems.length === 1 ? '' : 's'}`;
+    const supCount = Object.keys(draftSupMap || {}).length;
+    if(supBadge) supBadge.textContent = supCount ? `👥 ${supCount} asignaciones Supervisor → Unidad/Sede en memoria` : '';
+
+    if(!draftItems.length){
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Sube tu Excel o pega filas arriba para previsualizar las OMs del día.</td></tr>';
+      return;
+    }
+
+    const sups = Array.isArray(state?.supervisors) ? state.supervisors : [];
+    const baseUnits = Array.isArray(state?.units) ? state.units : [];
+
+    tbody.innerHTML = draftItems.map((it, idx) => {
+      const dist = lookupDistrictForAlim(it.alimentador) || '—';
+      const supOpts = [...new Set([...sups, it.supervisor].filter(Boolean))];
+      const unitOpts = [...new Set([...(it.unidades || []), ...baseUnits, it.unidad].filter(Boolean))];
+      const dlId = `bmDsUnitDl_${idx}`;
+      return `<tr data-ds-idx="${idx}">
+        <td><b>${escH(it.om)}</b></td>
+        <td><b>${escH(it.alimentador || '—')}</b><br><span class="small" style="color:var(--muted)">${escH(dist)}</span></td>
+        <td>
+          <select data-ds-field="supervisor">
+            <option value="">(Sin asignar)</option>
+            ${supOpts.map(s => `<option value="${escH(s)}" ${s === it.supervisor ? 'selected' : ''}>${escH(s)}</option>`).join('')}
+          </select>
+          ${it.responsableRaw && it.responsableRaw !== it.supervisor ? `<div class="small" style="color:var(--muted);font-size:10px">Excel: ${escH(it.responsableRaw)}</div>` : ''}
+        </td>
+        <td>
+          <select data-ds-field="centro">
+            <option value="">—</option>
+            <option value="1003" ${it.centro === '1003' ? 'selected' : ''}>1003 San Juan</option>
+            <option value="1004" ${it.centro === '1004' ? 'selected' : ''}>1004 Vitarte</option>
+          </select>
+        </td>
+        <td>
+          <input data-ds-field="unidad" list="${dlId}" value="${escH(it.unidad || '')}" placeholder="Ej.: F5X-815"/>
+          <datalist id="${dlId}">${unitOpts.map(u => `<option value="${escH(u)}"></option>`).join('')}</datalist>
+        </td>
+        <td style="max-width:220px"><span class="small" title="${escH(it.description)}">${escH(it.description || '')}</span></td>
+        <td style="text-align:center"><button type="button" class="btn danger" data-ds-del="${idx}" style="padding:3px 7px;font-size:11px">×</button></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function openScheduleDialog(){
+    const dlg = document.getElementById('dailyScheduleDialog');
+    if(!dlg) return;
+    const sched = getSchedule();
+    draftItems = (sched.items || []).map(x => ({ ...x, unidades: [...(x.unidades || [])] }));
+    draftSupMap = JSON.parse(JSON.stringify(sched.supMap || {}));
+    draftDate = sched.date || document.getElementById('fechaPedido')?.value || (typeof localISODate === 'function' ? localISODate() : '');
+    draftLabel = sched.label || '';
+    const dateInp = document.getElementById('bmDsDateInput');
+    if(dateInp) dateInp.value = draftDate;
+    const st = document.getElementById('bmDsParseStatus');
+    if(st) st.textContent = '';
+    renderModalPreview();
+    if(!dlg.open){
+      if(typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', 'true');
+    }
+  }
+
+  function closeScheduleDialog(){
+    const dlg = document.getElementById('dailyScheduleDialog');
+    if(!dlg) return;
+    if(dlg.open && typeof dlg.close === 'function') dlg.close();
+    else dlg.removeAttribute('open');
+  }
+
+  function renderScheduleBar(){
+    const orderBox = document.getElementById('v30OrderData');
+    if(!orderBox) return;
+    const head = orderBox.querySelector('.v30-order-head');
+    if(!head) return;
+
+    if(!head.querySelector('.bm-sched-head-left')){
+      const left = document.createElement('div');
+      left.className = 'bm-sched-head-left';
+      while(head.firstChild) left.appendChild(head.firstChild);
+      head.appendChild(left);
+    }
+
+    let actions = document.getElementById('bmSchedHeadActions');
+    if(!actions){
+      actions = document.createElement('div');
+      actions.id = 'bmSchedHeadActions';
+      actions.className = 'bm-sched-head-actions';
+      head.appendChild(actions);
+    }
+
+    const sched = getSchedule();
+    const items = sched.items || [];
+    const curOm = String(document.getElementById('omPedido')?.value || '').trim();
+    const activeItem = items.find(it => it.om === curOm) || null;
+    const dateTag = sched.date ? ` (${sched.date.slice(8,10)}/${sched.date.slice(5,7)})` : '';
+
+    actions.innerHTML = `
+      ${items.length ? `<select id="bmScheduleOmSelect" class="bm-sched-select" title="Selecciona una OM programada para llenar todos los datos automáticamente">
+        <option value="">⚡ Cargar OM del día${dateTag} (${items.length})...</option>
+        ${items.map(it => {
+          const info = [it.om, it.alimentador, it.supervisor || it.responsableRaw, it.unidad, it.centro].filter(Boolean).join(' · ');
+          return `<option value="${escH(it.om)}" ${it.om === curOm ? 'selected' : ''}>${escH(info)}</option>`;
+        }).join('')}
+      </select>` : ''}
+      <button type="button" id="bmOpenScheduleBtn" class="bm-sched-btn bm-sched-btn-primary" title="Subir Excel, pegar programación o descargar plantilla">
+        📅 Programación${items.length ? `<span class="bm-sched-badge">${items.length}</span>` : ''}
+      </button>
+      <button type="button" id="bmQuickTemplateBtn" class="bm-sched-btn bm-sched-btn-soft" title="Descargar plantilla Excel de programación diaria">
+        📥 Plantilla
+      </button>
+    `;
+
+    // Update datalist on #omPedido
+    let omDl = document.getElementById('bmScheduleOmDatalist');
+    if(!omDl){
+      omDl = document.createElement('datalist');
+      omDl.id = 'bmScheduleOmDatalist';
+      document.body.appendChild(omDl);
+    }
+    omDl.innerHTML = items.map(it => {
+      const lbl = [it.alimentador, it.supervisor || it.responsableRaw, it.unidad].filter(Boolean).join(' · ');
+      return `<option value="${escH(it.om)}">${escH(lbl)}</option>`;
+    }).join('');
+    const omEl = document.getElementById('omPedido');
+    if(omEl && omEl.getAttribute('list') !== 'bmScheduleOmDatalist'){
+      omEl.setAttribute('list', 'bmScheduleOmDatalist');
+    }
+
+    // Group units quick switcher bar (shown when active OM or selected Supervisor has units in supMap)
+    const curSup = normKey(document.getElementById('dest')?.value || '');
+    const curUnit = String(document.getElementById('movil')?.value || '').trim().toUpperCase();
+    const supInfo = (sched.supMap && curSup && sched.supMap[curSup]) ? sched.supMap[curSup] : null;
+    const groupUnits = [...new Set([...(activeItem?.unidades || []), ...(supInfo?.unidades || [])].filter(Boolean))];
+    let groupBar = document.getElementById('bmScheduleGroupBar');
+    if(activeItem || groupUnits.length > 1){
+      if(!groupBar){
+        groupBar = document.createElement('div');
+        groupBar.id = 'bmScheduleGroupBar';
+        groupBar.className = 'bm-sched-group-bar';
+        head.insertAdjacentElement('afterend', groupBar);
+      }
+      const descShort = activeItem?.description ? `${activeItem.description.slice(0,85)}${activeItem.description.length > 85 ? '…' : ''}` : '';
+      groupBar.innerHTML = `
+        ${activeItem ? `<span>📌 <b>OM ${escH(activeItem.om)}</b>${descShort ? ` · ${escH(descShort)}` : ''}</span>` : ''}
+        ${groupUnits.length ? `<span style="margin-left:${activeItem ? 'auto' : '0'};display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap"><b>Unidades del grupo:</b> ${groupUnits.map(u => `<button type="button" class="bm-chip-unit ${u === curUnit ? 'active' : ''}" data-bm-pick-unit="${escH(u)}">${escH(u)}</button>`).join('')}</span>` : ''}
+      `;
+    } else if(groupBar){
+      groupBar.remove();
+    }
+  }
+
+  function wireOrderInputs(){
+    const omEl = document.getElementById('omPedido');
+    if(omEl && !omEl.dataset.v475Wired){
+      omEl.dataset.v475Wired = '1';
+      let lastAutoOm = '';
+      const tryMatchOm = () => {
+        const val = String(omEl.value || '').trim();
+        if(!val || val.length < 5 || val === lastAutoOm) return;
+        const hit = (getSchedule().items || []).find(it => it.om === val);
+        if(hit){
+          lastAutoOm = val;
+          applyScheduleItemToOrderForm(hit, { keepOmInput: true });
+        }
+      };
+      omEl.addEventListener('input', tryMatchOm);
+      omEl.addEventListener('change', tryMatchOm);
+    }
+
+    const destEl = document.getElementById('dest');
+    if(destEl && !destEl.dataset.v475Wired){
+      destEl.dataset.v475Wired = '1';
+      destEl.addEventListener('change', () => {
+        const supKey = normKey(destEl.value);
+        const info = getSchedule().supMap?.[supKey];
+        if(info){
+          const centerEl = document.getElementById('centroGlobal');
+          const movilEl = document.getElementById('movil');
+          if(centerEl && (info.centro === '1003' || info.centro === '1004') && centerEl.value !== info.centro){
+            setFieldClean(centerEl, info.centro);
+          }
+          if(movilEl && Array.isArray(info.unidades) && info.unidades.length){
+            const curU = String(movilEl.value || '').trim().toUpperCase();
+            if(!info.unidades.includes(curU)){
+              ensureUnitInSelectAndCatalog(info.unidades[0], false);
+              setFieldClean(movilEl, info.unidades[0]);
+            }
+          }
+        }
+        renderScheduleBar();
+      });
+    }
+  }
+
+  // Event delegation for UI & modal actions
+  document.addEventListener('click', e => {
+    if(e.target.closest('#bmOpenScheduleBtn')){ openScheduleDialog(); return; }
+    if(e.target.closest('#bmQuickTemplateBtn') || e.target.closest('#bmDsTemplateBtn')){ downloadScheduleTemplate(); return; }
+    if(e.target.closest('#bmDsCloseBtn') || e.target.closest('#bmDsCancelBtn')){ closeScheduleDialog(); return; }
+    if(e.target.closest('#bmDsUploadBtn')){ document.getElementById('bmDsFileInput')?.click(); return; }
+
+    const unitChip = e.target.closest('[data-bm-pick-unit]');
+    if(unitChip){
+      const u = unitChip.getAttribute('data-bm-pick-unit');
+      const movilEl = document.getElementById('movil');
+      if(movilEl && u){
+        ensureUnitInSelectAndCatalog(u, false);
+        setFieldClean(movilEl, u);
+        renderScheduleBar();
+        if(typeof msg === 'function') msg(`🚚 Unidad cambiada a ${u}.`);
+      }
+      return;
+    }
+
+    const delBtn = e.target.closest('[data-ds-del]');
+    if(delBtn){
+      const idx = Number(delBtn.getAttribute('data-ds-del'));
+      if(Number.isInteger(idx) && idx >= 0 && idx < draftItems.length){
+        draftItems.splice(idx, 1);
+        renderModalPreview();
+      }
+      return;
+    }
+
+    if(e.target.closest('#bmDsParsePasteBtn')){
+      const omText = document.getElementById('bmDsPasteOm')?.value || '';
+      const grpText = document.getElementById('bmDsPasteGroup')?.value || '';
+      const mats = [];
+      if(omText.trim()) mats.push(parseTSVWithQuotes(omText));
+      if(grpText.trim()) mats.push(parseTSVWithQuotes(grpText));
+      if(!mats.length){
+        if(typeof msg === 'function') msg('Pega las filas desde Excel antes de procesar.', true);
+        return;
+      }
+      const res = extractScheduleFromMatrices(mats);
+      const prevSupMap = Object.keys(res.supMap || {}).length ? res.supMap : draftSupMap;
+      // Re-enrich items using preserved supMap if user pasted only Table 1 without pasting Table 2 again
+      const mergedSupMap = { ...(draftSupMap || {}), ...(res.supMap || {}) };
+      const enriched = res.items.map(it => {
+        const sEntry = mergedSupMap[it.supervisor] || mergedSupMap[normKey(it.responsableRaw)] || null;
+        if(!sEntry) return it;
+        const allUnits = [...new Set([...(it.unidades || []), ...(sEntry.unidades || [])])];
+        return {
+          ...it,
+          centro: it.centro || sEntry.centro || '',
+          unidad: it.unidad || allUnits[0] || '',
+          unidades: allUnits
+        };
+      });
+      if(enriched.length) draftItems = enriched;
+      draftSupMap = Object.keys(mergedSupMap).length ? mergedSupMap : prevSupMap;
+      if(res.date){
+        draftDate = res.date;
+        const di = document.getElementById('bmDsDateInput');
+        if(di) di.value = res.date;
+      }
+      if(res.label) draftLabel = res.label;
+      renderModalPreview();
+      const st = document.getElementById('bmDsParseStatus');
+      if(st) st.textContent = enriched.length ? `✅ ${enriched.length} OMs detectadas` : (Object.keys(res.supMap||{}).length ? '✅ Grupos y unidades actualizados' : '⚠ No se detectaron OMs válidas');
+      return;
+    }
+
+    if(e.target.closest('#bmDsClearBtn')){
+      draftItems = [];
+      draftSupMap = {};
+      draftDate = '';
+      draftLabel = '';
+      if(typeof state !== 'undefined' && state){
+        state.dailySchedule = { date:'', label:'', updatedAt:new Date().toISOString(), updatedBy:'', items:[], supMap:{} };
+        if(typeof save === 'function') save();
+      }
+      renderModalPreview();
+      renderScheduleBar();
+      if(typeof msg === 'function') msg('Programación del día eliminada.');
+      return;
+    }
+
+    if(e.target.closest('#bmDsSaveBtn')){
+      const addUnits = Boolean(document.getElementById('bmDsAddNewUnitsChk')?.checked);
+      const dateVal = document.getElementById('bmDsDateInput')?.value || draftDate || '';
+      const activeUser = (typeof window.bmGetActiveUserSession === 'function' ? window.bmGetActiveUserSession()?.username : '') || '';
+
+      if(addUnits){
+        const allPlates = new Set();
+        draftItems.forEach(it => {
+          if(it.unidad) allPlates.add(it.unidad);
+          (it.unidades || []).forEach(u => allPlates.add(u));
+        });
+        Object.values(draftSupMap || {}).forEach(s => (s.unidades || []).forEach(u => allPlates.add(u)));
+        let addedU = false;
+        allPlates.forEach(u => {
+          if(/^[A-Z0-9]{2,4}-[A-Z0-9]{2,4}$/.test(u) && Array.isArray(state?.units) && !state.units.includes(u)){
+            state.units.push(u);
+            addedU = true;
+          }
+        });
+        if(addedU && state){
+          state._listsUpdatedAt = new Date().toISOString();
+          if(typeof populateSelectors === 'function') populateSelectors();
+          if(typeof renderAdmin === 'function') renderAdmin();
+        }
+      }
+
+      if(typeof state !== 'undefined' && state){
+        state.dailySchedule = {
+          date: dateVal,
+          label: draftLabel,
+          updatedAt: new Date().toISOString(),
+          updatedBy: activeUser,
+          items: draftItems.map(it => ({ ...it, fecha: it.fecha || dateVal })),
+          supMap: draftSupMap
+        };
+        if(typeof save === 'function') save();
+      }
+      closeScheduleDialog();
+      renderScheduleBar();
+      if(typeof msg === 'function'){
+        msg(`✅ Programación guardada (${draftItems.length} OMs) y sincronizada con Drive. Elige una OM arriba para autollenar.`);
+      }
+      return;
+    }
+  });
+
+  document.addEventListener('change', async e => {
+    if(e.target?.id === 'bmScheduleOmSelect'){
+      const om = String(e.target.value || '').trim();
+      if(!om) return;
+      const hit = (getSchedule().items || []).find(it => it.om === om);
+      if(hit) applyScheduleItemToOrderForm(hit);
+      return;
+    }
+
+    if(e.target?.id === 'bmDsFileInput'){
+      const file = e.target.files?.[0];
+      if(!file) return;
+      if(!window.XLSX){
+        if(typeof msg === 'function') msg('No se cargó el lector de Excel.', true);
+        return;
+      }
+      try{
+        const buf = await file.arrayBuffer();
+        const wb = XLSX.read(buf, { type: 'array' });
+        const matrices = wb.SheetNames.map(sn => sheetToMergedMatrix(wb.Sheets[sn]));
+        const res = extractScheduleFromMatrices(matrices);
+        draftItems = res.items;
+        draftSupMap = Object.keys(res.supMap || {}).length ? res.supMap : draftSupMap;
+        if(res.date){
+          draftDate = res.date;
+          const di = document.getElementById('bmDsDateInput');
+          if(di) di.value = res.date;
+        }
+        if(res.label) draftLabel = res.label;
+        renderModalPreview();
+        const st = document.getElementById('bmDsParseStatus');
+        if(st) st.textContent = `✅ Excel "${file.name}": ${draftItems.length} OMs leídas`;
+        if(!draftItems.length && typeof msg === 'function'){
+          msg('No se encontraron filas con número de OM en ese archivo. Verifica que tenga la columna OM.', true);
+        }
+      }catch(err){
+        if(typeof msg === 'function') msg('No se pudo leer el archivo Excel: ' + (err?.message || err), true);
+      }finally{
+        e.target.value = '';
+      }
+      return;
+    }
+
+    const dsField = e.target?.getAttribute?.('data-ds-field');
+    if(dsField){
+      const tr = e.target.closest('tr[data-ds-idx]');
+      const idx = Number(tr?.getAttribute('data-ds-idx'));
+      if(Number.isInteger(idx) && draftItems[idx]){
+        const val = String(e.target.value || '').trim().toUpperCase();
+        draftItems[idx][dsField] = val;
+        if(dsField === 'unidad' && val){
+          draftItems[idx].unidades = [...new Set([val, ...(draftItems[idx].unidades || [])])];
+        }
+        if(dsField === 'supervisor' && draftSupMap[val]){
+          if(!draftItems[idx].centro && draftSupMap[val].centro) draftItems[idx].centro = draftSupMap[val].centro;
+          if(!draftItems[idx].unidad && draftSupMap[val].unidades?.[0]) draftItems[idx].unidad = draftSupMap[val].unidades[0];
+          renderModalPreview();
+        }
+      }
+    }
+  });
+
+  document.addEventListener('paste', e => {
+    if(e.target?.id === 'bmDsPasteOm' || e.target?.id === 'bmDsPasteGroup'){
+      setTimeout(() => document.getElementById('bmDsParsePasteBtn')?.click(), 60);
+    }
+  });
+
+  window.bmRefreshScheduleBar = () => {
+    wireOrderInputs();
+    renderScheduleBar();
+  };
+  window.bmParseScheduleMatrices = extractScheduleFromMatrices;
+  window.bmParseTSVWithQuotes = parseTSVWithQuotes;
+
+  function boot(){
+    wireOrderInputs();
+    renderScheduleBar();
+    setTimeout(() => { wireOrderInputs(); renderScheduleBar(); }, 350);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+  else boot();
 })();
 </script>
 </body></html>
