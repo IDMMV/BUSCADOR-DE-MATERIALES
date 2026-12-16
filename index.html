@@ -1235,8 +1235,9 @@ body.bm-authenticated #enterpriseLoginOverlay {
     </div>
   </div>
 </div>
-<header class="top"><div class="brand"><img alt="Buscador de Materiales SAP" class="app-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2942'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%231d70b8' stroke-width='4'/%3E%3Cpath d='M30 38 L50 26 L70 38 L50 50 Z' fill='%23fef08a'/%3E%3Cpath d='M30 38 L50 50 L50 74 L30 62 Z' fill='%23f59e0b'/%3E%3Cpath d='M70 38 L50 50 L50 74 L70 62 Z' fill='%23d97706'/%3E%3C/svg%3E"/><div><div class="ey">PEDIDO DE MATERIALES</div><h1>Buscador de Materiales SAP <span style="font-size:12px;color:var(--blue);vertical-align:middle;font-weight:700">V44.8</span></h1><p class="sub">Busca por matrícula, descripción o alias y prepara el pedido.</p></div></div><div class="top-actions"><button class="btn secondary mobile-menu-btn" id="mobileMenu">☰ Menú</button><a class="btn sap-btn" href="https://vhlsrws3wd01.sap.luzdelsur.com.pe:44380/sap/bc/ui2/flp#MaintenanceOrder-change?sap-ui-tech-hint=GUI" id="openSAP" rel="noopener noreferrer" target="_blank" title="Abrir SAP en una nueva pestaña">↗ Ir a SAP</a><button class="btn success hidden" id="installApp">⬇ Instalar app</button><button class="btn secondary theme-toggle" id="themeToggle">🌙 Modo nocturno</button><button class="btn secondary v46-user-session-btn" id="userSessionBtn" type="button" title="Mi cuenta, cambio de contraseña y cierre de sesión">👤 Mi cuenta</button><button class="btn admin-access-btn" id="adminAccessBtn" type="button">🔐 Administrador</button><button class="btn secondary hidden" id="config" aria-hidden="true" tabindex="-1">⚙ Configuración</button></div></header>
+<header class="top"><div class="brand"><button type="button" class="sidebar-header-toggle" id="v23ExpandSidebar" aria-label="Mostrar u ocultar barra lateral" aria-controls="sidebar" aria-expanded="true" title="Ocultar barra lateral">☰</button><img alt="Buscador de Materiales SAP" class="app-logo" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f2942'/%3E%3Crect x='6' y='6' width='88' height='88' rx='18' fill='none' stroke='%231d70b8' stroke-width='4'/%3E%3Cpath d='M30 38 L50 26 L70 38 L50 50 Z' fill='%23fef08a'/%3E%3Cpath d='M30 38 L50 50 L50 74 L30 62 Z' fill='%23f59e0b'/%3E%3Cpath d='M70 38 L50 50 L50 74 L70 62 Z' fill='%23d97706'/%3E%3C/svg%3E"/><div><div class="ey">PEDIDO DE MATERIALES</div><h1>Buscador de Materiales SAP <span style="font-size:12px;color:var(--blue);vertical-align:middle;font-weight:700">V44.8</span></h1><p class="sub">Busca por matrícula, descripción o alias y prepara el pedido.</p></div></div><div class="top-actions"><button class="btn secondary mobile-menu-btn" id="mobileMenu">☰ Menú</button><a class="btn sap-btn" href="https://vhlsrws3wd01.sap.luzdelsur.com.pe:44380/sap/bc/ui2/flp#MaintenanceOrder-change?sap-ui-tech-hint=GUI" id="openSAP" rel="noopener noreferrer" target="_blank" title="Abrir SAP en una nueva pestaña">↗ Ir a SAP</a><button class="btn success hidden" id="installApp">⬇ Instalar app</button><button class="btn secondary theme-toggle" id="themeToggle">🌙 Modo nocturno</button><button class="btn secondary v46-user-session-btn" id="userSessionBtn" type="button" title="Mi cuenta, cambio de contraseña y cierre de sesión">👤 Mi cuenta</button><button class="btn admin-access-btn" id="adminAccessBtn" type="button">🔐 Administrador</button><button class="btn secondary hidden" id="config" aria-hidden="true" tabindex="-1">⚙ Configuración</button></div></header>
 <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="bm-sidebar-hover-zone" id="bmSidebarHoverZone" aria-hidden="true"></div>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
 <div class="side-title">MÓDULOS</div>
@@ -1528,8 +1529,12 @@ function showView(id){
   }
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
   document.querySelectorAll('.side-btn[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===id));
-  document.getElementById('sidebar')?.classList.remove('open');
-  document.getElementById('sidebarBackdrop')?.classList.remove('open');
+  if(typeof window.bmSetSidebarHidden==='function'&&window.innerWidth<=900){
+    window.bmSetSidebarHidden(true);
+  }else{
+    document.getElementById('sidebar')?.classList.remove('open');
+    document.getElementById('sidebarBackdrop')?.classList.remove('open');
+  }
   if(id==='orderView')setTimeout(renderSapPreview,0);
   if(id==='newMatView'&&typeof renderMaterialsExcelTable==='function')setTimeout(renderMaterialsExcelTable,0);
   if(id==='controlView'&&typeof renderControl37==='function')setTimeout(renderControl37,0);
@@ -1723,7 +1728,85 @@ function renderCart(){let isDev=isDevolucion();$('#cartCount').textContent=`${ca
 function movementCode(){let v=String($('#puesto')?.value||'').trim().toUpperCase();return v==='PEDIDO'?'P':v==='RECUPERO'?'R':'D'}function formattedOrderDate(){let v=$('#fechaPedido').value;if(!v)return'';let [y,m,d]=v.split('-');return `${d}/${m}`}
 function supervisorSAP(){let supervisor=$('#dest').value||'',ini=(state.supervisorInitials?.[supervisor]||deriveInitials(supervisor)).toUpperCase(),date=formattedOrderDate();return [ini,date].filter(Boolean).join(' ')}
 function rows(){let unidad=$('#movil').value||'',out=[];for(let m of cart){let a=allocateStock(m.code,m.qty);for(let x of a.rows)out.push({MATRICULA:m.code,DESCRIPCION:m.description,C1:'',CANT:x.qty,UNIDAD:normalizedUnit(m),TP:'L',C2:'',C3:'',ALIM:x.almacen,CE:x.centro,OPERACION:'0010',LOTE:x.lote,'TIPO DE APROVISIONAMIENTO':'Reserva para orden',POS:0,DESTINATARIO:supervisorSAP(),'PUESTO DE DESCARGA':unidad?`${unidad} (${movementCode()})`:`(${movementCode()})`,'UBICACION FINAL':''})}return out}
-function valid(){let isDev=isDevolucion();if(!isDev&&stockMeta.date!==todayKey()){msg(expiredStockMessage(),true);return false}if(!cart.length){msg('Agrega al menos un material.',true);return false}if(cart.some(x=>!(Number(x.qty)>0))){msg('Completa las cantidades antes de exportar.',true);return false}if(!isDev){let bad=cart.find(x=>allocateStock(x.code,x.qty).missing>0);if(bad){msg(`Stock insuficiente para ${bad.code}. Disponible: ${availableStock(bad.code)}.`,true);return false}}return true}function tsv(){let r=rows(),h=Object.keys(r[0]);return r.map(x=>h.map(k=>x[k]).join('\t')).join('\n')}function csvText(){let r=rows(),h=Object.keys(r[0]),e=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '\ufeff'+[h.map(e).join(';'),...r.map(x=>h.map(k=>e(x[k])).join(';'))].join('\r\n')}function dl(txt,name,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function excel(){if(!valid())return;let r=rows(),h=Object.keys(r[0]),table=`<table border="1"><tr>${h.map(x=>`<th style="background:#fff500">${esc(x)}</th>`).join('')}</tr>${r.map(x=>`<tr>${h.map(k=>`<td style="mso-number-format:'\@'">${esc(String(x[k]))}</td>`).join('')}</tr>`).join('')}</table>`;dl('\ufeff<html><meta charset="utf-8"><body>'+table+'</body></html>','Pedido_Materiales.xls','application/vnd.ms-excel')}function msg(t,e=false,id='#status'){let x=$(id);if(x){x.textContent=t;x.style.color=e?'#c62828':'#15803d';setTimeout(()=>x.textContent='',5000)}let toast=document.getElementById('appToast');if(!toast){toast=document.createElement('div');toast.id='appToast';toast.className='app-toast';document.body.appendChild(toast)}toast.textContent=t;toast.className='app-toast show '+(e?'error':'success');clearTimeout(window.__bmToastTimer);window.__bmToastTimer=setTimeout(()=>toast.className='app-toast',3500)}
+function valid(){let isDev=isDevolucion();if(!isDev&&stockMeta.date!==todayKey()){msg(expiredStockMessage(),true);return false}if(!cart.length){msg('Agrega al menos un material.',true);return false}if(cart.some(x=>!(Number(x.qty)>0))){msg('Completa las cantidades antes de exportar.',true);return false}if(!isDev){let bad=cart.find(x=>allocateStock(x.code,x.qty).missing>0);if(bad){msg(`Stock insuficiente para ${bad.code}. Disponible: ${availableStock(bad.code)}.`,true);return false}}return true}function tsv(){let r=rows();if(!r.length)return '';let h=Object.keys(r[0]);return r.map(x=>h.map(k=>x[k]).join('\t')).join('\n')}function csvText(){let r=rows();if(!r.length)return '';let h=Object.keys(r[0]),e=v=>'"'+String(v??'').replace(/"/g,'""')+'"';return '\ufeff'+[h.map(e).join(';'),...r.map(x=>h.map(k=>e(x[k])).join(';'))].join('\r\n')}function dl(txt,name,type='text/plain'){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}function excel(){if(!valid())return;let r=rows();if(!r.length)return msg('No hay filas generadas para exportar.',true);let h=Object.keys(r[0]),table=`<table border="1"><tr>${h.map(x=>`<th style="background:#fff500">${esc(x)}</th>`).join('')}</tr>${r.map(x=>`<tr>${h.map(k=>`<td style="mso-number-format:'\@'">${esc(String(x[k]))}</td>`).join('')}</tr>`).join('')}</table>`;dl('\ufeff<html><meta charset="utf-8"><body>'+table+'</body></html>','Pedido_Materiales.xls','application/vnd.ms-excel')}function msg(t,e=false,id='#status'){let x=$(id);if(x){x.textContent=t;x.style.color=e?'#c62828':'#15803d';setTimeout(()=>x.textContent='',5000)}let toast=document.getElementById('appToast');if(!toast){toast=document.createElement('div');toast.id='appToast';toast.className='app-toast';document.body.appendChild(toast)}toast.textContent=t;toast.className='app-toast show '+(e?'error':'success');clearTimeout(window.__bmToastTimer);window.__bmToastTimer=setTimeout(()=>toast.className='app-toast',3500)}
+function bmCopySyncExec(text){
+  const str=String(text??'');
+  if(!str)return false;
+  const active=document.activeElement;
+  const scrollX=window.scrollX||0,scrollY=window.scrollY||0;
+  const ta=document.createElement('textarea');
+  ta.value=str;
+  ta.setAttribute('aria-hidden','true');
+  ta.style.cssText='position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;margin:0;outline:none;background:transparent;color:transparent;opacity:0.001;font-size:16px;z-index:-1;';
+  document.body.appendChild(ta);
+  let ok=false;
+  try{
+    ta.focus({preventScroll:true});
+    ta.select();
+    try{ta.setSelectionRange(0,str.length)}catch(_){}
+    ok=Boolean(document.execCommand('copy'));
+  }catch(_){
+    ok=false;
+  }finally{
+    ta.remove();
+    try{if(active&&typeof active.focus==='function'&&document.contains(active))active.focus({preventScroll:true})}catch(_){}
+    try{window.scrollTo(scrollX,scrollY)}catch(_){}
+  }
+  return ok;
+}
+function bmShowManualCopyDialog(text,options={}){
+  let dlg=document.getElementById('bmManualCopyDialog');
+  if(!dlg){
+    dlg=document.createElement('dialog');
+    dlg.id='bmManualCopyDialog';
+    dlg.style.cssText='border:0;padding:0;background:transparent;max-width:680px;width:calc(100% - 24px);margin:auto;';
+    dlg.innerHTML=`<div style="background:var(--panel,#ffffff);color:var(--text,#0f1e31);border:1px solid var(--line,#cbd8e7);border-radius:16px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,0.35);"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px"><div><h3 id="bmManualCopyTitle" style="margin:0;font-size:17px;font-weight:800">Copiar al portapapeles</h3><p id="bmManualCopySub" class="small" style="margin:4px 0 0;color:var(--muted,#4a5d78)">El navegador bloqueó el copiado automático. Pulsa <b>Copiar ahora</b> o presiona <b>Ctrl+C</b>.</p></div><button type="button" class="btn secondary" id="bmManualCopyClose" style="padding:6px 11px">✕</button></div><textarea id="bmManualCopyText" readonly style="width:100%;min-height:150px;max-height:42vh;padding:10px;border:1px solid var(--line,#cbd8e7);border-radius:10px;background:var(--bg,#f0f4f9);color:var(--text,#0f1e31);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;white-space:pre;overflow:auto;resize:vertical"></textarea><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><span id="bmManualCopyHint" class="small" style="color:var(--muted,#4a5d78)"></span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn secondary" id="bmManualCopySelectBtn">Seleccionar todo</button><button type="button" class="btn primary" id="bmManualCopyBtn" style="font-weight:800">📋 Copiar ahora</button></div></div></div>`;
+    document.body.appendChild(dlg);
+    const closeFn=()=>{if(dlg.open&&typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open')};
+    dlg.querySelector('#bmManualCopyClose')?.addEventListener('click',closeFn);
+    dlg.addEventListener('click',e=>{if(e.target===dlg)closeFn()});
+    dlg.querySelector('#bmManualCopySelectBtn')?.addEventListener('click',()=>{
+      const ta=dlg.querySelector('#bmManualCopyText');
+      if(ta){ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(_){}}
+    });
+    dlg.querySelector('#bmManualCopyBtn')?.addEventListener('click',async()=>{
+      const ta=dlg.querySelector('#bmManualCopyText'),hint=dlg.querySelector('#bmManualCopyHint');
+      if(!ta)return;
+      ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(_){}
+      let ok=false;
+      try{ok=Boolean(document.execCommand('copy'))}catch(_){ok=false}
+      if(!ok&&navigator.clipboard&&window.isSecureContext){
+        try{await navigator.clipboard.writeText(ta.value);ok=true}catch(_){}
+      }
+      if(ok){
+        if(hint){hint.textContent='✅ Copiado correctamente.';hint.style.color='#15803d'}
+        msg(dlg._successMsg||'📋 Copiado al portapapeles.');
+        setTimeout(closeFn,350);
+      }else{
+        if(hint){hint.textContent='Texto seleccionado: presiona Ctrl+C (o Copiar en tu dispositivo).';hint.style.color='#b45309'}
+      }
+    });
+  }
+  dlg._successMsg=options.successMsg||'📋 Copiado al portapapeles.';
+  const titleEl=dlg.querySelector('#bmManualCopyTitle'),subEl=dlg.querySelector('#bmManualCopySub'),ta=dlg.querySelector('#bmManualCopyText'),hint=dlg.querySelector('#bmManualCopyHint');
+  if(titleEl)titleEl.textContent=options.title||'Copiar texto para Excel / SAP';
+  if(subEl)subEl.innerHTML=options.subtitle||'El navegador bloqueó el copiado automático en esta ventana. Pulsa <b>Copiar ahora</b> o presiona <b>Ctrl+C</b>.';
+  if(ta)ta.value=String(text??'');
+  if(hint){hint.textContent=`${String(text??'').split('\n').length} fila(s) listas para pegar.`;hint.style.color='var(--muted,#4a5d78)'}
+  if(!dlg.open){if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','true')}
+  setTimeout(()=>{if(ta){ta.focus();ta.select();try{ta.setSelectionRange(0,ta.value.length)}catch(_){}}},30);
+}
+window.bmCopyTextReliable=async function(text,options={}){
+  const str=String(text??'');
+  if(!str)return false;
+  let ok=bmCopySyncExec(str);
+  if(!ok&&navigator.clipboard&&window.isSecureContext){
+    try{await navigator.clipboard.writeText(str);ok=true}catch(_){ok=false}
+  }
+  if(ok)return true;
+  if(options.showModalOnFail!==false)bmShowManualCopyDialog(str,options);
+  return false;
+};
 function generateOrderDocumentHtml(tableType = 'sap') {
   const allocations = (typeof rows === 'function') ? rows() : [];
   const sup = $('#dest')?.value || 'NO ESPECIFICADO';
@@ -3225,7 +3308,7 @@ function initMaterialsExcel(){
         };
         if(typeof window.customConfirm === 'function'){
           window.customConfirm(`¿Quitar la foto del material ${code}?`, doRemove, null, { title: 'Quitar foto', okText: 'Sí, quitar', okClass: 'btn danger' });
-        }else if(confirm(`¿Eliminar la foto del material ${code}?`)){
+        }else{
           doRemove();
         }
         return;
@@ -3315,7 +3398,7 @@ function initMaterialsExcel(){
       const deleteBtn = e.target.closest('[data-mat-delete-row]');
       if(deleteBtn){
         const code = deleteBtn.dataset.matDeleteRow;
-        if(confirm(`¿Estás seguro de eliminar el material ${code || 'sin código'} de la base de datos?`)){
+        const doDeleteMat = () => {
           const idx = state.materials.findIndex(x => x.code === code);
           if(idx >= 0){
             state.materials.splice(idx, 1);
@@ -3325,6 +3408,11 @@ function initMaterialsExcel(){
             renderMaterialsExcelTable();
             if(typeof msg === 'function') msg(`Material ${code} eliminado.`, false);
           }
+        };
+        if(typeof window.customConfirm === 'function'){
+          window.customConfirm(`¿Estás seguro de eliminar el material ${code || 'sin código'} de la base de datos?`, doDeleteMat, null, { title: 'Eliminar material', okText: 'Sí, eliminar', isDanger: true });
+        }else{
+          doDeleteMat();
         }
         return;
       }
@@ -3661,12 +3749,12 @@ function bind(){
   if($('#cart')) $('#cart').oninput=e=>{if(e.target.matches('[data-qty]')){let input=e.target,i=+input.dataset.qty,value=input.value;if(/^0\d+/.test(value)){value=value.replace(/^0+/,'');input.value=value}cart[i].qty=value;const isDev=typeof window.isDevolucion==='function'?window.isDevolucion():false;let ready=Number(value)>0;input.classList.toggle('ready',ready);let bad=!isDev&&Number(value)>availableStock(cart[i].code);input.classList.toggle('insufficient',bad);input.classList.toggle('ready',ready&&!bad);input.closest('tr')?.classList.toggle('row-pending',!ready||bad);let info=input.closest('td')?.querySelector('.stock-info');if(bad)msg(`Stock insuficiente para ${cart[i].code}. Disponible: ${availableStock(cart[i].code)}.`,true)}};
   if($('#cart')) $('#cart').addEventListener('focusin',e=>{if(e.target.matches('[data-qty]')){if(e.target.value==='0')e.target.value='';setTimeout(()=>e.target.select(),0)}});
   if($('#cart')) $('#cart').onclick=e=>{let b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);renderCart()}};
-  if($('#copy')) $('#copy').onclick=async()=>{if(!valid())return;try{await navigator.clipboard.writeText(tsv())}catch{let t=document.createElement('textarea');t.value=tsv();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}msg('Tabla copiada para SAP.')};
+  if($('#copy')) $('#copy').onclick=async()=>{if(!valid())return;const txt=tsv();if(!txt)return msg('No hay filas generadas para copiar.',true);const ok=await window.bmCopyTextReliable(txt,{title:'Copiar tabla para SAP',successMsg:'Tabla copiada para SAP.'});if(ok)msg('Tabla copiada para SAP.')};
   if($('#csv')) $('#csv').onclick=()=>valid()&&dl(csvText(),'Pedido_Materiales.csv','text/csv;charset=utf-8');
   if($('#excel')) $('#excel').onclick=excel;
   if($('#printDocBtn')) $('#printDocBtn').onclick=printOrderDocument;
   if($('#v31PrintOrderTop')) $('#v31PrintOrderTop').onclick=printOrderDocument;
-  if($('#clean')) $('#clean').onclick=()=>{if(confirm('¿Limpiar el pedido?')){cart=[];renderCart()}};
+  if($('#clean')) $('#clean').onclick=()=>{const doClean=()=>{cart=[];renderCart();msg('Vista previa limpia.')};if(typeof window.customConfirm==='function')window.customConfirm('¿Limpiar el pedido actual de la vista previa?',doClean,null,{title:'Limpiar vista previa',okText:'Sí, limpiar',isDanger:true});else doClean()};
   if($('#config')) $('#config').onclick=()=>{setMaterialMode('config');$('#dlg')?.showModal()};
   if($('#newMaterialTop')) $('#newMaterialTop').onclick=openNewMaterial;
   if($('#close')) $('#close').onclick=()=>{clearMaterialForm();setMaterialMode('config');$('#dlg')?.classList.remove('single-admin','drive-only');if($('#dlg'))$('#dlg').dataset.singlePage='';$('#dlg')?.close()};
@@ -3688,7 +3776,7 @@ function bind(){
   if($('#unitList')) $('#unitList').onclick=e=>{let b=e.target.closest('[data-dunit]');if(b){state.units.splice(+b.dataset.dunit,1);save();renderAdmin()}};
   if($('#downloadData')) $('#downloadData').onclick=exportData;
   if($('#downloadJson')) $('#downloadJson').onclick=()=>dl(JSON.stringify(state,null,2),'materiales_respaldo.json','application/json');
-  if($('#reset')) $('#reset').onclick=()=>{if(confirm('¿Restablecer todos los datos originales?')){localStorage.removeItem(KEY);location.reload()}};
+  if($('#reset')) $('#reset').onclick=()=>{const doReset=()=>{localStorage.removeItem(KEY);location.reload()};if(typeof window.customConfirm==='function')window.customConfirm('¿Restablecer todos los datos originales? Esta acción recargará la aplicación.',doReset,null,{title:'Restablecer datos',okText:'Sí, restablecer',isDanger:true})};
   ['dest','fechaPedido','puesto','movil','ce'].forEach(id=>{ if($('#'+id)) $('#'+id).addEventListener('change',()=>{updateMobileOrderSummary();state.defaults=state.defaults||{};state.defaults.destinatario=$('#dest')?.value||'';state.defaults.fechaPedido=$('#fechaPedido')?.value||'';state.defaults.puestoDescarga=$('#puesto')?.value||'';state.defaults.ce=$('#ce')?.value||'';save()}); });
 }
 $('#saveNewMat')?.addEventListener('click', saveNewMatricula);
@@ -4067,6 +4155,19 @@ function renderRecoveredData(){
   try{if(typeof renderCart==='function')renderCart()}catch(e){console.warn('renderCart',e)}
   try{if(typeof renderAliasTable==='function')renderAliasTable()}catch(e){console.warn('renderAliasTable',e)}
   try{if(typeof renderHistory37==='function')renderHistory37();else if(typeof renderHistory34==='function')renderHistory34();else if(typeof renderHistory==='function')renderHistory()}catch(e){console.warn('renderHistory',e)}
+  try{
+    const ctrlView=document.getElementById('controlView');
+    const editingCtrl=ctrlView && document.activeElement && ctrlView.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
+    if(!editingCtrl && typeof renderControl37==='function')renderControl37();
+  }catch(e){console.warn('renderControl37',e)}
+  try{
+    const resView=document.getElementById('reservasView');
+    const editingRes=resView && document.activeElement && resView.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
+    if(!editingRes && typeof renderReservas==='function')renderReservas();
+  }catch(e){console.warn('renderReservas',e)}
+  try{if(typeof updateControlBadge==='function')updateControlBadge()}catch(e){console.warn('updateControlBadge',e)}
+  try{if(typeof updateDevolucionesBadge==='function')updateDevolucionesBadge()}catch(e){console.warn('updateDevolucionesBadge',e)}
+  try{if(typeof updateHistoryBadgeV41==='function')updateHistoryBadgeV41()}catch(e){console.warn('updateHistoryBadgeV41',e)}
   try{if(typeof renderPending==='function')renderPending()}catch(e){console.warn('renderPending',e)}
   try{if(typeof renderStockStatus==='function')renderStockStatus()}catch(e){console.warn('renderStockStatus',e)}
   try{if(typeof renderStatusV27==='function')renderStatusV27()}catch(e){console.warn('renderStatusV27',e)}
@@ -4222,14 +4323,13 @@ setTimeout(async ()=>{
 try{init();updateMobileOrderSummary()}catch(err){console.error('Core init error',err);setTimeout(()=>msg('Error al iniciar la web: '+err.message,true),0)}
 </script>
 <style id="v23-ui">
-.sidebar{transition:width .22s ease,transform .22s ease}.app-shell.sidebar-collapsed{grid-template-columns:0 1fr}.app-shell.sidebar-collapsed .sidebar{width:0;overflow:hidden;border:0}.sidebar-expand-v23{position:fixed;left:12px;top:84px;z-index:25;border:0;border-radius:10px;padding:11px 13px;background:var(--blue-strong);color:#fff;font-weight:800;cursor:pointer;display:none}.app-shell.sidebar-collapsed .sidebar-expand-v23{display:block}
+.sidebar{transition:width .22s ease,padding .22s ease,opacity .18s ease,transform .22s ease}
 .alias-v23{margin:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 18px #17325412}.alias-v23-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}.alias-v23-actions{display:flex;gap:8px;flex-wrap:wrap}.alias-v23-search{display:grid;grid-template-columns:minmax(240px,520px) auto;gap:8px}.alias-v23-search input{padding:12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}
 .alias-v23-table{overflow:auto;border:1px solid var(--line);border-radius:12px}.alias-v23-table table{min-width:900px}.alias-v23-table th{background:#eef4fb;color:var(--text);position:sticky;top:0;z-index:2}.alias-v23-table td{vertical-align:middle}.alias-count-btn{border:0;background:transparent;color:var(--blue-strong);font-weight:800;cursor:pointer;padding:8px}.alias-inline-editor{min-width:360px;border:1px solid #83aee0;border-radius:10px;padding:10px;background:var(--panel);box-shadow:0 8px 22px #17325422}.alias-chips-edit{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:8px}.alias-edit-chip{display:inline-flex;gap:7px;align-items:center;background:#e9f2ff;color:#174b7b;border:1px solid #bad2ef;border-radius:8px;padding:7px 9px}.alias-edit-chip button{border:0;background:none;color:#b42323;cursor:pointer;font-weight:900}.alias-new-row{display:grid;grid-template-columns:1fr auto;gap:7px}.alias-new-row input{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)}.alias-row-selected{background:#eef6ff!important}.alias-sync-hint{font-size:12px;color:var(--muted);margin-top:10px}
 .material-drawer{position:fixed;right:-540px;top:0;width:min(520px,100vw);height:100vh;background:var(--panel);z-index:80;box-shadow:-18px 0 55px #0005;transition:right .25s ease;display:flex;flex-direction:column}.material-drawer.open{right:0}.drawer-backdrop{display:none;position:fixed;inset:0;background:#10213a99;z-index:79}.drawer-backdrop.open{display:block}.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;padding:20px;border-bottom:1px solid var(--line)}.drawer-body{padding:18px;overflow:auto;flex:1}.drawer-foot{padding:14px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px;background:var(--panel)}.drawer-grid{display:grid;gap:14px}.drawer-field label{font-size:12px;font-weight:800;display:block;margin-bottom:6px}.drawer-field input,.drawer-field textarea,.drawer-field select{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text)}.drawer-field textarea{min-height:90px;resize:vertical}.drawer-alias-list{display:grid;gap:8px}.drawer-alias-item{display:grid;grid-template-columns:1fr auto;gap:7px}.drawer-image-box{border:1px dashed #aac1dc;border-radius:12px;padding:14px}.drawer-preview{width:105px;height:105px;border:1px dashed #aac1dc;border-radius:10px;display:grid;place-items:center;overflow:hidden;color:var(--muted)}.drawer-preview img{width:100%;height:100%;object-fit:contain}.drawer-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.base-note{padding:10px 12px;background:#eef6ff;border:1px solid #bdd4ef;border-radius:10px;font-size:12px;color:#315c84}
 html[data-theme="dark"] .alias-v23-table th{background:#263951;color:#e9f2ff}html[data-theme="dark"] .alias-edit-chip{background:#263951;color:#e9f2ff;border-color:#46617f}html[data-theme="dark"] .base-note{background:#1c2d43;color:#d7e8fb;border-color:#46617f}html[data-theme="dark"] .alias-row-selected{background:#1c2d43!important}
-@media(max-width:760px){.alias-v23{margin:10px;padding:12px}.alias-v23-toolbar{align-items:stretch}.alias-v23-actions,.alias-v23-search{width:100%}.alias-v23-actions{display:grid;grid-template-columns:1fr 1fr}.alias-v23-search{grid-template-columns:1fr}.material-drawer{width:100vw}.drawer-two{grid-template-columns:1fr}.alias-inline-editor{min-width:300px}.app-shell.sidebar-collapsed{display:block}}
+@media(max-width:760px){.alias-v23{margin:10px;padding:12px}.alias-v23-toolbar{align-items:stretch}.alias-v23-actions,.alias-v23-search{width:100%}.alias-v23-actions{display:grid;grid-template-columns:1fr 1fr}.alias-v23-search{grid-template-columns:1fr}.material-drawer{width:100vw}.drawer-two{grid-template-columns:1fr}.alias-inline-editor{min-width:300px}}
 </style>
-<button class="sidebar-expand-v23" id="v23ExpandSidebar">☰</button>
 <div class="drawer-backdrop" id="v23DrawerBackdrop"></div>
 <aside aria-hidden="true" class="material-drawer" id="v23MaterialDrawer">
 <div class="drawer-head"><div><div class="ey">ADMINISTRACIÓN</div><h2 id="v23DrawerTitle" style="margin:6px 0">Agregar material</h2><p class="small" style="margin:0">Registra una nueva matrícula sin salir de la base.</p></div><button class="btn secondary" id="v23CloseDrawer">×</button></div>
@@ -4249,10 +4349,12 @@ html[data-theme="dark"] .alias-v23-table th{background:#263951;color:#e9f2ff}htm
  function escV(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
  function aliasViewHtml(){return `<section id="aliasView" class="view"><div class="alias-v23"><div class="head"><div><div class="ey">ADMINISTRACIÓN</div><h2 style="margin:5px 0">Alias y matrículas</h2><p class="small">Edita los alias directamente desde la fila. La matrícula y descripción forman la base permanente.</p></div><span id="v23BaseCount" class="badge"></span></div><div class="alias-v23-toolbar"><div class="alias-v23-actions"><button id="v23NewMaterial" class="btn primary">＋ Nuevo material</button><button id="v23DownloadBase" class="btn secondary">📊 Descargar base Excel</button><label class="btn secondary" style="cursor:pointer">☁ Cargar base actualizada<input id="v23UploadBase" type="file" accept=".xlsx,.xls,.csv" hidden></label></div><div class="alias-v23-search"><input id="v23Search" placeholder="Buscar matrícula, descripción o alias"><button id="v23ClearSearch" class="btn secondary">Limpiar</button></div></div><div class="base-note">Descarga la base, edítala en Excel y vuelve a cargarla. Los registros existentes se actualizan y las nuevas matrículas se agregan.</div><div class="alias-v23-table" style="margin-top:12px"><table><thead><tr><th>MATRÍCULA SAP</th><th>DESCRIPCIÓN OFICIAL</th><th>UNIDAD</th><th>ALIAS</th><th>ACCIONES</th></tr></thead><tbody id="v23AliasBody"></tbody></table></div><div class="alias-sync-hint" id="v23AliasStatus"></div></div></section>`}
  function installAliasView(){let content=document.querySelector('.app-content');if(!content||$v('#aliasView'))return;content.insertAdjacentHTML('beforeend',aliasViewHtml());let btn=document.querySelector('.side-btn[data-config-page="mat"]');if(btn){btn.removeAttribute('data-config-page');btn.dataset.view='aliasView';btn.onclick=()=>{showView('aliasView');renderAliasTable()}}
-  let collapse=document.createElement('button');collapse.className='side-btn';collapse.id='v23CollapseSidebar';collapse.innerHTML='⇤ Ocultar barra';document.querySelector('.side-nav')?.appendChild(collapse);collapse.onclick=()=>setSidebarCollapsed(true);let expandBtn=$v('#v23ExpandSidebar');if(expandBtn)expandBtn.onclick=()=>setSidebarCollapsed(false);
+  if(!$v('#v23CollapseSidebar')){
+    let collapse=document.createElement('button');collapse.type='button';collapse.className='side-btn';collapse.id='v23CollapseSidebar';collapse.innerHTML='⇤';collapse.title='Ocultar barra lateral';document.querySelector('.side-nav')?.appendChild(collapse);
+  }
   $v('#v23NewMaterial').onclick=()=>openDrawer();$v('#v23DownloadBase').onclick=downloadBase;$v('#v23UploadBase').onchange=uploadBase;$v('#v23Search').oninput=renderAliasTable;$v('#v23ClearSearch').onclick=()=>{$v('#v23Search').value='';renderAliasTable()};$v('#v23AliasBody').onclick=aliasTableClick;
  }
- function setSidebarCollapsed(v){let shell=document.querySelector('.app-shell'),side=document.getElementById('sidebar'),expand=document.getElementById('v23ExpandSidebar');shell?.classList.toggle('sidebar-collapsed',v);side?.classList.toggle('collapsed',v);if(expand){expand.style.display=v?'block':'';expand.setAttribute('aria-hidden',v?'false':'true')}localStorage.setItem('bm_sidebar_collapsed',v?'1':'0')}
+ function setSidebarCollapsed(v){if(typeof window.bmSetSidebarHidden==='function')window.bmSetSidebarHidden(Boolean(v))}
  function filteredMaterials(){let q=($v('#v23Search')?.value||'').trim().toLowerCase();return (state.materials||[]).filter(m=>!q||[m.code,m.description,...(m.aliases||[])].join(' ').toLowerCase().includes(q)).slice(0,500)}
  function renderAliasTable(){if(!$v('#v23AliasBody'))return;let arr=filteredMaterials();$v('#v23BaseCount').textContent=`${arr.length} de ${state.materials.length}`;$v('#v23AliasBody').innerHTML=arr.map(m=>`<tr class="${inlineCode===m.code?'alias-row-selected':''}"><td><b>${escV(m.code)}</b></td><td>${escV(m.description)}</td><td>${escV(typeof normalizedUnit==='function'?normalizedUnit(m):m.unit)}</td><td>${inlineCode===m.code?inlineEditorHtml(m):`<button class="alias-count-btn" data-alias-open="${m.code}">${(m.aliases||[]).length} alias${(m.aliases||[]).length===1?'':'es'} ›</button>`}</td><td><button class="btn secondary" data-drawer-edit="${m.code}">✎</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No se encontraron materiales.</td></tr>'}
  function inlineEditorHtml(m){return `<div class="alias-inline-editor"><div class="alias-chips-edit">${(m.aliases||[]).map((a,i)=>`<span class="alias-edit-chip">${escV(a)}<button data-inline-remove="${i}" title="Eliminar">×</button></span>`).join('')||'<span class="small">Sin alias registrados.</span>'}</div><div class="alias-new-row"><input data-inline-input="${m.code}" placeholder="Agregar nuevo alias"><button class="btn primary" data-inline-add="${m.code}">＋</button></div><div style="margin-top:8px;display:flex;gap:8px"><button class="btn primary" data-inline-save="${m.code}">✓ Guardar</button><button class="btn secondary" data-inline-cancel>Cancelar</button></div></div>`}
@@ -4264,20 +4366,20 @@ html[data-theme="dark"] .alias-v23-table th{background:#263951;color:#e9f2ff}htm
  function openDrawer(code=null){editingDrawerCode=code;drawerAliases=[];drawerImage='';$v('#v23Code').disabled=!!code;if(code){let m=state.materials.find(x=>x.code===code);if(!m)return;$v('#v23DrawerTitle').textContent='Editar material';$v('#v23Code').value=m.code;$v('#v23Desc').value=m.description;$v('#v23Unit').value=(typeof normalizedUnit==='function'?normalizedUnit(m):m.unit)||'UND';drawerAliases=[...(m.aliases||[])];drawerImage=m.image||''}else{$v('#v23DrawerTitle').textContent='Agregar material';$v('#v23Code').value='';$v('#v23Desc').value='';$v('#v23Unit').value='UND'}renderDrawerAliases();renderDrawerImage();$v('#v23MaterialDrawer').classList.add('open');$v('#v23DrawerBackdrop').classList.add('open');$v('#v23MaterialDrawer').setAttribute('aria-hidden','false');setTimeout(()=>$v('#v23Code').focus(),100)}
  function closeDrawer(){$v('#v23MaterialDrawer').classList.remove('open');$v('#v23DrawerBackdrop').classList.remove('open');$v('#v23MaterialDrawer').setAttribute('aria-hidden','true');editingDrawerCode=null;drawerAliases=[];drawerImage='';$v('#v23Image').value=''}
  function addDrawerAlias(){let v=($v('#v23NewAlias').value||'').trim().toUpperCase();if(v&&!drawerAliases.includes(v))drawerAliases.push(v);$v('#v23NewAlias').value='';renderDrawerAliases()}
- function suggestDrawer(){let d=($v('#v23Desc').value||'').toUpperCase();if(!d)return alert('Ingresa primero la descripción.');let out=[];const add=x=>{x=x.replace(/\s+/g,' ').trim();if(x.length>2&&!drawerAliases.includes(x)&&!out.includes(x))out.push(x)};let kv=(d.match(/\d+(?:[.,]\d+)?\s*KV/)||[])[0]||'',a=(d.match(/\d+\s*A\b/)||[])[0]||'',mm=(d.match(/\d+(?:[.,]\d+)?\s*MM(?:2|²)?/)||[])[0]||'';if(/CUT[ -]?OUT|CUTOUT/.test(d)){add(`CUT OUT ${kv} ${a}`);add(`FUSIBLE CUT OUT ${kv}`)}if(/CONECTOR/.test(d)){add(`CONECTOR ${mm}`);if(/TIPO G/.test(d))add('CONECTOR TIPO G');if(/TIPO H/.test(d))add('CONECTOR TIPO H')}if(/AISLADOR/.test(d))add(`AISLADOR ${kv}`);if(/CABLE|CONDUCTOR/.test(d))add(`CABLE ${mm}`);add(d.replace(/[.,;:()\/]/g,' ').split(' ').filter(x=>x.length>2).slice(0,7).join(' '));drawerAliases.push(...out.slice(0,5));drawerAliases=[...new Set(drawerAliases)];renderDrawerAliases()}
- async function saveDrawer(){let code=(editingDrawerCode||$v('#v23Code').value.trim()),desc=$v('#v23Desc').value.trim().toUpperCase(),unit=$v('#v23Unit').value.trim().toUpperCase();if(!/^\d{5,}$/.test(code)||!desc)return alert('Completa una matrícula numérica y la descripción.');document.querySelectorAll('[data-drawer-alias]').forEach(i=>drawerAliases[+i.dataset.drawerAlias]=i.value.trim().toUpperCase());drawerAliases=[...new Set(drawerAliases.filter(Boolean))];let m=state.materials.find(x=>x.code===code);if(m){m.description=desc;m.unit=unit;m.aliases=drawerAliases;m.image=drawerImage;m.priority=''}else state.materials.push({code,description:desc,unit,aliases:drawerAliases,image:drawerImage,priority:'',source:'MANUAL'});state.materials.sort((a,b)=>a.description.localeCompare(b.description,'es'));save();renderAliasTable();renderResults();closeDrawer();syncChanged('Base actualizada correctamente.')}
+ function suggestDrawer(){let d=($v('#v23Desc').value||'').toUpperCase();if(!d)return msg('Ingresa primero la descripción.',true);let out=[];const add=x=>{x=x.replace(/\s+/g,' ').trim();if(x.length>2&&!drawerAliases.includes(x)&&!out.includes(x))out.push(x)};let kv=(d.match(/\d+(?:[.,]\d+)?\s*KV/)||[])[0]||'',a=(d.match(/\d+\s*A\b/)||[])[0]||'',mm=(d.match(/\d+(?:[.,]\d+)?\s*MM(?:2|²)?/)||[])[0]||'';if(/CUT[ -]?OUT|CUTOUT/.test(d)){add(`CUT OUT ${kv} ${a}`);add(`FUSIBLE CUT OUT ${kv}`)}if(/CONECTOR/.test(d)){add(`CONECTOR ${mm}`);if(/TIPO G/.test(d))add('CONECTOR TIPO G');if(/TIPO H/.test(d))add('CONECTOR TIPO H')}if(/AISLADOR/.test(d))add(`AISLADOR ${kv}`);if(/CABLE|CONDUCTOR/.test(d))add(`CABLE ${mm}`);add(d.replace(/[.,;:()\/]/g,' ').split(' ').filter(x=>x.length>2).slice(0,7).join(' '));drawerAliases.push(...out.slice(0,5));drawerAliases=[...new Set(drawerAliases)];renderDrawerAliases()}
+ async function saveDrawer(){let code=(editingDrawerCode||$v('#v23Code').value.trim()),desc=$v('#v23Desc').value.trim().toUpperCase(),unit=$v('#v23Unit').value.trim().toUpperCase();if(!/^\d{5,}$/.test(code)||!desc)return msg('Completa una matrícula numérica y la descripción.',true);document.querySelectorAll('[data-drawer-alias]').forEach(i=>drawerAliases[+i.dataset.drawerAlias]=i.value.trim().toUpperCase());drawerAliases=[...new Set(drawerAliases.filter(Boolean))];let m=state.materials.find(x=>x.code===code);if(m){m.description=desc;m.unit=unit;m.aliases=drawerAliases;m.image=drawerImage;m.priority=''}else state.materials.push({code,description:desc,unit,aliases:drawerAliases,image:drawerImage,priority:'',source:'MANUAL'});state.materials.sort((a,b)=>a.description.localeCompare(b.description,'es'));save();renderAliasTable();renderResults();closeDrawer();syncChanged('Base actualizada correctamente.')}
  function downloadBase(){let rows=(state.materials||[]).map(m=>({MATRICULA:m.code,DESCRIPCION:m.description,UNIDAD:typeof normalizedUnit==='function'?normalizedUnit(m):m.unit,ALIAS:(m.aliases||[]).join(' | ')})),h=Object.keys(rows[0]||{MATRICULA:'',DESCRIPCION:'',UNIDAD:'',ALIAS:''}),table=`<table border="1"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${h.map(k=>`<td style="mso-number-format:'\\@'">${escV(r[k])}</td>`).join('')}</tr>`).join('')}</table>`;dl('\ufeff<html><meta charset="utf-8"><body>'+table+'</body></html>','Base_Materiales_SAP.xls','application/vnd.ms-excel')}
- async function uploadBase(e){let f=e.target.files[0];if(!f)return;if(!window.XLSX)return alert('No se cargó el lector de Excel. Abre la web con internet una vez.');try{let buf=await f.arrayBuffer(),wb=XLSX.read(buf,{type:'array'}),arr=[];wb.SheetNames.forEach(sn=>arr.push(...XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''})));let changed=0,added=0;for(let r of arr){let keys=Object.keys(r),pick=names=>{let k=keys.find(k=>names.some(n=>String(k).toUpperCase().includes(n)));return k?r[k]:''},code=String(pick(['MATRICULA','MATERIAL'])).trim().replace(/\.0$/,''),desc=String(pick(['DESCRIPCION','TEXTO BREVE'])).trim().toUpperCase(),unit=String(pick(['UNIDAD'])).trim().toUpperCase()||'UND',aliases=String(pick(['ALIAS'])).split(/[|;]/).map(x=>x.trim().toUpperCase()).filter(Boolean);if(!code||!desc)continue;let m=state.materials.find(x=>x.code===code);if(m){m.description=desc;m.unit=unit;m.aliases=[...new Set([...(m.aliases||[]),...aliases])];m.priority='';changed++}else{state.materials.push({code,description:desc,unit,aliases,image:'',priority:'',source:'EXCEL'});added++}}state.materials.sort((a,b)=>a.description.localeCompare(b.description,'es'));save();renderAliasTable();renderResults();syncChanged('Base importada y enviada a sincronización.');alert(`Base procesada. Actualizados: ${changed}. Nuevos: ${added}.`)}catch(err){alert('No se pudo cargar la base: '+err.message)}finally{e.target.value=''}}
+ async function uploadBase(e){let f=e.target.files[0];if(!f)return;if(!window.XLSX)return msg('No se cargó el lector de Excel. Abre la web con internet una vez.',true);try{let buf=await f.arrayBuffer(),wb=XLSX.read(buf,{type:'array'}),arr=[];wb.SheetNames.forEach(sn=>arr.push(...XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''})));let changed=0,added=0;for(let r of arr){let keys=Object.keys(r),pick=names=>{let k=keys.find(k=>names.some(n=>String(k).toUpperCase().includes(n)));return k?r[k]:''},code=String(pick(['MATRICULA','MATERIAL'])).trim().replace(/\.0$/,''),desc=String(pick(['DESCRIPCION','TEXTO BREVE'])).trim().toUpperCase(),unit=String(pick(['UNIDAD'])).trim().toUpperCase()||'UND',aliases=String(pick(['ALIAS'])).split(/[|;]/).map(x=>x.trim().toUpperCase()).filter(Boolean);if(!code||!desc)continue;let m=state.materials.find(x=>x.code===code);if(m){m.description=desc;m.unit=unit;m.aliases=[...new Set([...(m.aliases||[]),...aliases])];m.priority='';changed++}else{state.materials.push({code,description:desc,unit,aliases,image:'',priority:'',source:'EXCEL'});added++}}state.materials.sort((a,b)=>a.description.localeCompare(b.description,'es'));save();renderAliasTable();renderResults();syncChanged('Base importada y enviada a sincronización.');msg(`Base procesada. Actualizados: ${changed}. Nuevos: ${added}.`)}catch(err){msg('No se pudo cargar la base: '+err.message,true)}finally{e.target.value=''}}
  function wireDrawer(){$v('#v23CloseDrawer').onclick=closeDrawer;$v('#v23CancelDrawer').onclick=closeDrawer;$v('#v23DrawerBackdrop').onclick=closeDrawer;$v('#v23AddAlias').onclick=addDrawerAlias;$v('#v23NewAlias').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addDrawerAlias()}};$v('#v23Suggest').onclick=suggestDrawer;$v('#v23SaveMaterial').onclick=saveDrawer;$v('#v23DrawerAliases').onclick=e=>{let b=e.target.closest('[data-drawer-remove]');if(b){drawerAliases.splice(+b.dataset.drawerRemove,1);renderDrawerAliases()}};$v('#v23DrawerAliases').oninput=e=>{if(e.target.matches('[data-drawer-alias]'))drawerAliases[+e.target.dataset.drawerAlias]=e.target.value.toUpperCase()};$v('#v23Image').onchange=async e=>{let f=e.target.files[0];if(!f)return;drawerImage=typeof compressImage==='function'?await compressImage(f):'';renderDrawerImage()};$v('#v23RemoveImage').onclick=()=>{drawerImage='';$v('#v23Image').value='';renderDrawerImage()}}
  function improveCore(){let top=$v('#newMaterialTop');if(top)top.onclick=()=>openDrawer();let config=$v('#config');if(config)config.onclick=()=>{setMaterialMode('config');$v('#dlg').showModal()};let close=$v('#close');if(close)close.onclick=()=>{if($v('#dlg').open)$v('#dlg').close()};let sideConfig=$v('#sideConfig');if(sideConfig)sideConfig.onclick=()=>{setMaterialMode('config');$v('#dlg').showModal()};let oldRender=window.renderPending;if(oldRender)window.renderPending=function(){oldRender();let n=pendingItems.length;let side=document.querySelector('.side-btn[data-view="pendingView"]');if(side&&!side.querySelector('.side-count'))side.insertAdjacentHTML('beforeend',`<span class="side-count">${n}</span>`);else if(side?.querySelector('.side-count'))side.querySelector('.side-count').textContent=n};
 
  }
  function driveFirst(){let cfg=typeof syncConfig==='function'?syncConfig():null;if(cfg?.url&&cfg?.token&&navigator.onLine&&typeof restoreFromDrive==='function'){restoreFromDrive().then(()=>renderAliasTable()).catch(()=>{})}}
- const startV24=()=>{try{installAliasView();wireDrawer();improveCore();if(localStorage.getItem('bm_sidebar_collapsed')==='1'&&innerWidth>800)setSidebarCollapsed(true);setTimeout(driveFirst,600)}catch(err){console.error('V24 init error',err);msg('La interfaz adicional no pudo iniciarse: '+err.message,true)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startV24);else startV24();
+ const startV24=()=>{try{installAliasView();wireDrawer();improveCore();setTimeout(driveFirst,600)}catch(err){console.error('V24 init error',err);msg('La interfaz adicional no pudo iniciarse: '+err.message,true)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startV24);else startV24();
 })();
 </script>
 <style id="v24-fixes">
-.app-toast{position:fixed;right:22px;bottom:22px;z-index:1000001;max-width:min(420px,calc(100vw - 30px));padding:13px 16px;border-radius:12px;font-weight:800;box-shadow:0 12px 30px #0003;opacity:0;transform:translateY(16px);pointer-events:none;transition:.2s ease;background:#173254;color:#fff}.app-toast.show{opacity:1;transform:none}.app-toast.success{background:#148447}.app-toast.error{background:#c62828}.sidebar.collapsed{visibility:hidden}.sidebar-expand-v23{box-shadow:0 8px 20px #0003}.app-shell.sidebar-collapsed .app-content{grid-column:1/-1}@media(max-width:800px){.app-toast{left:15px;right:15px;bottom:18px}.sidebar-expand-v23{top:76px}}
+.app-toast{position:fixed;right:22px;bottom:22px;z-index:1000001;max-width:min(420px,calc(100vw - 30px));padding:13px 16px;border-radius:12px;font-weight:800;box-shadow:0 12px 30px #0003;opacity:0;transform:translateY(16px);pointer-events:none;transition:.2s ease;background:#173254;color:#fff}.app-toast.show{opacity:1;transform:none}.app-toast.success{background:#148447}.app-toast.error{background:#c62828}@media(max-width:800px){.app-toast{left:15px;right:15px;bottom:18px}}
 </style>
 <style id="v26-fixes">
 .side-title{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--navy);z-index:8;padding:4px 2px 12px}
@@ -4342,16 +4444,177 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 </script>
 <style id="v27-final-fixes">
-.app-shell.v27-sidebar-hidden{grid-template-columns:0 minmax(0,1fr)!important}
-.app-shell.v27-sidebar-hidden .sidebar{display:none!important}
-.app-shell.v27-sidebar-hidden .app-content{grid-column:1/-1!important;display:block!important;visibility:visible!important;min-width:0!important}
-#v23ExpandSidebar.v27-visible{display:block!important}
+/* Botón de barra lateral integrado en la cabecera (nunca tapa el contenido) */
+.top{position:sticky;top:0;z-index:25}
+.sidebar-header-toggle{
+  width:40px;height:40px;min-width:40px;flex:0 0 40px;
+  border-radius:10px;border:1px solid var(--line,#cbd8e7);
+  background:#eef4fa;color:var(--navy,#0f2942);
+  font-size:19px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease;
+}
+.sidebar-header-toggle:hover{background:#dce7f5;border-color:var(--blue,#1d70b8)}
+.sidebar-header-toggle:active{transform:scale(0.95)}
+.sidebar-header-toggle.is-collapsed{
+  background:var(--blue,#1d70b8);color:#ffffff;border-color:var(--blue-strong,#175893);
+}
+.sidebar-header-toggle.is-collapsed:hover{background:var(--blue-strong,#175893)}
+html[data-theme="dark"] .sidebar-header-toggle{
+  background:#152b46;color:#f0f6fe;border-color:#2a486b;
+}
+html[data-theme="dark"] .sidebar-header-toggle:hover{
+  background:#1f3b5e;border-color:#38bdf8;
+}
+html[data-theme="dark"] .sidebar-header-toggle.is-collapsed{
+  background:#0284c7;color:#ffffff;border-color:#38bdf8;
+}
+html[data-theme="dark"] .side-title{background:#0a1727!important}
+
+.bm-sidebar-hover-zone{display:none}
+/* Escritorio (>900px): transición fluida + apertura al pasar el mouse */
+@media(min-width:901px){
+  .mobile-menu-btn{display:none!important}
+  .sidebar-backdrop{display:none!important}
+  body.bm-authenticated.bm-sidebar-auto .bm-sidebar-hover-zone{
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    position:fixed;
+    top:var(--bm-top-h,76px);
+    left:0;
+    bottom:0;
+    width:14px;
+    z-index:23;
+    cursor:pointer;
+  }
+  body.bm-authenticated.bm-sidebar-auto .bm-sidebar-hover-zone::after{
+    content:'';
+    width:4px;
+    height:52px;
+    margin-left:2px;
+    border-radius:999px;
+    background:rgba(29,112,184,0.32);
+    transition:background .15s ease,transform .15s ease,opacity .15s ease;
+  }
+  body.bm-authenticated.bm-sidebar-auto .bm-sidebar-hover-zone:hover::after{
+    background:var(--blue,#1d70b8);
+    transform:scaleY(1.18);
+  }
+  html[data-theme="dark"] body.bm-authenticated.bm-sidebar-auto .bm-sidebar-hover-zone::after{
+    background:rgba(56,189,248,0.38);
+  }
+  .app-shell{
+    display:grid!important;
+    grid-template-columns:245px minmax(0,1fr);
+    transition:grid-template-columns .22s ease;
+  }
+  .sidebar{
+    grid-column:1!important;
+    grid-row:1!important;
+    display:block!important;
+    position:sticky!important;
+    top:var(--bm-top-h,76px)!important;
+    height:calc(100vh - var(--bm-top-h,76px))!important;
+    width:245px!important;
+    min-width:0!important;
+    z-index:4!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    transform:none!important;
+    opacity:1;
+    visibility:visible;
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),width .22s ease,padding .22s ease,opacity .18s ease,visibility .22s ease;
+  }
+  .app-content{
+    grid-column:2!important;
+    grid-row:1!important;
+    min-width:0!important;
+  }
+  .app-shell.v27-sidebar-hidden{
+    grid-template-columns:0px minmax(0,1fr)!important;
+  }
+  .app-shell.v27-sidebar-hidden .sidebar{
+    position:fixed!important;
+    top:var(--bm-top-h,76px)!important;
+    left:0!important;
+    height:calc(100vh - var(--bm-top-h,76px))!important;
+    width:245px!important;
+    min-width:245px!important;
+    padding:18px 12px!important;
+    z-index:24!important;
+    transform:translateX(-102%)!important;
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease,visibility .22s ease!important;
+  }
+  .app-shell.v27-sidebar-hidden.sidebar-hover-open .sidebar{
+    transform:translateX(0)!important;
+    opacity:1!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+    box-shadow:10px 0 30px rgba(8,24,45,0.34)!important;
+  }
+  .app-shell.v27-sidebar-hidden .app-content{
+    grid-column:2!important;
+    grid-row:1!important;
+    display:block!important;
+    visibility:visible!important;
+    min-width:0!important;
+  }
+}
+
+/* Compacto / Móvil (<=900px): cajón lateral deslizable consistente con backdrop en todo el rango */
+@media(max-width:900px){
+  .mobile-menu-btn{display:none!important}
+  .app-shell,.app-shell.v27-sidebar-hidden,.app-shell.sidebar-collapsed{
+    display:block!important;
+    grid-template-columns:1fr!important;
+  }
+  .sidebar{
+    display:flex!important;
+    flex-direction:column!important;
+    position:fixed!important;
+    top:0!important;
+    left:0!important;
+    bottom:0!important;
+    width:min(84vw,290px)!important;
+    height:100dvh!important;
+    padding:16px 12px!important;
+    z-index:1000!important;
+    transform:translateX(-105%)!important;
+    opacity:1!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transition:transform .24s cubic-bezier(.2,.8,.2,1),visibility .24s ease!important;
+    box-shadow:12px 0 36px rgba(8,24,45,0.45)!important;
+    overflow-y:auto!important;
+  }
+  .sidebar.open{
+    transform:translateX(0)!important;
+    visibility:visible!important;
+    pointer-events:auto!important;
+  }
+  .sidebar-backdrop{
+    display:none!important;
+    position:fixed!important;
+    inset:0!important;
+    background:rgba(7,20,38,0.58)!important;
+    backdrop-filter:blur(2px);
+    z-index:999!important;
+  }
+  .sidebar-backdrop.open{display:block!important}
+  .brand{display:grid!important;grid-template-columns:40px auto minmax(0,1fr)!important;gap:10px!important;align-items:center!important;width:100%!important}
+}
+
 .stock-status .stock-upload-time{display:block;font-size:11px;margin-top:3px;opacity:.85}
 .stock-alt-note{display:block!important;margin-top:6px;padding:8px 10px;border-radius:8px;background:#fff3cd;color:#7a4c00;border:1px solid #edc86f;font-weight:800;font-size:12px}
 .stock-alt-note strong{color:#653d00}.stock-current-note{display:block;margin-top:5px;color:var(--muted);font-size:12px}
 html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-color:#806b24}
 .drive-actions-v27{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-@media(max-width:900px){#v23ExpandSidebar{top:78px!important;left:10px!important}.app-shell.v27-sidebar-hidden{display:block!important}}
 </style>
 <script id="v27-final-js">
 (function(){
@@ -4460,18 +4723,254 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
     clone.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showView('aliasView');if(typeof renderAliasTable==='function')renderAliasTable();});
   }
 
-  function setSidebarV27(hidden){
-    const shell=$q('.app-shell'),sidebar=$q('#sidebar'),expand=$q('#v23ExpandSidebar');if(!shell)return;
-    shell.classList.toggle('v27-sidebar-hidden',hidden);shell.classList.remove('sidebar-collapsed');
-    if(sidebar){sidebar.classList.remove('collapsed','open');sidebar.style.display=hidden?'none':'';}
-    if(expand){expand.classList.toggle('v27-visible',hidden);expand.style.display=hidden?'block':'none';}
-    localStorage.setItem('bm_sidebar_collapsed',hidden?'1':'0');
+  function syncTopHeightVar(){
+    const topEl = $q('header.top');
+    if(topEl){
+      const h = Math.max(56, Math.round(topEl.getBoundingClientRect().height || 76));
+      document.documentElement.style.setProperty('--bm-top-h', h + 'px');
+    }
   }
 
+  function isMobileSidebarViewport(){
+    return window.innerWidth <= 900;
+  }
+
+  let hoverCloseTimer = null;
+  let hoverSuppressUntil = 0;
+
+  function isDesktopHoverCapable(){
+    return !isMobileSidebarViewport();
+  }
+
+  function isPointerInsideSidebarArea(){
+    const sidebar = $q('#sidebar');
+    const toggleBtn = $q('#v23ExpandSidebar');
+    const hoverZone = $q('#bmSidebarHoverZone');
+    return Boolean(
+      (sidebar && sidebar.matches(':hover')) ||
+      (toggleBtn && toggleBtn.matches(':hover')) ||
+      (hoverZone && hoverZone.matches(':hover'))
+    );
+  }
+
+  function clearHoverCloseTimer(){
+    if(hoverCloseTimer){
+      clearTimeout(hoverCloseTimer);
+      hoverCloseTimer = null;
+    }
+  }
+
+  function openSidebarHover(){
+    if(!isDesktopHoverCapable()) return;
+    if(Date.now() < hoverSuppressUntil) return;
+    const shell = $q('.app-shell');
+    if(!shell || !shell.classList.contains('v27-sidebar-hidden')) return;
+    clearHoverCloseTimer();
+    if(!shell.classList.contains('sidebar-hover-open')){
+      shell.classList.add('sidebar-hover-open');
+      updateSidebarUiState();
+    }
+  }
+
+  function scheduleHoverClose(delayMs = 220){
+    clearHoverCloseTimer();
+    hoverCloseTimer = setTimeout(() => {
+      hoverCloseTimer = null;
+      if(!isDesktopHoverCapable()) return;
+      const shell = $q('.app-shell');
+      if(!shell || !shell.classList.contains('v27-sidebar-hidden')) return;
+      if(isPointerInsideSidebarArea()) return;
+      shell.classList.remove('sidebar-hover-open');
+      updateSidebarUiState();
+    }, delayMs);
+  }
+
+  function updateSidebarUiState(){
+    const shell = $q('.app-shell');
+    const sidebar = $q('#sidebar');
+    const backdrop = $q('#sidebarBackdrop');
+    const toggleBtn = $q('#v23ExpandSidebar');
+    const collapseBtn = $q('#v23CollapseSidebar');
+    if(!shell || !sidebar) return;
+
+    if(isMobileSidebarViewport()){
+      const isOpen = sidebar.classList.contains('open');
+      document.body.classList.remove('bm-sidebar-auto');
+      shell.classList.remove('v27-sidebar-hidden', 'sidebar-collapsed', 'sidebar-hover-open');
+      sidebar.classList.remove('collapsed');
+      sidebar.style.display = '';
+      if(backdrop) backdrop.classList.toggle('open', isOpen);
+      if(toggleBtn){
+        toggleBtn.classList.toggle('is-collapsed', !isOpen);
+        toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        toggleBtn.title = isOpen ? 'Ocultar menú lateral' : 'Mostrar menú lateral';
+      }
+      if(collapseBtn){
+        collapseBtn.innerHTML = '✕';
+        collapseBtn.title = 'Cerrar menú lateral';
+      }
+    } else {
+      const hidden = shell.classList.contains('v27-sidebar-hidden');
+      const hoverOpen = hidden && shell.classList.contains('sidebar-hover-open');
+      const isVisible = !hidden || hoverOpen;
+      document.body.classList.toggle('bm-sidebar-auto', hidden);
+      sidebar.classList.remove('open', 'collapsed');
+      sidebar.style.display = '';
+      if(backdrop) backdrop.classList.remove('open');
+      if(toggleBtn){
+        toggleBtn.classList.toggle('is-collapsed', !isVisible);
+        toggleBtn.setAttribute('aria-expanded', isVisible ? 'true' : 'false');
+        toggleBtn.title = hidden
+          ? (hoverOpen ? 'Clic para fijar barra lateral abierta' : 'Pasa el mouse para abrir · Clic para fijar')
+          : 'Ocultar barra lateral';
+      }
+      if(collapseBtn){
+        collapseBtn.innerHTML = '⇤';
+        collapseBtn.title = 'Ocultar barra lateral';
+      }
+    }
+  }
+
+  function setSidebarV27(hidden){
+    const shell = $q('.app-shell');
+    const sidebar = $q('#sidebar');
+    const backdrop = $q('#sidebarBackdrop');
+    if(!shell || !sidebar) return;
+    clearHoverCloseTimer();
+    if(isMobileSidebarViewport()){
+      const open = !hidden;
+      sidebar.classList.toggle('open', open);
+      if(backdrop) backdrop.classList.toggle('open', open);
+    } else {
+      const shouldHide = Boolean(hidden);
+      shell.classList.toggle('v27-sidebar-hidden', shouldHide);
+      shell.classList.remove('sidebar-collapsed', 'sidebar-hover-open');
+      localStorage.setItem('bm_sidebar_pinned', shouldHide ? '0' : '1');
+      if(shouldHide){
+        hoverSuppressUntil = Date.now() + 350;
+      }
+    }
+    updateSidebarUiState();
+  }
+
+  function toggleSidebarUnified(){
+    const shell = $q('.app-shell');
+    const sidebar = $q('#sidebar');
+    if(!shell || !sidebar) return;
+    if(isMobileSidebarViewport()){
+      const willOpen = !sidebar.classList.contains('open');
+      setSidebarV27(!willOpen);
+    } else {
+      const isHidden = shell.classList.contains('v27-sidebar-hidden');
+      setSidebarV27(!isHidden);
+    }
+  }
+
+  window.bmSetSidebarHidden = setSidebarV27;
+  window.bmToggleSidebar = toggleSidebarUnified;
+
   function installSidebarControls(){
-    const oldCollapse=$q('#v23CollapseSidebar');if(oldCollapse){const c=oldCollapse.cloneNode(true);oldCollapse.replaceWith(c);c.innerHTML='⇤';c.title='Ocultar barra lateral';c.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setSidebarV27(true);});}
-    const oldExpand=$q('#v23ExpandSidebar');if(oldExpand){const b=oldExpand.cloneNode(true);oldExpand.replaceWith(b);b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();setSidebarV27(false);});}
-    setSidebarV27(false);
+    syncTopHeightVar();
+    const sideTitle = $q('.side-title');
+    let collapseBtn = $q('#v23CollapseSidebar');
+    if(sideTitle && collapseBtn){
+      const c = collapseBtn.cloneNode(true);
+      collapseBtn.replaceWith(c);
+      sideTitle.appendChild(c);
+      collapseBtn = c;
+    } else if(sideTitle && !collapseBtn){
+      collapseBtn = document.createElement('button');
+      collapseBtn.type = 'button';
+      collapseBtn.id = 'v23CollapseSidebar';
+      collapseBtn.className = 'side-btn';
+      sideTitle.appendChild(collapseBtn);
+    }
+    if(collapseBtn){
+      collapseBtn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        setSidebarV27(true);
+      });
+    }
+
+    const oldExpand = $q('#v23ExpandSidebar');
+    let expandBtn = oldExpand;
+    if(oldExpand){
+      expandBtn = oldExpand.cloneNode(true);
+      oldExpand.replaceWith(expandBtn);
+      expandBtn.addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleSidebarUnified();
+      });
+    }
+
+    const sidebar = $q('#sidebar');
+    const hoverZone = $q('#bmSidebarHoverZone');
+    [expandBtn, hoverZone, sidebar].forEach(el => {
+      if(!el || el.dataset.bmHoverBound) return;
+      el.dataset.bmHoverBound = '1';
+      el.addEventListener('pointerenter', e => {
+        if(e.pointerType === 'touch') return;
+        openSidebarHover();
+      });
+      el.addEventListener('pointerleave', e => {
+        if(e.pointerType === 'touch') return;
+        scheduleHoverClose(220);
+      });
+    });
+
+    const mobileBtn = $q('#mobileMenu');
+    if(mobileBtn){
+      mobileBtn.onclick = e => {
+        e?.preventDefault?.();
+        toggleSidebarUnified();
+      };
+    }
+
+    const backdrop = $q('#sidebarBackdrop');
+    if(backdrop){
+      backdrop.onclick = () => setSidebarV27(true);
+    }
+
+    if(!window.__bmSidebarEscapeBound){
+      window.__bmSidebarEscapeBound = true;
+      document.addEventListener('keydown', e => {
+        if(e.key === 'Escape'){
+          if(isMobileSidebarViewport() && $q('#sidebar')?.classList.contains('open')){
+            setSidebarV27(true);
+          } else if(!isMobileSidebarViewport() && $q('.app-shell')?.classList.contains('sidebar-hover-open')){
+            $q('.app-shell')?.classList.remove('sidebar-hover-open');
+            hoverSuppressUntil = Date.now() + 350;
+            updateSidebarUiState();
+          }
+        }
+      });
+      document.documentElement.addEventListener('mouseleave', () => {
+        if(isDesktopHoverCapable()) scheduleHoverClose(120);
+      });
+      window.addEventListener('resize', () => {
+        syncTopHeightVar();
+        const isPinned = localStorage.getItem('bm_sidebar_pinned') === '1';
+        const shell = $q('.app-shell');
+        if(!isMobileSidebarViewport() && shell){
+          shell.classList.toggle('v27-sidebar-hidden', !isPinned);
+          if(isPinned) shell.classList.remove('sidebar-hover-open');
+        }
+        updateSidebarUiState();
+      });
+      const topEl = $q('header.top');
+      if(topEl && typeof ResizeObserver === 'function'){
+        new ResizeObserver(syncTopHeightVar).observe(topEl);
+      }
+    }
+
+    const isPinned = localStorage.getItem('bm_sidebar_pinned') === '1';
+    if(isMobileSidebarViewport()){
+      setSidebarV27(true);
+    } else {
+      setSidebarV27(!isPinned);
+    }
   }
 
   function enhanceDrive(){
@@ -4939,7 +5438,9 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
     if(okBtn) okBtn.onclick = () => { cleanup(); if(typeof onConfirm === 'function') onConfirm(); };
   }
   window.customConfirm = customConfirm;
+  let isSavingOrder31 = false;
   function finaliseOrder(){
+    if(isSavingOrder31)return;
     if(!valid())return;const allocs=allocationRows31();if(!allocs.length)return msg('No se generaron filas de stock para finalizar.',true);
     const isDev=typeof window.isDevolucion==='function'?window.isDevolucion():isDevolucion();
     const isRec=document.getElementById('puesto')?.value==='RECUPERO';
@@ -4952,6 +5453,8 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
               ? 'Primero copiar para SAP. ¿Desea guardar la reserva? El registro quedará guardado y se enviará a Solicitud y Reservas.'
               : 'Primero copiar para SAP. ¿Desea guardar el pedido? El registro quedará guardado y se enviará a Solicitud y Reservas.'));
     customConfirm(confirmMsg, function(){
+      if(isSavingOrder31)return;
+      isSavingOrder31 = true;
       try{
         const records=groupHistory(allocs);
         const addedDetails=records.reduce((n,r)=>n+(Array.isArray(r.items)?r.items.length:0),0);
@@ -4982,6 +5485,7 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
           msg(isRec?`✅ Recupero guardado en Historial y enviado a Solicitud y Reservas (${addedDetails} materiales).`:(isRes?`✅ Reserva guardada automáticamente en Historial y Solicitud (${addedDetails} materiales).`:`✅ Pedido guardado automáticamente en Historial y enviado a Solicitud y Reservas (${addedDetails} materiales).`));
         }
       }catch(e){msg('No se pudo guardar: '+e.message,true)}
+      finally{isSavingOrder31 = false;}
     });
   }
   function clearAllOrdersAction(){
@@ -5021,13 +5525,15 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
       finBtn.type = 'button';
       finBtn.className = 'btn success v31-finalize';
       finBtn.style.cssText = 'font-weight:700!important;padding:8px 16px!important;display:inline-flex!important;align-items:center!important;gap:6px!important;height:40px!important;min-height:40px!important;';
+      finBtn.onclick = finaliseOrder;
       headerActions.appendChild(finBtn);
     }
     const isD = (typeof isDevolucion === 'function' ? isDevolucion() : false) || document.getElementById('puesto')?.value === 'DEVOLUCION';
     const isR = document.getElementById('puesto')?.value === 'RECUPERO';
     const isRes = document.getElementById('puesto')?.value === 'RESERVA';
-    finBtn.textContent = isD ? '💾 Guardar devolución' : (isR ? '💾 Guardar recupero' : (isRes ? '💾 Guardar reserva' : '💾 Guardar pedido'));
-    finBtn.onclick = finaliseOrder;
+    const finLabel = isD ? '💾 Guardar devolución' : (isR ? '💾 Guardar recupero' : (isRes ? '💾 Guardar reserva' : '💾 Guardar pedido'));
+    if(finBtn.textContent !== finLabel) finBtn.textContent = finLabel;
+    if(!finBtn.onclick) finBtn.onclick = finaliseOrder;
 
     let printBtn = $31('#v31PrintOrderTop');
     if(!printBtn){
@@ -5040,13 +5546,15 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
       printBtn.textContent = '🖨️ Imprimir pedido';
       headerActions.appendChild(printBtn);
     }
-    printBtn.onclick = function(){
-      if (typeof window.printOrderDocument === 'function') {
-        window.printOrderDocument();
-      } else {
-        document.getElementById('printDocBtn')?.click();
-      }
-    };
+    if(!printBtn.onclick){
+      printBtn.onclick = function(){
+        if (typeof window.printOrderDocument === 'function') {
+          window.printOrderDocument();
+        } else {
+          document.getElementById('printDocBtn')?.click();
+        }
+      };
+    }
 
     let clearBtn = $31('#v449ClearAllOrdersBtn');
     if(!clearBtn){
@@ -5058,7 +5566,7 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
       clearBtn.textContent = '🗑️ Borrar pedidos';
       headerActions.appendChild(clearBtn);
     }
-    clearBtn.onclick = clearAllOrdersAction;
+    if(!clearBtn.onclick) clearBtn.onclick = clearAllOrdersAction;
   }
   function replaceButtons(){
     ensureClearAllOrdersButton();
@@ -6454,14 +6962,19 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     return raw;
   }
 
+  let ctrlIdSeq39 = 0;
   function ensureOrderIds39(){
     const list = Array.isArray(state?.orderHistory) ? state.orderHistory : [];
     let changed = false;
+    const seen = new Set();
     list.forEach((o, i) => {
-      if(o && !o.id){
-        o.id = `ord-${String(o.om || 'sinom')}-${String(o.centro || '')}-${String(o.createdAt || Date.now()).replace(/[^0-9A-Za-z]/g, '')}-${i}`;
+      if(!o) return;
+      if(!o.id || seen.has(String(o.id))){
+        ctrlIdSeq39 += 1;
+        o.id = `ord-${String(o.om || 'sinom')}-${String(o.centro || '')}-${String(o.createdAt || Date.now()).replace(/[^0-9A-Za-z]/g, '')}-${i}-${ctrlIdSeq39}`;
         changed = true;
       }
+      seen.add(String(o.id));
     });
     return changed;
   }
@@ -6469,6 +6982,17 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
   function orderControlKey39(o, idx){
     if(o && o.id) return String(o.id);
     return String(o?.om ? (o.om + '_' + String(o.centro || '') + '_' + String(o.createdAt || '')) : ('order_' + idx));
+  }
+
+  function findOrderByControlKey39(key){
+    const list = Array.isArray(state?.orderHistory) ? state.orderHistory : [];
+    const k = String(key || '');
+    if(!k) return { target: null, index: -1 };
+    let idx = list.findIndex(o => o && String(o.id || '') === k);
+    if(idx === -1){
+      idx = list.findIndex((o, i) => orderControlKey39(o, i) === k);
+    }
+    return { target: idx >= 0 ? list[idx] : null, index: idx };
   }
 
   function isPendingInControl39(o){
@@ -6608,6 +7132,24 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     });
   }
 
+  let ctrlFilterSearch = '';
+  let ctrlFilterStatus = 'ALL'; // 'ALL' | 'NO_RES' | 'WITH_RES'
+
+  function getFilteredControlRows37(allRows = null){
+    const rows = Array.isArray(allRows) ? allRows : controlRows37();
+    const q = String(ctrlFilterSearch || '').trim().toLowerCase();
+    return rows.filter(r => {
+      const hasRes = Boolean(String(r.reserva || '').trim());
+      if(ctrlFilterStatus === 'NO_RES' && hasRes) return false;
+      if(ctrlFilterStatus === 'WITH_RES' && !hasRes) return false;
+      if(q){
+        const hay = `${r.reserva} ${r.almacenCode} ${r.encargado} ${r.om} ${r.fechaPedido} ${r.unidadRecojo} ${r.conductor} ${r.alimentador} ${r.distrito} ${r.status} ${r.unidadRecupero} ${(r.items||[]).map(i=>`${i.code} ${i.description}`).join(' ')}`.toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }
+
   function syncControlDomToState(view){
     const domMap = new Map();
     if(!view) return domMap;
@@ -6621,7 +7163,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
       domMap.get(key)[field] = val;
       state.controlEdits[key]=state.controlEdits[key]||{};
       state.controlEdits[key][field]=val;
-      const target=(state.orderHistory||[]).find((o,i)=>orderControlKey39(o,i)===key);
+      const { target } = findOrderByControlKey39(key);
       if(target){
         target[field]=val;
         target.guardadoEnHistorial = true;
@@ -6642,29 +7184,31 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
     'UNIDAD (RECOJO)','CONDUCTOR','ALIM.','DISTRITO','STATUS','UNIDAD (RECUPERO)'
   ];
 
-  function buildControlExcelTsv(includeHeaders = false, domMap = null){
-    const rowsData = controlRows37();
-    const lines = rowsData.map(r => {
-      const live = domMap && domMap.get(r.key);
-      const reserva = live && live.reserva !== undefined ? live.reserva : r.reserva;
-      const unidadRecojo = live && live.unidadRecojo !== undefined ? live.unidadRecojo : r.unidadRecojo;
-      const conductor = live && live.conductor !== undefined ? live.conductor : r.conductor;
-      const status = live && live.status !== undefined ? live.status : r.status;
-      const unidadRecupero = live && live.unidadRecupero !== undefined ? live.unidadRecupero : r.unidadRecupero;
-      return [
-        reserva || '',
-        r.almacenCode || '',
-        r.encargado || '',
-        r.om || '',
-        r.fechaPedido || '',
-        unidadRecojo || '',
-        conductor || '',
-        r.alimentador || '',
-        r.distrito || '',
-        status || '',
-        unidadRecupero || ''
-      ].map(v => String(v).replace(/[\t\r\n]+/g, ' ').trim()).join('\t');
-    });
+  function rowToExcelTsvLine39(r, domMap = null){
+    const live = domMap && domMap.get(r.key);
+    const reserva = live && live.reserva !== undefined ? live.reserva : r.reserva;
+    const unidadRecojo = live && live.unidadRecojo !== undefined ? live.unidadRecojo : r.unidadRecojo;
+    const conductor = live && live.conductor !== undefined ? live.conductor : r.conductor;
+    const status = live && live.status !== undefined ? live.status : r.status;
+    const unidadRecupero = live && live.unidadRecupero !== undefined ? live.unidadRecupero : r.unidadRecupero;
+    return [
+      reserva || '',
+      r.almacenCode || '',
+      r.encargado || '',
+      r.om || '',
+      r.fechaPedido || '',
+      unidadRecojo || '',
+      conductor || '',
+      r.alimentador || '',
+      r.distrito || '',
+      status || '',
+      unidadRecupero || ''
+    ].map(v => String(v).replace(/[\t\r\n]+/g, ' ').trim()).join('\t');
+  }
+
+  function buildControlExcelTsv(includeHeaders = false, domMap = null, targetRows = null){
+    const rowsData = Array.isArray(targetRows) ? targetRows : controlRows37();
+    const lines = rowsData.map(r => rowToExcelTsvLine39(r, domMap));
     if(includeHeaders){
       return [EXCEL_CONTROL_HEADERS.join('\t'), ...lines].join('\n');
     }
@@ -6674,14 +7218,13 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
   function copyTextSyncFallback(text){
     const ta = document.createElement('textarea');
     ta.value = text;
-    ta.setAttribute('readonly', '');
-    ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+    ta.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.001;font-size:16px;z-index:-1;';
     document.body.appendChild(ta);
     ta.focus({ preventScroll: true });
     ta.select();
     try{ ta.setSelectionRange(0, text.length); }catch(_){}
     let ok = false;
-    try{ ok = document.execCommand('copy'); }catch(_){ ok = false; }
+    try{ ok = Boolean(document.execCommand('copy')); }catch(_){ ok = false; }
     ta.remove();
     return ok;
   }
@@ -6689,25 +7232,14 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
   async function copyControlForExcel(includeHeaders = false){
     const view = $('#controlView');
     const domMap = syncControlDomToState(view);
-    const rowsData = controlRows37();
-    if(!rowsData.length) return msg('No hay solicitudes ni reservas pendientes para copiar.', true);
+    const allRows = controlRows37();
+    if(!allRows.length) return msg('No hay solicitudes ni reservas pendientes para copiar.', true);
+    const hasFilter = Boolean(String(ctrlFilterSearch || '').trim()) || ctrlFilterStatus !== 'ALL';
+    const rowsData = hasFilter ? getFilteredControlRows37(allRows) : allRows;
+    if(!rowsData.length) return msg('No hay filas visibles con el filtro actual para copiar.', true);
     save();
     if(typeof renderHistory37 === 'function') renderHistory37();
-    const text = buildControlExcelTsv(includeHeaders, domMap);
-
-    // Copiar de forma síncrona primero para mantener el gesto del usuario incluso dentro de iframes
-    let copied = copyTextSyncFallback(text);
-    if(navigator.clipboard && window.isSecureContext){
-      try{
-        await navigator.clipboard.writeText(text);
-        copied = true;
-      }catch(_){
-        if(!copied) copied = copyTextSyncFallback(text);
-      }
-    }
-    if(!copied){
-      return msg('⚠️ No se pudo acceder al portapapeles automáticamente. Usa Exportar Excel.', true);
-    }
+    const text = buildControlExcelTsv(includeHeaders, domMap, rowsData);
 
     const withRes = rowsData.filter(r => {
       const live = domMap.get(r.key);
@@ -6715,9 +7247,49 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
       return Boolean(String(val || '').trim());
     }).length;
     const withoutRes = rowsData.length - withRes;
-    msg(withoutRes > 0
-      ? `📋 ${rowsData.length} fila(s) copiadas (${withRes} con Reserva, ${withoutRes} sin Reserva ingresada). Pega directo en Excel.`
-      : `📋 ${rowsData.length} fila(s) copiadas con todas sus Reservas para Excel (A–K).`);
+    const okMsg = withoutRes > 0
+      ? `📋 ${rowsData.length} fila(s)${hasFilter ? ' filtradas' : ''} copiadas (${withRes} con Reserva, ${withoutRes} sin Reserva). Pega directo en Excel.`
+      : `📋 ${rowsData.length} fila(s)${hasFilter ? ' filtradas' : ''} copiadas con todas sus Reservas para Excel (A–K).`;
+
+    const copied = typeof window.bmCopyTextReliable === 'function'
+      ? await window.bmCopyTextReliable(text, {
+          title: 'Copiar Solicitudes y Reservas para Excel (A–K)',
+          subtitle: 'El navegador restringió el copiado directo. Pulsa <b>Copiar ahora</b> o presiona <b>Ctrl+C</b> y pega en Excel.',
+          successMsg: okMsg
+        })
+      : copyTextSyncFallback(text);
+
+    if(copied){
+      msg(okMsg);
+    }
+  }
+
+  async function copySingleControlRow(orderKey, btnEl = null){
+    const view = $('#controlView');
+    const domMap = syncControlDomToState(view);
+    const rowsData = controlRows37();
+    const row = rowsData.find(r => r.key === orderKey);
+    if(!row) return msg('No se encontró la fila seleccionada.', true);
+    save();
+    const includeHeaders = Boolean($('#v39IncludeHeadersExcel')?.checked);
+    const text = buildControlExcelTsv(includeHeaders, domMap, [row]);
+    const okMsg = `📋 Fila ${row.om ? 'OM ' + row.om : row.encargado} copiada para Excel (A–K).`;
+    const copied = typeof window.bmCopyTextReliable === 'function'
+      ? await window.bmCopyTextReliable(text, {
+          title: `Copiar fila ${row.om ? 'OM ' + row.om : ''}`,
+          subtitle: 'Pulsa <b>Copiar ahora</b> o presiona <b>Ctrl+C</b> para pegar esta fila en Excel.',
+          successMsg: okMsg
+        })
+      : copyTextSyncFallback(text);
+
+    if(copied){
+      msg(okMsg);
+      if(btnEl){
+        const prev = btnEl.textContent;
+        btnEl.textContent = '✓ Copiado';
+        setTimeout(() => { if(btnEl && document.contains(btnEl)) btnEl.textContent = prev; }, 1400);
+      }
+    }
   }
 
   function exportControl37(){
@@ -6804,10 +7376,8 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
   }
   window.printControlDocument = printControlDocument;
 
-  function renderControl37(){
-    const view=$('#controlView'); if(!view)return;
-    const controls=controlRows37();
-    const controlHtml=controls.map(r=>{
+  function renderControlRowsBody39(filteredRows){
+    return filteredRows.map(r=>{
       const almBg = r.almacenCode==='1004' ? 'background:#ffff00;color:#000000;' : (r.almacenCode==='1003' ? 'background:#ffc000;color:#000000;' : '');
       return `<tr>
         <td style="min-width:130px">
@@ -6815,7 +7385,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
         </td>
         <td style="${almBg}font-weight:800;text-align:center;min-width:85px">${esc(r.almacenCode)}</td>
         <td style="white-space:nowrap;font-weight:600">${esc(r.encargado)}</td>
-        <td style="white-space:nowrap"><b>${esc(r.om)}</b></td>
+        <td style="white-space:nowrap">${r.om ? `<button type="button" class="btn secondary" data-copy-om="${esc(r.om)}" title="Copiar OM" style="padding:3px 8px;font-size:12px;font-weight:800">${esc(r.om)}</button>` : '<b>---</b>'}</td>
         <td style="white-space:nowrap;text-align:center">${esc(r.fechaPedido)}</td>
         <td style="min-width:120px">
           <input class="v41-edit-input res-edit-input" data-control-key="${esc(r.key)}" data-control-field="unidadRecojo" value="${esc(r.unidadRecojo)}" placeholder="Ej.: BCW-927" title="Unidad de recojo">
@@ -6837,11 +7407,115 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
           </div>
         </td>
         <td style="white-space:nowrap">${typeof window.bmFormatOperatorBadge === 'function' ? window.bmFormatOperatorBadge(r.creadoPor, r.creadoPorNombre) : esc(r.creadoPor || '---')}</td>
-        <td style="text-align:center;min-width:90px">
-          <button type="button" class="btn danger" data-rm-reserva="${esc(r.key)}" style="padding:5px 10px;font-size:12px;font-weight:700">🗑️ Quitar</button>
+        <td style="text-align:center;min-width:165px;white-space:nowrap">
+          <div style="display:inline-flex;gap:6px;align-items:center">
+            <button type="button" class="btn primary" data-copy-control-row="${esc(r.key)}" style="padding:5px 10px;font-size:12px;font-weight:700" title="Copiar solo esta fila para Excel (A–K)">📋 Copiar</button>
+            <button type="button" class="btn danger" data-rm-reserva="${esc(r.key)}" style="padding:5px 10px;font-size:12px;font-weight:700">🗑️ Quitar</button>
+          </div>
         </td>
       </tr>`;
     }).join('');
+  }
+
+  function wireControlRowListeners39(view){
+    if(!view) return;
+    view.querySelectorAll('[data-control-key]').forEach(input=>{
+      const saveHandler=(isBlurOrChange = false)=>{
+        ensureOrderIds39();
+        state.controlEdits=state.controlEdits&&typeof state.controlEdits==='object'?state.controlEdits:{};
+        const key=input.dataset.controlKey,field=input.dataset.controlField;
+        if(!key||!field)return;
+        const val=String(input.value||'').trim();
+        state.controlEdits[key]=state.controlEdits[key]||{};
+        state.controlEdits[key][field]=val;
+        const { target } = findOrderByControlKey39(key);
+        if(target){
+          target[field]=val;
+          target.guardadoEnHistorial = true;
+          target._autoHist = true;
+          if(field==='reserva'){
+            target.reserva = val;
+            if(Array.isArray(target.items)){
+              target.items.forEach(it=>{ if(it) it.reserva = val; });
+            }
+          }
+        }
+        save();
+        if(isBlurOrChange && typeof renderHistory37==='function') renderHistory37();
+        if(typeof queueSync==='function')queueSync('control');
+      };
+      input.addEventListener('input',()=>saveHandler(false));
+      input.addEventListener('change',()=>saveHandler(true));
+      input.addEventListener('blur',()=>saveHandler(true));
+    });
+
+    view.querySelectorAll('[data-copy-control-row]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        copySingleControlRow(btn.dataset.copyControlRow, btn);
+      });
+    });
+
+    view.querySelectorAll('[data-copy-om]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const om = btn.dataset.copyOm;
+        if(!om) return;
+        const ok = typeof window.bmCopyTextReliable === 'function'
+          ? await window.bmCopyTextReliable(om, { title: 'Copiar N° de OM', successMsg: `📋 OM ${om} copiada.` })
+          : copyTextSyncFallback(om);
+        if(ok) msg(`📋 OM ${om} copiada.`);
+      });
+    });
+
+    view.querySelectorAll('[data-rm-reserva]').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const orderKey = btn.dataset.rmReserva;
+        customConfirm('¿Quitar esta fila de Solicitud y Reservas? (Seguirá guardada en el Historial)', ()=>{
+          syncControlDomToState(view);
+          const { index: idx } = findOrderByControlKey39(orderKey);
+          if(idx !== -1){
+            state.orderHistory[idx].controlArchivado = true;
+            state.orderHistory[idx].guardadoEnHistorial = true;
+            state.orderHistory[idx]._autoHist = true;
+            save();
+            if(typeof updateControlBadge==='function')updateControlBadge();
+            renderControl37();
+            if(typeof renderHistory37==='function')renderHistory37();
+            msg('Fila quitada de Solicitud y Reservas (se mantiene en el Historial).');
+          }
+        }, null, { title: 'Quitar de Solicitud y Reservas', okText: 'Sí, quitar', okClass: 'btn danger' });
+      });
+    });
+  }
+
+  function refreshControlTableOnly39(view){
+    const tbody = view?.querySelector('#v39ControlTbody');
+    const emptyEl = view?.querySelector('#v39ControlEmpty');
+    const copyBtn = view?.querySelector('#v39CopyControlExcel');
+    const allControls = controlRows37();
+    const filtered = getFilteredControlRows37(allControls);
+    if(tbody) tbody.innerHTML = renderControlRowsBody39(filtered);
+    if(emptyEl){
+      emptyEl.style.display = filtered.length ? 'none' : 'block';
+      emptyEl.textContent = allControls.length
+        ? 'No hay registros que coincidan con el filtro seleccionado.'
+        : 'No hay solicitudes ni reservas pendientes. Al guardar un Pedido, Recupero o Reserva desde el módulo de pedido, se guardará automáticamente en el Historial y aparecerá aquí listo para copiar a Excel.';
+    }
+    if(copyBtn){
+      const hasFilter = Boolean(String(ctrlFilterSearch || '').trim()) || ctrlFilterStatus !== 'ALL';
+      copyBtn.textContent = hasFilter ? `📋 Copiar filtradas (${filtered.length})` : `📋 Copiar para Excel (${allControls.length})`;
+    }
+    wireControlRowListeners39(view);
+  }
+
+  function renderControl37(){
+    const view=$('#controlView'); if(!view)return;
+    const prevScroll = view.querySelector('.v39-table')?.scrollLeft || 0;
+    const allControls=controlRows37();
+    const controls=getFilteredControlRows37(allControls);
+    const withResCount=allControls.filter(r=>Boolean(String(r.reserva||'').trim())).length;
+    const noResCount=allControls.length - withResCount;
+    const hasFilter = Boolean(String(ctrlFilterSearch || '').trim()) || ctrlFilterStatus !== 'ALL';
+    const controlHtml=renderControlRowsBody39(controls);
 
     view.innerHTML=`<div class="v39-history">
       <datalist id="v39StatusList">
@@ -6856,17 +7530,28 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
           <p class="small">Formato compatible con Excel (<b>CONTROL PEDIDOS</b>). Si el movimiento es <b>PEDIDO</b> o <b>RECUPERO</b>, el campo <b>RESERVA</b> queda libre para tipearlo manualmente.</p>
         </div>
         <div class="v39-history-actions">
-          <button class="btn primary" id="v39CopyControlExcel" type="button" style="font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px">📋 Copiar para Excel</button>
+          <button class="btn primary" id="v39CopyControlExcel" type="button" style="font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px">${hasFilter ? `📋 Copiar filtradas (${controls.length})` : `📋 Copiar para Excel (${allControls.length})`}</button>
           <button class="btn secondary" id="v39SaveControl" type="button" style="font-weight:800;padding:8px 18px;display:inline-flex;align-items:center;gap:6px" title="Quita los registros ya copiados de esta lista sin borrarlos del Historial">🧹 Limpiar de esta vista</button>
           <button class="btn secondary" id="v39ExportControl" type="button">📊 Exportar Excel</button>
           <button class="btn secondary" id="v39PrintControl" type="button">🖨️ Imprimir</button>
         </div>
       </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 14px">
-        <p class="v41-control-note" style="margin:0;flex:1 1 420px">✅ <b>Guardado automático en Historial activo:</b> cada pedido y cada N° de <b>RESERVA</b> que escribas se guarda automáticamente en el Historial sin presionar ningún botón. Pulsa <b>📋 Copiar para Excel</b> para pegar las columnas A–K directo en Excel.</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 12px">
+        <p class="v41-control-note" style="margin:0;flex:1 1 420px">✅ <b>Guardado automático en Historial activo:</b> cada pedido y cada N° de <b>RESERVA</b> que escribas se guarda automáticamente. Puedes copiar toda la tabla con <b>📋 Copiar para Excel</b> o fila por fila con <b>📋 Copiar</b>.</p>
         <label style="display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;cursor:pointer;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)">
           <input type="checkbox" id="v39IncludeHeadersExcel"> Incluir encabezados al copiar
         </label>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="hist-pill ${ctrlFilterStatus==='ALL'?'active':''}" data-ctrl-filter="ALL" style="${ctrlFilterStatus==='ALL'?'background:var(--blue,#1d70b8);color:#fff;border-color:var(--blue,#1d70b8);':''}">Todas (${allControls.length})</button>
+          <button type="button" class="hist-pill ${ctrlFilterStatus==='NO_RES'?'active':''}" data-ctrl-filter="NO_RES" style="${ctrlFilterStatus==='NO_RES'?'background:var(--blue,#1d70b8);color:#fff;border-color:var(--blue,#1d70b8);':''}">⏳ Sin N° Reserva (${noResCount})</button>
+          <button type="button" class="hist-pill ${ctrlFilterStatus==='WITH_RES'?'active':''}" data-ctrl-filter="WITH_RES" style="${ctrlFilterStatus==='WITH_RES'?'background:var(--blue,#1d70b8);color:#fff;border-color:var(--blue,#1d70b8);':''}">✅ Con N° Reserva (${withResCount})</button>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex:1 1 260px;max-width:420px">
+          <input id="v39ControlSearch" type="search" value="${esc(ctrlFilterSearch)}" placeholder="Filtrar por OM, reserva, encargado, distrito..." style="width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:13px"/>
+          ${ctrlFilterSearch ? `<button type="button" class="btn secondary" id="v39ControlClearSearch" style="padding:7px 11px">✕</button>` : ''}
+        </div>
       </div>
       <div class="v39-table">
         <table>
@@ -6888,17 +7573,43 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
               <th style="text-align:center">ACCIONES</th>
             </tr>
           </thead>
-          <tbody>${controlHtml}</tbody>
+          <tbody id="v39ControlTbody">${controlHtml}</tbody>
         </table>
-        ${!controls.length?'<div class="v39-empty">No hay solicitudes ni reservas pendientes. Al guardar un Pedido, Recupero o Reserva desde el módulo de pedido, se guardará automáticamente en el Historial y aparecerá aquí listo para copiar a Excel.</div>':''}
+        <div class="v39-empty" id="v39ControlEmpty" style="display:${controls.length ? 'none' : 'block'}">${allControls.length ? 'No hay registros que coincidan con el filtro seleccionado.' : 'No hay solicitudes ni reservas pendientes. Al guardar un Pedido, Recupero o Reserva desde el módulo de pedido, se guardará automáticamente en el Historial y aparecerá aquí listo para copiar a Excel.'}</div>
       </div>
     </div>`;
+    if(prevScroll && view.querySelector('.v39-table')){
+      view.querySelector('.v39-table').scrollLeft = prevScroll;
+    }
+
     $('#v39CopyControlExcel')?.addEventListener('click',()=>{
       const withHeaders = Boolean($('#v39IncludeHeadersExcel')?.checked);
       copyControlForExcel(withHeaders);
     });
     $('#v39ExportControl')?.addEventListener('click',exportControl37);
     $('#v39PrintControl')?.addEventListener('click',printControlDocument);
+
+    view.querySelectorAll('[data-ctrl-filter]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        syncControlDomToState(view);
+        ctrlFilterStatus = btn.dataset.ctrlFilter || 'ALL';
+        renderControl37();
+      });
+    });
+
+    const searchInp = $('#v39ControlSearch');
+    if(searchInp){
+      searchInp.addEventListener('input',()=>{
+        syncControlDomToState(view);
+        ctrlFilterSearch = searchInp.value || '';
+        refreshControlTableOnly39(view);
+      });
+    }
+    $('#v39ControlClearSearch')?.addEventListener('click',()=>{
+      syncControlDomToState(view);
+      ctrlFilterSearch = '';
+      renderControl37();
+    });
 
     $('#v39SaveControl')?.addEventListener('click', ()=>{
       syncControlDomToState(view);
@@ -6934,55 +7645,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
       }, null, { title: 'Limpiar de esta vista', okText: '🧹 Limpiar lista', okClass: 'btn primary' });
     });
 
-    view.querySelectorAll('[data-control-key]').forEach(input=>{
-      const saveHandler=(isBlurOrChange = false)=>{
-        ensureOrderIds39();
-        state.controlEdits=state.controlEdits&&typeof state.controlEdits==='object'?state.controlEdits:{};
-        const key=input.dataset.controlKey,field=input.dataset.controlField;
-        if(!key||!field)return;
-        const val=String(input.value||'').trim();
-        state.controlEdits[key]=state.controlEdits[key]||{};
-        state.controlEdits[key][field]=val;
-        const target=(state.orderHistory||[]).find((o,i)=>orderControlKey39(o,i)===key);
-        if(target){
-          target[field]=val;
-          target.guardadoEnHistorial = true;
-          target._autoHist = true;
-          if(field==='reserva'){
-            target.reserva = val;
-            if(Array.isArray(target.items)){
-              target.items.forEach(it=>{ if(it) it.reserva = val; });
-            }
-          }
-        }
-        save();
-        if(isBlurOrChange && typeof renderHistory37==='function') renderHistory37();
-        if(typeof queueSync==='function')queueSync('control');
-      };
-      input.addEventListener('input',()=>saveHandler(false));
-      input.addEventListener('change',()=>saveHandler(true));
-      input.addEventListener('blur',()=>saveHandler(true));
-    });
-
-    view.querySelectorAll('[data-rm-reserva]').forEach(btn=>{
-      btn.addEventListener('click', ()=>{
-        const orderKey = btn.dataset.rmReserva;
-        customConfirm('¿Quitar esta fila de Solicitud y Reservas? (Seguirá guardada en el Historial)', ()=>{
-          syncControlDomToState(view);
-          const idx = (state.orderHistory||[]).findIndex((o,i)=>orderControlKey39(o,i)===orderKey);
-          if(idx !== -1){
-            state.orderHistory[idx].controlArchivado = true;
-            state.orderHistory[idx].guardadoEnHistorial = true;
-            state.orderHistory[idx]._autoHist = true;
-            save();
-            if(typeof updateControlBadge==='function')updateControlBadge();
-            renderControl37();
-            if(typeof renderHistory37==='function')renderHistory37();
-            msg('Fila quitada de Solicitud y Reservas (se mantiene en el Historial).');
-          }
-        }, null, { title: 'Quitar de Solicitud y Reservas', okText: 'Sí, quitar', okClass: 'btn danger' });
-      });
-    });
+    wireControlRowListeners39(view);
 
     if(typeof updateControlBadge==='function') updateControlBadge();
   }
@@ -7784,7 +8447,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
             okText: 'Sí, eliminar',
             isDanger: true
           });
-        } else if (confirm(`¿Eliminar este registro de devolución para la matrícula ${mat}?`)) {
+        } else {
           confirmFn();
         }
       });
@@ -7825,7 +8488,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
 </script>
 
 
-<script id="v39-mobile-sidebar-fix">(function(){function init(){const side=document.querySelector('.sidebar'),back=document.getElementById('sidebarBackdrop');if(!side||!back)return;const open=()=>{side.classList.add('open');back.classList.add('open')},close=()=>{side.classList.remove('open');back.classList.remove('open')};document.querySelectorAll('[data-show-sidebar],#showSidebar,.sidebar-toggle-floating,.menu-toggle').forEach(b=>b.addEventListener('click',open));document.querySelectorAll('[data-hide-sidebar],#hideSidebar,.sidebar-hide').forEach(b=>b.addEventListener('click',close));back.addEventListener('click',close);side.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(innerWidth<=760)close()}));if(innerWidth<=760)close()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
+<script id="v39-mobile-sidebar-fix">(function(){function init(){const side=document.querySelector('.sidebar'),back=document.getElementById('sidebarBackdrop');if(!side||!back)return;const close=()=>{if(typeof window.bmSetSidebarHidden==='function'&&window.innerWidth<=900)window.bmSetSidebarHidden(true);else{side.classList.remove('open');back.classList.remove('open')}};side.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{if(innerWidth<=900)close()}));if(innerWidth<=900)close()}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
 <style id="v40-mobile-only-fix">
 /* V40: solo ajustes de presentación móvil; no modifica la lógica. */
 @media (max-width:760px){
@@ -7971,19 +8634,11 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
    document.getElementById('p-github')?.classList.add('active');
    if(!dlg.open)dlg.showModal();
  }
- function moveFinalize(){
-   const panel=document.getElementById('orderPanel'),btn=document.getElementById('v31FinalizeOrder');
-   if(!panel||!btn)return;
-   let holder=panel.querySelector('.order-finalize-top');
-   if(!holder){holder=document.createElement('div');holder.className='order-finalize-top';const head=panel.querySelector('.head');head?head.insertAdjacentElement('afterend',holder):panel.prepend(holder)}
-   if(btn.parentElement!==holder)holder.appendChild(btn);
- }
- function cleanup(){document.getElementById('v30ControlExcel')?.remove();document.getElementById('v31ControlExcel')?.remove();moveFinalize()}
+ function cleanup(){document.getElementById('v30ControlExcel')?.remove();document.getElementById('v31ControlExcel')?.remove();}
  document.addEventListener('DOMContentLoaded',()=>{
    document.addEventListener('click',e=>{if(e.target.closest('#newMaterialTop,[data-edit],[data-quick-edit],.side-btn[data-view="aliasView"]'))clearDriveOnly()},true);
    document.getElementById('close')?.addEventListener('click',clearDriveOnly);
    cleanup(); [50,200,600,1200].forEach(ms=>setTimeout(cleanup,ms));
-   const panel=document.getElementById('orderPanel'); if(panel)new MutationObserver(cleanup).observe(panel,{childList:true,subtree:true});
  });
 })();
 </script>
@@ -9492,10 +10147,10 @@ html[data-theme="dark"] .admin-change-pass-box{background:#13263e;border-color:#
       e.preventDefault();
       const code = copyTarget.dataset.copyCode || copyTarget.textContent.trim().split(/\s+/)[0];
       if (code) {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(code).then(() => {
-            msg(`📋 Matrícula ${code} copiada al portapapeles.`);
-          }).catch(() => copyFallback(code));
+        if (typeof window.bmCopyTextReliable === 'function') {
+          window.bmCopyTextReliable(code, { title: 'Copiar matrícula', successMsg: `📋 Matrícula ${code} copiada al portapapeles.` }).then(ok => {
+            if (ok) msg(`📋 Matrícula ${code} copiada al portapapeles.`);
+          });
         } else {
           copyFallback(code);
         }
@@ -9521,13 +10176,13 @@ html[data-theme="dark"] .admin-change-pass-box{background:#13263e;border-color:#
   function copyFallback(text) {
     const ta = document.createElement('textarea');
     ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
+    ta.style.cssText = 'position:fixed;left:0;top:0;width:2px;height:2px;opacity:0.001;font-size:16px;z-index:-1;';
     document.body.appendChild(ta);
+    ta.focus({ preventScroll: true });
     ta.select();
     try {
-      document.execCommand('copy');
-      msg(`📋 Matrícula ${text} copiada al portapapeles.`);
+      const ok = Boolean(document.execCommand('copy'));
+      msg(ok ? `📋 Matrícula ${text} copiada al portapapeles.` : `Matrícula: ${text}`);
     } catch (_) {
       msg(`Matrícula: ${text}`);
     }
@@ -9850,11 +10505,6 @@ html[data-theme="dark"] #v439SearchOrderCount{background:#173a60;color:#d9ecff}
   function syncAdminShell(){
     const active=adminActive();
     document.body.classList.toggle('v439-admin-mode',active);
-    if(!active){
-      byId('sidebar')?.classList.remove('open','collapsed');
-      byId('sidebarBackdrop')?.classList.remove('open');
-      document.querySelector('.app-shell')?.classList.remove('sidebar-collapsed','v27-sidebar-hidden');
-    }
   }
   function cartLength(){try{return Array.isArray(cart)?cart.length:0}catch(_){return 0}}
   function pendingDevCount(){
@@ -10621,6 +11271,8 @@ html[data-theme="dark"] .v45-op-card.active{background:#1e293b}
             checkMissingAfterStockWarning(() => {
               setTimeout(() => { try{ stockCheckTrigger.click(); }catch(_){} }, 40);
             });
+          } else if(stockCheckTrigger.matches('#copy, #excel, #v31FinalizeOrder')) {
+            try{ stockCheckTrigger.click(); }catch(_){}
           } else {
             setTimeout(() => { try{ stockCheckTrigger.click(); }catch(_){} }, 40);
           }
