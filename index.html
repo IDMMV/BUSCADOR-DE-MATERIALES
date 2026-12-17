@@ -1265,7 +1265,7 @@ body.bm-authenticated #enterpriseLoginOverlay {
 <div class="stock-status stale" id="stockStatus">⚠ Stock no actualizado hoy. Carga el Excel diario de SAP.</div>
 <div class="stock-help">Columnas reconocidas: Material, Texto breve de material, Centro, Almacén, Lote, Libre utilización y Unidad medida base. ALIM, CE y LOTE se completan automáticamente al copiar o exportar.</div>
 </section><section class="panel"><div class="head"><h2>1. Buscar materiales</h2><div class="head-actions"><button class="btn secondary hidden" id="v46ToggleOrderDataBtn" type="button" title="Mostrar u ocultar los datos del pedido">📋 Mostrar datos del pedido</button><button class="btn primary" id="openImageCatalogBtn" type="button" title="Explorar y pedir materiales viendo su imagen y stock">🖼️ Buscar por imagen</button><button class="btn secondary" id="v439GoToOrder" type="button">📋 Ir a pedido seleccionado</button><span class="badge" id="count"></span></div></div><div class="search"><input id="q" placeholder="Buscar por matrícula, descripción, alias o plantilla... ( / o Ctrl+K )"/><button aria-label="Buscar por voz" class="mic" id="voiceSearch" title="Buscar por voz">🎤</button><button aria-label="Limpiar búsqueda" id="clear" title="Limpiar búsqueda">×</button></div><div class="results" id="results"></div></section></section>
-<section class="view" id="orderView"><main class="layout"><section class="panel" id="orderPanel"><div class="head v39-history-head" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><h2 style="margin:0;display:inline-flex;align-items:center;gap:10px" id="v45OrderTitleText">2. Pedido seleccionado <span class="badge" id="cartCount">0 materiales</span></h2><p class="small" style="margin:4px 0 0 0;color:var(--muted)" id="v45OrderSubtitleText">Verifica el supervisor, fecha y cantidades antes de grabar o imprimir tu pedido.</p></div><div class="v39-history-actions" id="orderHeaderActions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="v31FinalizeOrder" class="btn success v31-finalize" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px">💾 Grabar pedido</button><button type="button" id="v31PrintOrderTop" class="btn secondary" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px" title="Imprimir documento de pedido">🖨️ Imprimir pedido</button><button type="button" id="v449ClearAllOrdersBtn" class="btn danger v449-clear-all" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px">🗑️ Borrar pedidos</button></div></div><div class="v438-back-row" style="margin-bottom:14px"><button type="button" class="btn secondary v438-back-btn" id="v438BackToSearch">← Volver a buscar materiales</button></div><div class="fields-and-actions-row" style="margin:14px 0" id="v46OrderFieldsWrap"><div class="fields" style="width:100%;margin:0"><label class="field" id="v46TipoMovWrap">Tipo de movimiento<select id="puesto"><option value="PEDIDO">PEDIDO</option><option value="RESERVA">RESERVA</option><option value="RECUPERO">RECUPERO</option><option value="DEVOLUCION">DEVOLUCIÓN</option></select></label><label class="field" id="v45OmWrap">OM<input id="omPedido" inputmode="numeric" placeholder="Ej.: 6000021031"/></label><label class="field" id="v45DestWrap">Supervisor<select id="dest"></select></label><label class="field fg-reserva" id="fieldReserva" style="display:none">N° Reserva (SAP)<input id="reservaPedido" inputmode="numeric" placeholder="Ej.: 100045892"/></label><label class="field" id="v45FechaWrap">Fecha<input id="fechaPedido" type="date"/></label><label class="field" id="v45MovilWrap">Unidad móvil<select id="movil"></select></label><label class="field" id="v45AlimWrap">Alimentador<input id="alimentadorPedido" list="alimentadoresList" placeholder="Ej.: A-01" autocomplete="off"/><datalist id="alimentadoresList"></datalist></label><label class="field" id="v45DistWrap">Distrito<input id="distritoPedido" placeholder="Ej.: Vitarte"/></label></div></div><select class="hidden" id="ce"><option value="1003">1003 - San Juan</option><option value="1004">1004 - Vitarte</option></select><div class="auto-fields-note">El Centro se toma del selector superior. ALIM, CE y LOTE se completan automáticamente desde el Excel diario de stock SAP.</div><p class="small">La cantidad inicia en 0 (amarillo). Al colocar un valor mayor a 0 cambia a verde. Puedes dictar cantidades con el micrófono.</p><div class="tablewrap"><table><thead><tr><th>Matrícula</th><th>Descripción</th><th>Cant.</th><th>Unidad</th><th></th></tr></thead><tbody id="cart"></tbody></table><div class="empty" id="empty">Agrega materiales desde el buscador.</div></div><div class="sap-preview-wrap"><div class="sap-preview-title"><div><h3>Vista previa exacta para SAP / Excel</h3><p class="small">Muestra almacén, centro y lote de donde se obtiene cada cantidad.</p></div><span class="badge" id="previewRowsCount">0 filas</span></div><div class="sap-preview"><table><thead><tr><th>MATRÍCULA</th><th>DESCRIPCIÓN</th><th>C1</th><th>CANT</th><th>UNIDAD</th><th>TP</th><th>C2</th><th>C3</th><th>ALIM</th><th>CE</th><th>OPERACIÓN</th><th>LOTE</th><th>TIPO DE APROVISIONAMIENTO</th><th>POS</th><th>DESTINATARIO</th><th>PUESTO DE DESCARGA</th><th>UBICACIÓN FINAL</th></tr></thead><tbody id="sapPreviewBody"></tbody></table><div class="preview-empty" id="sapPreviewEmpty">Agrega materiales y completa sus cantidades para generar la vista previa.</div></div></div><div class="actions" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="copy" style="font-weight:700">📋 Copiar para SAP</button><button class="btn success" id="excel" style="font-weight:700">📊 Exportar Excel</button><button class="btn secondary" id="csv" style="font-weight:700">📄 Exportar CSV</button><button class="btn danger" id="clean" style="font-weight:700">🧹 Limpiar vista previa</button></div><div class="pending-panel hidden" id="pendingPanel"><div class="head"><h3>⏳ Pendientes por coordinar</h3><span class="badge" id="pendingCount">0</span></div><div id="pendingList"></div></div><p class="status" id="status"></p></section></main></section>
+<section class="view" id="orderView"><main class="layout"><section class="panel" id="orderPanel"><div class="head v39-history-head" style="margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px"><div><h2 style="margin:0;display:inline-flex;align-items:center;gap:10px" id="v45OrderTitleText">2. Pedido seleccionado <span class="badge" id="cartCount">0 materiales</span></h2><p class="small" style="margin:4px 0 0 0;color:var(--muted)" id="v45OrderSubtitleText">Verifica el supervisor, fecha y cantidades antes de grabar o imprimir tu pedido.</p></div><div class="v39-history-actions" id="orderHeaderActions" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" id="v31FinalizeOrder" class="btn success v31-finalize" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px">💾 Grabar pedido</button><button type="button" id="v31PrintOrderTop" class="btn secondary" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px" title="Imprimir documento de pedido">🖨️ Imprimir pedido</button><button type="button" id="v449ClearAllOrdersBtn" class="btn danger v449-clear-all" style="font-weight:700;padding:8px 16px;display:inline-flex;align-items:center;gap:6px">🗑️ Borrar pedidos</button></div></div><div class="v438-back-row" style="margin-bottom:14px"><button type="button" class="btn secondary v438-back-btn" id="v438BackToSearch">← Volver a buscar materiales</button></div><div class="fields-and-actions-row" style="margin:14px 0" id="v46OrderFieldsWrap"><div class="fields" style="width:100%;margin:0"><label class="field" id="v46TipoMovWrap">Tipo de movimiento<select id="puesto"><option value="PEDIDO">PEDIDO</option><option value="RESERVA">RESERVA</option><option value="RECUPERO">RECUPERO</option><option value="DEVOLUCION">DEVOLUCIÓN</option></select></label><label class="field" id="v45OmWrap">OM<input id="omPedido" inputmode="numeric" placeholder="Ej.: 6000021031"/></label><label class="field" id="v45DestWrap">Supervisor<select id="dest"></select></label><label class="field fg-reserva" id="fieldReserva" style="display:none">N° Reserva (SAP)<input id="reservaPedido" inputmode="numeric" placeholder="Ej.: 100045892"/></label><label class="field" id="v45FechaWrap">Fecha<input id="fechaPedido" type="date"/></label><label class="field" id="v45MovilWrap">Unidad móvil<select id="movil"></select></label><label class="field" id="v45ConductorWrap">Conductor<input id="conductorPedido" list="bmConductoresList" placeholder="Ej.: P. NAJARRO" autocomplete="off" style="text-transform:uppercase"/><datalist id="bmConductoresList"></datalist></label><label class="field" id="v45AlimWrap">Alimentador<input id="alimentadorPedido" list="alimentadoresList" placeholder="Ej.: A-01" autocomplete="off"/><datalist id="alimentadoresList"></datalist></label><label class="field" id="v45DistWrap">Distrito<input id="distritoPedido" placeholder="Ej.: Vitarte"/></label></div></div><select class="hidden" id="ce"><option value="1003">1003 - San Juan</option><option value="1004">1004 - Vitarte</option></select><div class="auto-fields-note">El Centro se toma del selector superior. ALIM, CE y LOTE se completan automáticamente desde el Excel diario de stock SAP.</div><p class="small">La cantidad inicia en 0 (amarillo). Al colocar un valor mayor a 0 cambia a verde. Puedes dictar cantidades con el micrófono.</p><div class="tablewrap"><table><thead><tr><th>Matrícula</th><th>Descripción</th><th>Cant.</th><th>Unidad</th><th></th></tr></thead><tbody id="cart"></tbody></table><div class="empty" id="empty">Agrega materiales desde el buscador.</div></div><div class="sap-preview-wrap"><div class="sap-preview-title"><div><h3>Vista previa exacta para SAP / Excel</h3><p class="small">Muestra almacén, centro y lote de donde se obtiene cada cantidad.</p></div><span class="badge" id="previewRowsCount">0 filas</span></div><div class="sap-preview"><table><thead><tr><th>MATRÍCULA</th><th>DESCRIPCIÓN</th><th>C1</th><th>CANT</th><th>UNIDAD</th><th>TP</th><th>C2</th><th>C3</th><th>ALIM</th><th>CE</th><th>OPERACIÓN</th><th>LOTE</th><th>TIPO DE APROVISIONAMIENTO</th><th>POS</th><th>DESTINATARIO</th><th>PUESTO DE DESCARGA</th><th>UBICACIÓN FINAL</th></tr></thead><tbody id="sapPreviewBody"></tbody></table><div class="preview-empty" id="sapPreviewEmpty">Agrega materiales y completa sus cantidades para generar la vista previa.</div></div></div><div class="actions" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px"><button class="btn primary" id="copy" style="font-weight:700">📋 Copiar para SAP</button><button class="btn success" id="excel" style="font-weight:700">📊 Exportar Excel</button><button class="btn secondary" id="csv" style="font-weight:700">📄 Exportar CSV</button><button class="btn danger" id="clean" style="font-weight:700">🧹 Limpiar vista previa</button></div><div class="pending-panel hidden" id="pendingPanel"><div class="head"><h3>⏳ Pendientes por coordinar</h3><span class="badge" id="pendingCount">0</span></div><div id="pendingList"></div></div><p class="status" id="status"></p></section></main></section>
 
 <section class="view" id="stockView"><section class="stock-toolbar">
 <label>Centro de trabajo<select id="centroGlobal2"><option value="1003">1003 - San Juan</option><option value="1004">1004 - Vitarte</option></select></label>
@@ -1529,10 +1529,14 @@ function normalizeDailySchedule(ds){
     alimentador:String(it.alimentador||'').trim().toUpperCase(),
     kv:String(it.kv||'').trim().toUpperCase(),
     circuito:String(it.circuito||'').trim().slice(0,80),
+    hora:String(it.hora||'').trim().slice(0,40),
+    gpoPlan:String(it.gpoPlan||'').trim().slice(0,24),
+    cr:String(it.cr||'').trim().slice(0,24),
     responsableRaw:String(it.responsableRaw||'').trim().toUpperCase(),
     supervisor:String(it.supervisor||'').trim().toUpperCase(),
     centro:(String(it.centro||'')==='1003'||String(it.centro||'')==='1004')?String(it.centro):'',
     unidad:String(it.unidad||'').trim().toUpperCase(),
+    conductor:String(it.conductor||'').trim().toUpperCase().slice(0,60),
     unidades:Array.isArray(it.unidades)?[...new Set(it.unidades.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:[],
     fecha:String(it.fecha||'').trim()
   })):[];
@@ -1545,6 +1549,7 @@ function normalizeDailySchedule(ds){
         rawName:String(v.rawName||'').trim(),
         grupo:String(v.grupo||'').trim(),
         centro:(String(v.centro||'')==='1003'||String(v.centro||'')==='1004')?String(v.centro):'',
+        conductor:String(v.conductor||'').trim().toUpperCase().slice(0,60),
         unidades:Array.isArray(v.unidades)?[...new Set(v.unidades.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:[]
       };
     });
@@ -2016,7 +2021,7 @@ function generateOrderDocumentHtml(tableType = 'sap') {
         <div class="print-meta-item"><strong>Fecha de Pedido</strong>${esc(date)}</div>
         <div class="print-meta-item"><strong>Orden Mant. (OM)</strong>${esc(om)}</div>
         <div class="print-meta-item"><strong>Movimiento${puesto === 'RESERVA' ? ' / N° Reserva' : ''}</strong>${esc(puesto)}${puesto === 'RESERVA' && (document.querySelector('#reservaPedido')?.value || '').trim() ? ` (${esc(document.querySelector('#reservaPedido').value.trim())})` : ''}</div>
-        <div class="print-meta-item"><strong>Unidad Móvil (Recojo)</strong>${esc(movil)}</div>
+        <div class="print-meta-item"><strong>Unidad Móvil / Conductor</strong>${esc(movil)}${(() => { const c = (document.querySelector('#conductorPedido')?.value || '').trim().toUpperCase(); return c ? ` · ${esc(c)}` : ''; })()}</div>
         <div class="print-meta-item"><strong>Centro de Trabajo</strong>${esc(primaryCenterName)}</div>
         <div class="print-meta-item"><strong>Alimentador</strong>${esc(alim)}</div>
         <div class="print-meta-item"><strong>Distrito / Ubicación</strong>${esc(dist)}</div>
@@ -2043,8 +2048,8 @@ function generateOrderDocumentHtml(tableType = 'sap') {
         </div>
         <div>
           <div style="height:25px"></div>
-          <div class="print-sig-line">${esc(movil !== '---' ? movil : 'CONDUCTOR')}</div>
-          <div class="print-sig-role">TRANSPORTE / RETIRO</div>
+          <div class="print-sig-line">${(() => { const c = (document.querySelector('#conductorPedido')?.value || '').trim().toUpperCase(); return esc(c || (movil !== '---' ? movil : 'CONDUCTOR')); })()}</div>
+          <div class="print-sig-role">TRANSPORTE / RETIRO${movil !== '---' ? ` (${esc(movil)})` : ''}</div>
         </div>
         <div>
           <div style="height:25px"></div>
@@ -5416,6 +5421,7 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
         reserva:'',
         centro:primary,
         unidadRecojo:unit||'DEVOLUCION',
+        conductor:String($30('#conductorPedido')?.value||state.defaults?.conductor||'').trim().toUpperCase(),
         alimentador:alim,
         distrito:dist,
         movimiento:'DEVOLUCION',
@@ -5466,7 +5472,7 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
     if(!cart.length)return msg('Agrega materiales antes de generar el control del pedido.',true);if(!window.XLSX)return msg('No se cargó el generador de Excel.',true);
     const date=$30('#fechaPedido')?.value||todayKey(),sup=$30('#dest')?.value||'',mov=$30('#movil')?.value||'',movement=$30('#puesto')?.value||'PEDIDO';
     const allocations=rows(),centers=[...new Set(allocations.map(x=>String(x.CE)))];if(!centers.length)centers.push(String($30('#centroGlobal')?.value||'1003'));
-    const data=centers.map(center=>{const almacenes=[...new Set(allocations.filter(x=>String(x.CE)===center).map(x=>x.ALIM).filter(Boolean))].join(', ');return {'RESERVA':'','ALMACEN':center,'ENCARGADO':sup,'OM':'','FECHA PEDIDO':date,'UNIDAD (RECOJO)':movement==='RECUPERO'?'':mov,'CONDUCTOR':'','ALIM.':almacenes,'DISTRITO':'','STATUS':'','UNIDAD (RECUPERO)':movement==='RECUPERO'?mov:''};});
+    const data=centers.map(center=>{const almacenes=[...new Set(allocations.filter(x=>String(x.CE)===center).map(x=>x.ALIM).filter(Boolean))].join(', ');const cond=String($30('#conductorPedido')?.value||state.defaults?.conductor||'').trim().toUpperCase();return {'RESERVA':'','ALMACEN':center,'ENCARGADO':sup,'OM':'','FECHA PEDIDO':date,'UNIDAD (RECOJO)':movement==='RECUPERO'?'':mov,'CONDUCTOR':cond,'ALIM.':almacenes,'DISTRITO':'','STATUS':'','UNIDAD (RECUPERO)':movement==='RECUPERO'?mov:''};});
     const ws=XLSX.utils.json_to_sheet(data,{header:['RESERVA','ALMACEN','ENCARGADO','OM','FECHA PEDIDO','UNIDAD (RECOJO)','CONDUCTOR','ALIM.','DISTRITO','STATUS','UNIDAD (RECUPERO)']});
     ws['!cols']=[12,11,18,15,14,18,18,14,17,14,19].map(wch=>({wch}));ws['!autofilter']={ref:`A1:K${data.length+1}`};
     const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'CONTROL PEDIDOS');XLSX.writeFile(wb,`Control_Pedido_${date}_${sup.replace(/\s+/g,'_')||'SUPERVISOR'}.xlsx`);msg('Archivo de control del pedido generado. Completa Reserva, OM, Conductor, Distrito y Status.');
@@ -5552,7 +5558,7 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
         unidadRecojo: isRec ? '' : unit,
         unidadRecupero: isRec ? unit : '',
         status: isRec ? 'RECUPERO' : 'PROGRAMADO',
-        conductor: '',
+        conductor: String($31('#conductorPedido')?.value || state.defaults?.conductor || '').trim().toUpperCase(),
         alimentador: alim,
         distrito: dist,
         movimiento: movement,
@@ -5929,8 +5935,8 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
   function patchHistoryAfterFinalize(){}
   function controlRows(){
     const alloc=typeof rows==='function'?rows():[],g=geo(),centers=[...new Set(alloc.map(x=>String(x.CE)))];
-    const sup=$('#dest')?.value||'',om=$('#omPedido')?.value.trim()||'',date=$('#fechaPedido')?.value||todayKey(),unit=$('#movil')?.value||'',movement=$('#puesto')?.value||'PEDIDO';
-    return centers.map(center=>({'RESERVA':'','ALMACEN':center,'ENCARGADO':sup,'OM':om,'FECHA PEDIDO':date,'UNIDAD (RECOJO)':movement==='RECUPERO'?'':unit,'CONDUCTOR':'','ALIM.':g.alimentador,'DISTRITO':g.distrito,'STATUS':movement==='RECUPERO'?'RECUPERO':'PROGRAMADO','UNIDAD (RECUPERO)':movement==='RECUPERO'?unit:''}));
+    const sup=$('#dest')?.value||'',om=$('#omPedido')?.value.trim()||'',date=$('#fechaPedido')?.value||todayKey(),unit=$('#movil')?.value||'',movement=$('#puesto')?.value||'PEDIDO',cond=String($('#conductorPedido')?.value||state.defaults?.conductor||'').trim().toUpperCase();
+    return centers.map(center=>({'RESERVA':'','ALMACEN':center,'ENCARGADO':sup,'OM':om,'FECHA PEDIDO':date,'UNIDAD (RECOJO)':movement==='RECUPERO'?'':unit,'CONDUCTOR':cond,'ALIM.':g.alimentador,'DISTRITO':g.distrito,'STATUS':movement==='RECUPERO'?'RECUPERO':'PROGRAMADO','UNIDAD (RECUPERO)':movement==='RECUPERO'?unit:''}));
   }
   function replaceControlExport(){
     const old=$('#v31ControlExcel')||$('#v30ControlExcel');if(!old||old.dataset.v34)return;const b=old.cloneNode(true);old.replaceWith(b);b.dataset.v34='1';
@@ -6385,6 +6391,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
                 reserva: '',
                 centro: cen,
                 unidadRecojo: unit || 'DEVOLUCION',
+                conductor: String($v('#conductorPedido')?.value || state.defaults?.conductor || '').trim().toUpperCase(),
                 alimentador: alim,
                 distrito: dist,
                 movimiento: 'DEVOLUCION',
@@ -6612,6 +6619,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
         reserva: '',
         centro: chosenMode,
         unidadRecojo: unitMov || 'DEVOLUCION',
+        conductor: String($v('#conductorPedido')?.value || state.defaults?.conductor || '').trim().toUpperCase(),
         alimentador: alim,
         distrito: dist,
         movimiento: 'DEVOLUCION',
@@ -8049,6 +8057,7 @@ html[data-theme="dark"] .v36-center-summary{color:#9fb8d4}
       }
       if($('#alimentadorPedido') && ord.alimentador) $('#alimentadorPedido').value = ord.alimentador;
       if($('#distritoPedido') && ord.distrito) $('#distritoPedido').value = ord.distrito;
+      if($('#conductorPedido')) $('#conductorPedido').value = ord.conductor || '';
       if($('#omPedido')) $('#omPedido').value = '';
       if($('#reservaPedido')) $('#reservaPedido').value = '';
 
@@ -10204,6 +10213,7 @@ html[data-theme="dark"] .admin-change-pass-box{background:#13263e;border-color:#
         reserva: '',
         centro: selectedCen,
         unidadRecojo: unit || 'DEVOLUCION',
+        conductor: String(document.getElementById('conductorPedido')?.value || state.defaults?.conductor || '').trim().toUpperCase(),
         alimentador: alim,
         distrito: dist,
         movimiento: 'DEVOLUCION',
@@ -14567,9 +14577,10 @@ html[data-theme="dark"] .v47-force-pw-box{background:#451a03;color:#fde68a;borde
 
 <style id="v475DailyScheduleStyles">
 .order-data-search .v30-order-head{display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:8px!important;margin:0 0 6px!important}
+@media(min-width:821px){.order-data-search .fields{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important}}
 .bm-sched-head-left{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .bm-sched-head-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
-.bm-sched-select{min-height:30px!important;height:30px!important;padding:3px 8px!important;border-radius:7px!important;border:1px solid var(--blue,#1d70b8)!important;background:var(--panel,#fff)!important;color:var(--text,#0f172a)!important;font-size:12px!important;font-weight:700!important;max-width:340px;cursor:pointer}
+.bm-sched-select{min-height:30px!important;height:30px!important;padding:3px 8px!important;border-radius:7px!important;border:1px solid var(--blue,#1d70b8)!important;background:var(--panel,#fff)!important;color:var(--text,#0f172a)!important;font-size:12px!important;font-weight:700!important;max-width:360px;cursor:pointer}
 .bm-sched-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px!important;min-height:30px!important;border-radius:7px!important;font-size:12px!important;font-weight:700!important;cursor:pointer;white-space:nowrap}
 .bm-sched-btn-primary{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
 .bm-sched-btn-primary:hover{background:#dbeafe}
@@ -14584,7 +14595,7 @@ html[data-theme="dark"] .bm-sched-group-bar{background:#0c233a;border-color:#1e4
 .bm-sched-group-bar .bm-chip-unit.active{background:#0284c7;color:#fff;border-color:#0284c7}
 html[data-theme="dark"] .bm-sched-group-bar .bm-chip-unit{background:#102a43;color:#7dd3fc;border-color:#0284c7}
 html[data-theme="dark"] .bm-sched-group-bar .bm-chip-unit.active{background:#0284c7;color:#fff}
-dialog#dailyScheduleDialog{border:none;border-radius:14px;padding:0;max-width:980px;width:min(96vw,980px);max-height:92vh;background:var(--panel,#fff);color:var(--text,#0f172a);box-shadow:0 24px 60px rgba(15,23,42,.35)}
+dialog#dailyScheduleDialog{border:none;border-radius:14px;padding:0;max-width:1100px;width:min(96vw,1100px);max-height:92vh;background:var(--panel,#fff);color:var(--text,#0f172a);box-shadow:0 24px 60px rgba(15,23,42,.35)}
 dialog#dailyScheduleDialog::backdrop{background:rgba(15,23,42,.6);backdrop-filter:blur(2px)}
 .bm-ds-wrap{display:flex;flex-direction:column;max-height:92vh}
 .bm-ds-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line,#e2e8f0)}
@@ -14596,7 +14607,7 @@ dialog#dailyScheduleDialog::backdrop{background:rgba(15,23,42,.6);backdrop-filte
 .bm-ds-card h4{margin:0;font-size:13.5px;color:var(--navy,#0f2942);display:flex;align-items:center;gap:6px}
 html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
 .bm-ds-textarea{width:100%;min-height:92px;padding:8px 10px;border:1px solid var(--line,#cbd5e1);border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:var(--panel,#fff);color:var(--text,#0f172a);resize:vertical}
-.bm-ds-table-wrap{max-height:270px;overflow:auto;border:1px solid var(--line,#cbd5e1);border-radius:9px;background:var(--panel,#fff)}
+.bm-ds-table-wrap{max-height:280px;overflow:auto;border:1px solid var(--line,#cbd5e1);border-radius:9px;background:var(--panel,#fff)}
 .bm-ds-table{width:100%;border-collapse:collapse;font-size:12px}
 .bm-ds-table th{position:sticky;top:0;background:var(--navy,#0f2942);color:#fff;padding:7px 8px;text-align:left;font-size:11px;white-space:nowrap;z-index:2}
 .bm-ds-table td{padding:5px 7px;border-bottom:1px solid var(--line,#e2e8f0);vertical-align:middle}
@@ -14609,8 +14620,8 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     <div class="bm-ds-head">
       <div>
         <div class="ey">AUTOLLENADO DE DATOS DEL PEDIDO</div>
-        <h3>📅 Programación diaria de OMs y Unidades</h3>
-        <p class="small" style="margin:3px 0 0;color:var(--muted)">Sube tu Excel de programación tal cual lo preparas (DRE-FR-006 + Grupo de Trabajo), descarga la plantilla o pega tus filas una sola vez.</p>
+        <h3>📅 Programación diaria de OMs, Unidades y Conductores</h3>
+        <p class="small" style="margin:3px 0 0;color:var(--muted)">Sube tu Excel de programación (OM, Descripción, Alim., KV, Circuito, Responsable, Hora, Gpo. Plan, C.R., Unidad, Conductor, Almacén), descarga la plantilla o pega tus filas.</p>
       </div>
       <button type="button" class="btn secondary" id="bmDsCloseBtn">✕</button>
     </div>
@@ -14618,24 +14629,29 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     <div class="bm-ds-body">
       <div class="bm-ds-grid">
         <div class="bm-ds-card">
-          <h4>1️⃣ Subir archivo Excel completo o usar plantilla</h4>
-          <p class="small" style="margin:0;color:var(--muted)">Si subes tu Excel completo (.xlsx/.xls), la web cruza automáticamente la hoja de <b>OMs</b> con la hoja de <b>Grupos / Unidades / Sede</b> en un solo paso.</p>
+          <h4>1️⃣ Subir archivo Excel o usar plantilla</h4>
+          <p class="small" style="margin:0;color:var(--muted)">Jala todos los datos incluyendo <b>Unidad</b>, <b>Conductor</b> y <b>Almacén</b> (BCW-927 → 1004; demás unidades → 1003, editable si cambia).</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
             <input type="file" id="bmDsFileInput" accept=".xlsx,.xls,.csv" style="display:none"/>
             <button type="button" class="btn primary" id="bmDsUploadBtn" style="font-weight:700">📤 Subir Excel (.xlsx / .xls)</button>
             <button type="button" class="btn secondary" id="bmDsTemplateBtn" style="font-weight:700">📥 Descargar plantilla Excel</button>
           </div>
-          <label style="display:flex;align-items:center;gap:6px;font-size:12px;margin-top:2px">
-            <span>📅 Fecha programada:</span>
-            <input type="date" id="bmDsDateInput" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text)"/>
-          </label>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:2px">
+            <label style="display:inline-flex;align-items:center;gap:6px">
+              <span>📅 Fecha programada:</span>
+              <input type="date" id="bmDsDateInput" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--text);font-weight:700"/>
+            </label>
+            <button type="button" class="btn secondary" id="bmDsTodayBtn" style="padding:3px 8px;font-size:11px;font-weight:700">Hoy</button>
+            <button type="button" class="btn secondary" id="bmDsTomorrowBtn" style="padding:3px 8px;font-size:11px;font-weight:700">Mañana</button>
+          </div>
+          <span class="small" style="color:var(--muted);font-size:11px">Elige hoy o cualquier fecha futura; esta fecha se asignará a todas las OMs cargadas.</span>
         </div>
 
         <div class="bm-ds-card">
           <h4>2️⃣ O pegar filas directo desde Excel (Ctrl+V)</h4>
-          <textarea id="bmDsPasteOm" class="bm-ds-textarea" placeholder="Pega aquí las filas copiadas de tu Excel (Tabla 1 de OMs o Plantilla con columna UNIDAD)."></textarea>
+          <textarea id="bmDsPasteOm" class="bm-ds-textarea" placeholder="Pega aquí tus filas copiadas de Excel (OM, Descripción, Alim., KV, Circuito, Responsable, Hora, Gpo. Plan, C.R., Unidad, Conductor, Almacén)."></textarea>
           <details id="bmDsGroupDetails" style="font-size:12px">
-            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">➕ Opcional: pegar tabla de Grupos / Unidades (si tu tabla 1 no tiene columna Unidad)</summary>
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">➕ Opcional: pegar tabla de Grupos / Unidades (si tu tabla no tiene columna Unidad)</summary>
             <textarea id="bmDsPasteGroup" class="bm-ds-textarea" style="margin-top:6px;min-height:74px" placeholder="Pega aquí el bloque 'GRUPO DE TRABAJO EN LA OPERACION' (Abreviatura, Grupo, Horario, Unidades, Sede)."></textarea>
           </details>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
@@ -14651,10 +14667,16 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           <span class="badge" id="bmDsCountBadge">0 OMs</span>
           <span class="small" id="bmDsSupMapBadge" style="color:var(--muted)"></span>
         </div>
-        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
-          <input type="checkbox" id="bmDsAddNewUnitsChk" checked/>
-          Agregar placas nuevas de la programación a Unidades móviles
-        </label>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer" title="Al editar Unidad o Conductor en una OM, se aplica automáticamente a las demás OMs del mismo responsable">
+            <input type="checkbox" id="bmDsPropagateByRespChk" checked/>
+            🔁 Aplicar misma Unidad y Conductor a OMs del mismo responsable
+          </label>
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;cursor:pointer">
+            <input type="checkbox" id="bmDsAddNewUnitsChk" checked/>
+            Agregar placas nuevas a Unidades móviles
+          </label>
+        </div>
       </div>
 
       <div class="bm-ds-table-wrap">
@@ -14663,15 +14685,16 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
             <tr>
               <th>OM</th>
               <th>Alim. / Distrito</th>
-              <th>Supervisor</th>
-              <th>Almacén</th>
+              <th>Responsable</th>
               <th>Unidad móvil</th>
+              <th>Conductor</th>
+              <th>Almacén</th>
               <th>Descripción</th>
               <th style="width:36px"></th>
             </tr>
           </thead>
           <tbody id="bmDsPreviewBody">
-            <tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Sube tu Excel o pega filas arriba para previsualizar las OMs del día.</td></tr>
+            <tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Sube tu Excel o pega filas arriba para previsualizar las OMs del día.</td></tr>
           </tbody>
         </table>
       </div>
@@ -14701,10 +14724,27 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
   let draftSupMap = {};
   let draftDate = '';
   let draftLabel = '';
+  let suppressMovilCentroRule = false;
 
   const escH = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const stripAcc = v => String(v || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const normKey = v => stripAcc(v).toUpperCase().replace(/[^A-Z0-9]/g, '');
+
+  function defaultCentroForUnit(unit){
+    const k = normKey(unit);
+    if(!k || k.length < 4 || /^(NONE|SINUNIDAD|NINGUNA|SN)$/.test(k)) return '';
+    return k === 'BCW927' ? '1004' : '1003';
+  }
+
+  function formatTimeCell(val){
+    if(typeof val === 'number' && val >= 0 && val < 1){
+      const totalMin = Math.round(val * 24 * 60);
+      const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
+      const mm = String(totalMin % 60).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+    return String(val ?? '').trim();
+  }
 
   function getSchedule(){
     if(typeof state === 'undefined' || !state) return { date:'', label:'', updatedAt:'', updatedBy:'', items:[], supMap:{} };
@@ -14757,9 +14797,9 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
   function extractUnits(val){
     const raw = stripAcc(val).toUpperCase();
     if(!raw) return [];
-    const plates = raw.match(/\b[A-Z0-9]{2,4}-[A-Z0-9]{2,4}\b/g) || [];
+    const plates = (raw.match(/\b[A-Z0-9]{3,4}-[A-Z0-9]{3,4}\b/g) || []).filter(p => !/^[A-Z]{1,3}-\d{1,2}$/.test(p));
     if(plates.length) return [...new Set(plates.map(p => p.trim()))];
-    const parts = raw.split(/[\r\n,;/|]+/).map(s => s.trim()).filter(s => /^[A-Z0-9-]{5,10}$/.test(s));
+    const parts = raw.split(/[\r\n,;/|]+/).map(s => s.trim()).filter(s => /^[A-Z0-9-]{6,10}$/.test(s) && !/^\d+$/.test(s) && !/^[A-Z]{1,3}-\d{1,2}$/.test(s));
     return [...new Set(parts)];
   }
 
@@ -14770,11 +14810,9 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     if(!clean) return '';
     const compact = clean.replace(/\s+/g, '');
 
-    // 1. Exact match in state.supervisors
     const exact = sups.find(s => normKey(s) === compact);
     if(exact) return exact;
 
-    // 2. Match via initials + surname (e.g. "U. TORRES" -> initials "UT" + surname "TORRES" -> "HTORRES")
     const tokens = clean.split(' ').filter(Boolean);
     const firstInitial = tokens[0]?.[0] || '';
     const lastName = tokens.length > 1 ? tokens[tokens.length - 1] : compact;
@@ -14789,13 +14827,11 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       if(byInitAndLast) return byInitAndLast;
     }
 
-    // 3. Unique surname match (>= 4 chars)
     if(lastName.length >= 4){
       const bySurname = sups.filter(s => normKey(s).endsWith(lastName));
       if(bySurname.length === 1) return bySurname[0];
     }
 
-    // 4. Return compact form if no catalog match
     return compact;
   }
 
@@ -14877,18 +14913,19 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     let detectedDate = '';
     let detectedLabel = '';
 
-    const putSupEntry = (rawSup, centro, unidades, grupo) => {
+    const putSupEntry = (rawSup, centro, unidades, grupo, conductor) => {
       const cleanRaw = String(rawSup || '').trim();
       if(!cleanRaw || /^(ABREVIATURA|GRUPO|HORARIO|UNIDADES|SEDE|ADM|ANA|COOR|DM|ENTR|INS|VAC|LIC|PRUE|SUPERV)$/i.test(stripAcc(cleanRaw))) return;
       const matched = matchSupervisor(cleanRaw);
       const compactRaw = normKey(cleanRaw);
       const keys = [...new Set([matched, compactRaw].filter(Boolean))];
       keys.forEach(k => {
-        const prev = supMap[k] || { rawName: cleanRaw, grupo: '', centro: '', unidades: [] };
+        const prev = supMap[k] || { rawName: cleanRaw, grupo: '', centro: '', conductor: '', unidades: [] };
         supMap[k] = {
           rawName: prev.rawName || cleanRaw,
           grupo: grupo || prev.grupo || '',
           centro: centro || prev.centro || '',
+          conductor: String(conductor || prev.conductor || '').trim().toUpperCase(),
           unidades: [...new Set([...(prev.unidades || []), ...(unidades || [])])]
         };
       });
@@ -14898,7 +14935,6 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     matrices.forEach(matrix => {
       if(!Array.isArray(matrix) || !matrix.length) return;
 
-      // Scan top rows for document FECHA (skip ISO format revision box rows like CÓDIGO/REVISIÓN/APROBADO/PÁGINA)
       for(let r = 0; r < Math.min(matrix.length, 15); r++){
         const row = matrix[r] || [];
         const rowJoined = stripAcc(row.map(x => String(x ?? '')).join(' ')).toUpperCase();
@@ -14918,7 +14954,6 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
         }
       }
 
-      // Detect "PROGRAMACION DE UNIDADES" (Placa | Horario | Sede | Grupo)
       for(let r = 0; r < matrix.length; r++){
         const rowNorm = (matrix[r] || []).map(x => stripAcc(x).toUpperCase().trim());
         const placaCol = rowNorm.findIndex(x => /^(JUEVES|LUNES|MARTES|MIERCOLES|VIERNES|SABADO|DOMINGO|PLACA|UNIDAD|\d{1,2}-[A-Z]{3})/.test(x));
@@ -14941,17 +14976,16 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           }
         }
 
-        // Detect "GRUPO DE TRABAJO EN LA OPERACION" (Abreviatura | Grupo | Horario | Unidades | Sede)
         const abrevCol = rowNorm.findIndex(x => x.includes('ABREVIATURA') || x === 'SUPERVISOR' || x === 'RESPONSABLE');
         const unitsCol = rowNorm.findIndex(x => x === 'UNIDADES' || x === 'UNIDAD' || x.includes('UNIDADES'));
         const sedeGrpCol = rowNorm.findIndex(x => x === 'SEDE' || x === 'ALMACEN' || x === 'BASE');
+        const condGrpCol = rowNorm.findIndex(x => x.includes('CONDUCTOR') || x.includes('CHOFER'));
         if(abrevCol >= 0 && (unitsCol >= 0 || sedeGrpCol >= 0)){
-          // Group column is usually right next to Abreviatura or explicitly named GRUPO
           let gCol = rowNorm.findIndex((x, idx) => idx > abrevCol && (x === 'GRUPO' || /^\d{1,2}-[A-Z]{3}$/.test(x)));
           if(gCol < 0 && abrevCol + 1 < rowNorm.length && abrevCol + 1 !== unitsCol && abrevCol + 1 !== sedeGrpCol){
             gCol = abrevCol + 1;
           }
-          let curGrp = '', curCentro = '', curUnits = [];
+          let curGrp = '', curCentro = '', curUnits = [], curCond = '';
           const grpFallback = {};
           for(let rr = r + 1; rr < matrix.length; rr++){
             const rrRow = matrix[rr] || [];
@@ -14959,23 +14993,27 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
             const grpCell = gCol >= 0 ? String(rrRow[gCol] ?? '').trim() : '';
             const uCell = unitsCol >= 0 ? extractUnits(rrRow[unitsCol]) : [];
             const cCell = sedeGrpCol >= 0 ? parseCentro(rrRow[sedeGrpCol]) : '';
+            const kCell = condGrpCol >= 0 ? String(rrRow[condGrpCol] ?? '').trim().toUpperCase() : '';
 
             if(grpCell && grpCell !== curGrp){
               curGrp = grpCell;
               curCentro = cCell || grpFallback[curGrp]?.centro || groupUnitsMap[curGrp]?.centro || '';
               curUnits = uCell.length ? uCell : (grpFallback[curGrp]?.unidades || groupUnitsMap[curGrp]?.unidades || []);
+              curCond = kCell || grpFallback[curGrp]?.conductor || '';
             } else {
               if(cCell) curCentro = cCell;
               if(uCell.length) curUnits = uCell;
+              if(kCell) curCond = kCell;
             }
             if(curGrp && /^\d+$/.test(curGrp)){
-              if(!grpFallback[curGrp]) grpFallback[curGrp] = { centro: '', unidades: [] };
+              if(!grpFallback[curGrp]) grpFallback[curGrp] = { centro: '', conductor: '', unidades: [] };
               if(curCentro) grpFallback[curGrp].centro = curCentro;
+              if(curCond) grpFallback[curGrp].conductor = curCond;
               if(curUnits.length) grpFallback[curGrp].unidades = [...new Set([...grpFallback[curGrp].unidades, ...curUnits])];
             }
-            if(supCell && (curCentro || curUnits.length)){
+            if(supCell && (curCentro || curUnits.length || curCond)){
               const mergedUnits = [...new Set([...(curUnits || []), ...(groupUnitsMap[curGrp]?.unidades || [])])];
-              putSupEntry(supCell, curCentro || groupUnitsMap[curGrp]?.centro || '', mergedUnits, curGrp);
+              putSupEntry(supCell, curCentro || groupUnitsMap[curGrp]?.centro || '', mergedUnits, curGrp, curCond);
             }
           }
         }
@@ -14986,10 +15024,10 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     matrices.forEach(matrix => {
       if(!Array.isArray(matrix) || !matrix.length) return;
       let headerIdx = -1;
-      let cols = { om:-1, desc:-1, alim:-1, kv:-1, circ:-1, resp:-1, unit:-1, centro:-1, fecha:-1 };
+      let cols = { om:-1, desc:-1, alim:-1, kv:-1, circ:-1, resp:-1, horaCols:[], gpoPlan:-1, cr:-1, unit:-1, cond:-1, centro:-1, fecha:-1 };
 
       for(let r = 0; r < matrix.length; r++){
-        const rowNorm = (matrix[r] || []).map(x => stripAcc(x).toUpperCase().replace(/\./g,'').trim());
+        const rowNorm = (matrix[r] || []).map(x => stripAcc(x).toUpperCase().replace(/\./g,'').replace(/\s+/g,' ').trim());
         const omIdx = rowNorm.findIndex(x => x === 'OM' || x === 'ORDEN' || x === 'NRO OM' || x === 'NUMERO OM');
         if(omIdx >= 0){
           const alimIdx = rowNorm.findIndex(x => x === 'ALIM' || x.startsWith('ALIMENTADOR'));
@@ -14997,6 +15035,13 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           const descIdx = rowNorm.findIndex(x => x.includes('DESCRIPCION'));
           if(alimIdx >= 0 || respIdx >= 0 || descIdx >= 0){
             headerIdx = r;
+            const horaCols = [];
+            rowNorm.forEach((h, idx) => {
+              if(h === 'HORA' || h === 'HORARIO' || h.startsWith('HORA ')) horaCols.push(idx);
+            });
+            if(horaCols.length === 1 && rowNorm[horaCols[0] + 1] === ''){
+              horaCols.push(horaCols[0] + 1);
+            }
             cols = {
               om: omIdx,
               desc: descIdx,
@@ -15004,7 +15049,11 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
               kv: rowNorm.findIndex(x => x === 'KV'),
               circ: rowNorm.findIndex(x => x.includes('CIRCUITO')),
               resp: respIdx,
+              horaCols,
+              gpoPlan: rowNorm.findIndex(x => x === 'GPO PLAN' || x === 'GRUPO PLAN' || x.includes('GPO PLAN')),
+              cr: rowNorm.findIndex(x => x === 'CR' || x === 'C R' || x.includes('CENTRO RESP')),
               unit: rowNorm.findIndex(x => x.includes('UNIDAD') || x === 'PLACA' || x === 'MOVIL'),
+              cond: rowNorm.findIndex(x => x.includes('CONDUCTOR') || x.includes('CHOFER') || x === 'PILOTO'),
               centro: rowNorm.findIndex(x => x === 'ALMACEN' || x === 'CENTRO' || x === 'SEDE'),
               fecha: rowNorm.findIndex(x => x === 'FECHA')
             };
@@ -15015,7 +15064,8 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
 
       const startRow = headerIdx >= 0 ? headerIdx + 1 : 0;
       for(let r = startRow; r < matrix.length; r++){
-        const row = (matrix[r] || []).map(x => String(x ?? '').trim());
+        const rawRow = matrix[r] || [];
+        const row = rawRow.map(x => String(x ?? '').trim());
         if(!row.some(Boolean)) continue;
 
         let om = '';
@@ -15024,7 +15074,11 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
         let kv = '';
         let circ = '';
         let respRaw = '';
+        let hora = '';
+        let gpoPlan = '';
+        let cr = '';
         let explicitUnits = [];
+        let conductor = '';
         let explicitCentro = '';
         let rowFecha = '';
 
@@ -15037,40 +15091,69 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           kv = cols.kv >= 0 ? (row[cols.kv] || '').toUpperCase() : '';
           circ = cols.circ >= 0 ? (row[cols.circ] || '') : '';
           respRaw = cols.resp >= 0 ? (row[cols.resp] || '').toUpperCase() : '';
+          if(cols.horaCols.length){
+            const hParts = [...new Set(cols.horaCols.map(idx => formatTimeCell(rawRow[idx])).filter(Boolean))];
+            hora = hParts.join(' - ');
+          }
+          gpoPlan = cols.gpoPlan >= 0 ? (row[cols.gpoPlan] || '').replace(/\.0$/, '') : '';
+          cr = cols.cr >= 0 ? (row[cols.cr] || '').replace(/\.0$/, '') : '';
           explicitUnits = cols.unit >= 0 ? extractUnits(row[cols.unit]) : [];
+          conductor = cols.cond >= 0 ? (row[cols.cond] || '').toUpperCase().replace(/\s+/g, ' ').trim() : '';
           explicitCentro = cols.centro >= 0 ? parseCentro(row[cols.centro]) : '';
-          rowFecha = cols.fecha >= 0 ? parseSpanishDate(row[cols.fecha]) : '';
+          rowFecha = cols.fecha >= 0 ? parseSpanishDate(rawRow[cols.fecha]) : '';
         } else {
-          // Headerless paste fallback: detect columns by pattern!
+          // Headerless paste fallback supporting the 12/13-column screenshot structure
           const omPos = row.findIndex(c => /^\d{6,12}$/.test(c.replace(/\.0$/, '')));
           if(omPos < 0) continue;
           om = row[omPos].replace(/\.0$/, '');
+          const horaParts = [];
+          const personCandidates = [];
           row.forEach((cell, idx) => {
             if(idx === omPos || !cell) return;
-            const dIso = !rowFecha ? parseSpanishDate(cell) : '';
+            const dIso = !rowFecha ? parseSpanishDate(rawRow[idx]) : '';
             if(dIso){ rowFecha = dIso; return; }
+            if(/^\d{1,2}:\d{2}(?:\s*[-–]\s*\d{1,2}:\d{2})?$/.test(cell)){
+              horaParts.push(cell);
+              return;
+            }
             const cFound = !explicitCentro ? parseCentro(cell) : '';
-            if(cFound && /^(1003|1004|VITARTE|SAN JUAN)/i.test(stripAcc(cell))){ explicitCentro = cFound; return; }
-            const uFound = extractUnits(cell);
-            if(uFound.length && /^[A-Z0-9-]{5,10}$/i.test(cell.trim())){ explicitUnits.push(...uFound); return; }
-            if(!alim && (/^[A-Z]{1,3}-\d{1,3}$/i.test(cell) || /^SET\s+[A-Z0-9]+$/i.test(cell) || lookupDistrictForAlim(cell))){
+            if(cFound && /^(1003|1004|VITARTE|SAN JUAN)$/i.test(stripAcc(cell))){ explicitCentro = cFound; return; }
+            if(!alim && (/^[A-Z]{1,3}-\d{1,3}$/i.test(cell) || /^SET\s+[A-Z0-9]{1,8}$/i.test(cell) || lookupDistrictForAlim(cell))){
               alim = cell.toUpperCase();
               return;
             }
+            const uFound = extractUnits(cell);
+            if(uFound.length && /^[A-Z0-9-]{6,10}$/i.test(cell.trim())){ explicitUnits.push(...uFound); return; }
             if(!kv && /^\d+(?:[.,]\d+)?\s*KV$/i.test(cell)){ kv = cell.toUpperCase(); return; }
-            if(!respRaw && (/^[A-ZÁÉÍÓÚÑ]{1,2}\.\s*[A-ZÁÉÍÓÚÑ]{3,}$/i.test(cell) || (Array.isArray(state?.supervisors) && state.supervisors.includes(normKey(cell))))){
+            if(/^[A-ZÁÉÍÓÚÑ]{1,2}\.\s*[A-ZÁÉÍÓÚÑ]{3,}(?:\s+[A-ZÁÉÍÓÚÑ]{2,})?$/i.test(cell)){
+              personCandidates.push({ idx, val: cell.toUpperCase().replace(/\s+/g, ' ').trim() });
+              return;
+            }
+            if(!respRaw && Array.isArray(state?.supervisors) && state.supervisors.includes(normKey(cell))){
               respRaw = cell.toUpperCase();
               return;
             }
-            if(!desc && cell.length >= 8){ desc = cell; }
+            if(/^\d{2,4}$/.test(cell) && !gpoPlan){ gpoPlan = cell; return; }
+            if(/^\d{4,6}$/.test(cell) && cell !== '1003' && cell !== '1004' && !cr){ cr = cell; return; }
+            if(!desc && (idx === omPos + 1 || cell.length >= 16)){ desc = cell; return; }
+            if(!circ && cell.length >= 4 && cell.length <= 45){ circ = cell; }
           });
+          if(personCandidates.length){
+            if(!respRaw){
+              respRaw = personCandidates[0].val;
+              if(personCandidates.length > 1) conductor = personCandidates[1].val;
+            } else {
+              conductor = personCandidates[0].val;
+            }
+          }
+          if(horaParts.length) hora = [...new Set(horaParts)].join(' - ');
         }
 
         const matchedSup = matchSupervisor(respRaw);
         const supEntry = supMap[matchedSup] || supMap[normKey(respRaw)] || null;
         const allUnits = [...new Set([...explicitUnits, ...(supEntry?.unidades || [])])];
-        const primaryUnit = explicitUnits[0] || allUnits[0] || '';
-        const finalCentro = explicitCentro || supEntry?.centro || '';
+        const primaryUnit = explicitUnits[0] || '';
+        const finalCentro = explicitCentro || defaultCentroForUnit(primaryUnit) || supEntry?.centro || '';
         const finalFecha = rowFecha || detectedDate || '';
         if(!detectedDate && finalFecha) detectedDate = finalFecha;
 
@@ -15080,10 +15163,14 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           alimentador: alim,
           kv,
           circuito: circ,
+          hora,
+          gpoPlan,
+          cr,
           responsableRaw: respRaw,
           supervisor: matchedSup || normKey(respRaw),
           centro: finalCentro,
           unidad: primaryUnit,
+          conductor,
           unidades: allUnits,
           fecha: finalFecha
         });
@@ -15101,16 +15188,55 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           ...prev,
           ...it,
           unidad: it.unidad || prev.unidad,
+          conductor: it.conductor || prev.conductor,
           centro: it.centro || prev.centro,
           unidades: [...new Set([...(prev.unidades||[]), ...(it.unidades||[])])]
         });
       }
     });
 
+    const deduped = Array.from(byOm.values());
+
+    // Pass 3: Propagate UNIDAD and CONDUCTOR across OMs of the same RESPONSABLE & enforce BCW-927 => 1004 / others => 1003
+    const respDefaults = {};
+    deduped.forEach(it => {
+      const rKey = it.supervisor || normKey(it.responsableRaw);
+      if(!rKey) return;
+      if(!respDefaults[rKey]) respDefaults[rKey] = { unidad:'', conductor:'', centro:'', unidades:[] };
+      const rd = respDefaults[rKey];
+      if(it.unidad && !rd.unidad) rd.unidad = it.unidad;
+      if(it.conductor && !rd.conductor) rd.conductor = it.conductor;
+      if(it.centro && !rd.centro) rd.centro = it.centro;
+      if(Array.isArray(it.unidades)) rd.unidades = [...new Set([...rd.unidades, ...it.unidades])];
+    });
+
+    deduped.forEach(it => {
+      const rKey = it.supervisor || normKey(it.responsableRaw);
+      const rd = rKey ? respDefaults[rKey] : null;
+      const sEntry = rKey ? (supMap[rKey] || supMap[normKey(it.responsableRaw)]) : null;
+
+      if(!it.unidad){
+        it.unidad = rd?.unidad || sEntry?.unidades?.[0] || '';
+      }
+      if(!it.conductor){
+        it.conductor = rd?.conductor || sEntry?.conductor || '';
+      }
+      it.unidades = [...new Set([...(it.unidades || []), it.unidad, ...(rd?.unidades || []), ...(sEntry?.unidades || [])].filter(Boolean))];
+
+      // Keep explicit row centro if provided; otherwise apply BCW-927 => 1004, rest => 1003
+      if(!it.centro){
+        it.centro = defaultCentroForUnit(it.unidad) || rd?.centro || sEntry?.centro || '';
+      }
+
+      if(rKey){
+        putSupEntry(it.responsableRaw || it.supervisor, it.centro, it.unidades, '', it.conductor);
+      }
+    });
+
     return {
       date: detectedDate,
       label: detectedLabel,
-      items: Array.from(byOm.values()),
+      items: deduped,
       supMap
     };
   }
@@ -15121,53 +15247,50 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       return;
     }
     const today = (document.getElementById('fechaPedido')?.value || (typeof localISODate === 'function' ? localISODate() : new Date().toISOString().slice(0,10)));
-    const rows = [
-      {
-        'FECHA': today,
-        'OM': '6000025843',
-        'DESCRIPCIÓN': 'PROTECCION PARA CAMBIO DE TRAFO SAB 3064 PROGR. FEN',
-        'ALIM.': 'PR-11',
-        'RESPONSABLE': 'U. TORRES',
-        'UNIDAD': 'CLT-852',
-        'ALMACEN': '1003'
-      },
-      {
-        'FECHA': today,
-        'OM': '6000024329',
-        'DESCRIPCIÓN': 'PROTECCION POR CONTACTO DE ANIMALES EN 50235A (COMPLETAR)',
-        'ALIM.': 'MA-42',
-        'RESPONSABLE': 'I. DAMIAN',
-        'UNIDAD': 'F5X-815',
-        'ALMACEN': '1004'
-      },
-      {
-        'FECHA': today,
-        'OM': '6000025804',
-        'DESCRIPCIÓN': 'CAMBIO DE MENSULA Y AISLADOR PIN FASE R Y S',
-        'ALIM.': 'SC-21',
-        'RESPONSABLE': 'S. LINARES',
-        'UNIDAD': 'F5W-883',
-        'ALMACEN': '1004'
-      }
+    const headers = ['OM','DESCRIPCIÓN','ALIM.','KV','CIRCUITO','RESPONSABLE','HORA','GPO. PLAN','C.R.','UNIDAD','CONDUCTOR','ALMACEN'];
+    const sampleData = [
+      ['6000024329','PROTECCION POR CONTACTO DE ANIMALES EN 50235A (COMPLETAR)','MA-42','22,9KV','SED 50235A','I. DAMIAN','09:00 - 17:00','251','60254','BCW-927','P.NAJARRO'],
+      ['6000025829','INC 1901725041 RETIRO DE NIDO DE AVES SOBRE EL TRANSFORMADOR','MA-42','22,9KV','SED 53176A','I. DAMIAN','09:00 - 17:00','125','60124','',''],
+      ['6000025530','INC 1901722131 RETIRO ALAMBRE PDS 7796 TRONCAL','MA-42','22,9KV','MA42Z-16577T','I. DAMIAN','09:00 - 17:00','125','60124','',''],
+      ['6000025804','CAMBIO DE MÉNSULA Y AISLADOR PIN POSTE 151018072','SC-21','22,9KV','12188T - 50148A','S. LINARES','09:00 - 17:00','125','60124','BCW-927','P.NAJARRO'],
+      ['6000025843','PROTECCION PARA CAMBIO DE TRAFO SAB 3064 PROGR. FEN','PR-11','10KV','SED 03064A','U. TORRES','09:00 - 17:00','121','60122','BTD-712','J. SANTOS'],
+      ['6000025535','DESCONECTAR - CONECTAR Y BAJAR-SUBIR TERMINALES EN PMI 217','BJ-02','10KV','03275T - 00217M','O. SOTELO','07:30 - 18:45','111','60110','BHL-875','W. GONZALES'],
+      ['6000025823','INSTALACION NUEVA BARRA ENTRE PORTICOS 60KV','SET AP','60KV','SET ALTO PRADERAS','B. HIDALGO','09:00 - 17:00','121','60122','CLT-852','M. CAHUANA']
     ];
-    const ws = XLSX.utils.json_to_sheet(rows, { header: ['FECHA','OM','DESCRIPCIÓN','ALIM.','RESPONSABLE','UNIDAD','ALMACEN'] });
-    ws['!cols'] = [{wch:13},{wch:14},{wch:54},{wch:10},{wch:16},{wch:13},{wch:11}];
-    ws['!autofilter'] = { ref: 'A1:G4' };
+
+    const aoa = [headers, ...sampleData.map(r => [...r, ''])];
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    sampleData.forEach((r, i) => {
+      const excelRow = i + 2;
+      const effectiveUnit = r[9] || (r[5] === 'I. DAMIAN' ? 'BCW-927' : '');
+      const valNum = effectiveUnit === 'BCW-927' ? 1004 : (effectiveUnit ? 1003 : '');
+      ws[`L${excelRow}`] = {
+        t: 'n',
+        v: valNum || 1003,
+        f: `IF(TRIM(UPPER(J${excelRow}))="BCW-927",1004,IF(TRIM(J${excelRow})="","",1003))`
+      };
+    });
+
+    ws['!cols'] = [
+      {wch:13},{wch:54},{wch:10},{wch:9},{wch:19},{wch:14},
+      {wch:15},{wch:11},{wch:9},{wch:12},{wch:15},{wch:10}
+    ];
+    ws['!autofilter'] = { ref: `A1:L${sampleData.length + 1}` };
 
     const guide = [
-      { 'INSTRUCCIONES DE USO': '1. Reemplaza las filas de ejemplo por tus OMs del día (puedes copiar y pegar desde tu formato DRE-FR-006).' },
-      { 'INSTRUCCIONES DE USO': '2. Columna ALMACEN: coloca 1003 (San Juan) o 1004 (Vitarte).' },
-      { 'INSTRUCCIONES DE USO': '3. Columna UNIDAD: coloca la placa asignada (ej. F5X-815).' },
-      { 'INSTRUCCIONES DE USO': '4. También puedes subir DIRECTAMENTE tu Excel completo (con la hoja Solicitud + la hoja Grupo de Trabajo) sin usar esta plantilla y la web cruzará ambas tablas sola.' }
+      { 'INSTRUCCIONES DE USO': '1. Columnas exactas del cuadro: OM | DESCRIPCIÓN | ALIM. | KV | CIRCUITO | RESPONSABLE | HORA | GPO. PLAN | C.R. | UNIDAD | CONDUCTOR | ALMACEN.' },
+      { 'INSTRUCCIONES DE USO': '2. Si varias OMs tienen el mismo RESPONSABLE (ej. I. DAMIAN), basta colocar UNIDAD y CONDUCTOR en una de ellas y la web las asigna automáticamente a todas las de ese responsable.' },
+      { 'INSTRUCCIONES DE USO': '3. Regla automática de Almacén: la unidad BCW-927 usa almacén 1004 y cualquier otra unidad usa 1003. Si algún día cambia por A o B, puedes escribir 1003 o 1004 manualmente.' },
+      { 'INSTRUCCIONES DE USO': '4. Al subir el archivo en la web podrás elegir la fecha programada (hoy en adelante) y todo se sincroniza con Google Drive.' }
     ];
     const wsGuide = XLSX.utils.json_to_sheet(guide);
-    wsGuide['!cols'] = [{wch:95}];
+    wsGuide['!cols'] = [{wch:110}];
 
     const wb = XLSX.utils.book_new();
     XLSX.utils.book_append_sheet(wb, ws, 'PROGRAMACION_OM');
     XLSX.utils.book_append_sheet(wb, wsGuide, 'INSTRUCCIONES');
     XLSX.writeFile(wb, `Plantilla_Programacion_OM_${today}.xlsx`);
-    if(typeof msg === 'function') msg('📥 Plantilla descargada (Plantilla_Programacion_OM.xlsx).');
+    if(typeof msg === 'function') msg('📥 Plantilla descargada con columna CONDUCTOR y regla automática de almacén.');
   }
 
   function ensureUnitInSelectAndCatalog(unit, addToCatalog = true){
@@ -15191,6 +15314,19 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     }
   }
 
+  function refreshConductoresDatalist(){
+    const dl = document.getElementById('bmConductoresList');
+    if(!dl) return;
+    const set = new Set();
+    const sched = getSchedule();
+    (sched.items || []).forEach(it => { if(it.conductor) set.add(String(it.conductor).trim().toUpperCase()); });
+    Object.values(sched.supMap || {}).forEach(s => { if(s?.conductor) set.add(String(s.conductor).trim().toUpperCase()); });
+    if(Array.isArray(state?.orderHistory)){
+      state.orderHistory.forEach(o => { if(o?.conductor) set.add(String(o.conductor).trim().toUpperCase()); });
+    }
+    dl.innerHTML = [...set].sort().map(c => `<option value="${escH(c)}"></option>`).join('');
+  }
+
   function setFieldClean(el, val){
     if(!el) return;
     el.value = val;
@@ -15206,6 +15342,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     const centerEl = document.getElementById('centroGlobal');
     const fechaEl = document.getElementById('fechaPedido');
     const movilEl = document.getElementById('movil');
+    const condEl = document.getElementById('conductorPedido');
     const alimEl = document.getElementById('alimentadorPedido');
 
     if(omEl && !opts.keepOmInput) setFieldClean(omEl, item.om);
@@ -15219,16 +15356,32 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       }
     }
 
-    if(centerEl && (item.centro === '1003' || item.centro === '1004')){
-      if(centerEl.value !== item.centro){
-        setFieldClean(centerEl, item.centro);
-      }
-    }
-
     const useUnit = item.unidad || (Array.isArray(item.unidades) ? item.unidades[0] : '') || '';
     if(movilEl && useUnit){
       ensureUnitInSelectAndCatalog(useUnit, false);
-      setFieldClean(movilEl, useUnit);
+      suppressMovilCentroRule = true;
+      try {
+        setFieldClean(movilEl, useUnit);
+      } finally {
+        suppressMovilCentroRule = false;
+      }
+    }
+
+    const supEntry = getSchedule().supMap?.[normKey(item.supervisor || item.responsableRaw)] || null;
+    const useCentro = (item.centro === '1003' || item.centro === '1004')
+      ? item.centro
+      : (defaultCentroForUnit(useUnit) || supEntry?.centro || '');
+    if(centerEl && (useCentro === '1003' || useCentro === '1004') && centerEl.value !== useCentro){
+      setFieldClean(centerEl, useCentro);
+    }
+
+    const useCond = String(item.conductor || supEntry?.conductor || '').trim().toUpperCase();
+    if(condEl){
+      setFieldClean(condEl, useCond);
+      if(typeof state !== 'undefined' && state){
+        state.defaults = state.defaults || {};
+        state.defaults.conductor = useCond;
+      }
     }
 
     if(alimEl && item.alimentador){
@@ -15241,7 +15394,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     if(typeof renderScheduleBar === 'function') renderScheduleBar();
     if(!opts.silent && typeof msg === 'function'){
       const distVal = document.getElementById('distritoPedido')?.value || '';
-      msg(`⚡ OM ${item.om} cargada: ${item.supervisor || item.responsableRaw || ''} · ${item.alimentador || ''}${distVal ? ' (' + distVal + ')' : ''}${useUnit ? ' · ' + useUnit : ''}`);
+      msg(`⚡ OM ${item.om} cargada: ${item.supervisor || item.responsableRaw || ''} · ${item.alimentador || ''}${distVal ? ' (' + distVal + ')' : ''}${useUnit ? ' · ' + useUnit : ''}${useCond ? ' · ' + useCond : ''}${useCentro ? ' · Alm ' + useCentro : ''}`);
     }
     return true;
   }
@@ -15253,23 +15406,25 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     if(!tbody) return;
     if(countBadge) countBadge.textContent = `${draftItems.length} OM${draftItems.length === 1 ? '' : 's'}`;
     const supCount = Object.keys(draftSupMap || {}).length;
-    if(supBadge) supBadge.textContent = supCount ? `👥 ${supCount} asignaciones Supervisor → Unidad/Sede en memoria` : '';
+    if(supBadge) supBadge.textContent = supCount ? `👥 ${supCount} asignaciones Responsable → Unidad/Conductor` : '';
 
     if(!draftItems.length){
-      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--muted)">Sube tu Excel o pega filas arriba para previsualizar las OMs del día.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:24px;color:var(--muted)">Sube tu Excel o pega filas arriba para previsualizar las OMs del día.</td></tr>';
       return;
     }
 
     const sups = Array.isArray(state?.supervisors) ? state.supervisors : [];
     const baseUnits = Array.isArray(state?.units) ? state.units : [];
+    const knownConds = [...new Set(draftItems.map(x => x.conductor).concat(Object.values(draftSupMap || {}).map(s => s?.conductor)).filter(Boolean))];
 
     tbody.innerHTML = draftItems.map((it, idx) => {
       const dist = lookupDistrictForAlim(it.alimentador) || '—';
       const supOpts = [...new Set([...sups, it.supervisor].filter(Boolean))];
       const unitOpts = [...new Set([...(it.unidades || []), ...baseUnits, it.unidad].filter(Boolean))];
       const dlId = `bmDsUnitDl_${idx}`;
+      const condDlId = `bmDsCondDl_${idx}`;
       return `<tr data-ds-idx="${idx}">
-        <td><b>${escH(it.om)}</b></td>
+        <td><b>${escH(it.om)}</b>${it.hora ? `<br><span class="small" style="color:var(--muted);font-size:10px">${escH(it.hora)}</span>` : ''}</td>
         <td><b>${escH(it.alimentador || '—')}</b><br><span class="small" style="color:var(--muted)">${escH(dist)}</span></td>
         <td>
           <select data-ds-field="supervisor">
@@ -15279,32 +15434,67 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           ${it.responsableRaw && it.responsableRaw !== it.supervisor ? `<div class="small" style="color:var(--muted);font-size:10px">Excel: ${escH(it.responsableRaw)}</div>` : ''}
         </td>
         <td>
+          <input data-ds-field="unidad" list="${dlId}" value="${escH(it.unidad || '')}" placeholder="Ej.: BCW-927" style="text-transform:uppercase"/>
+          <datalist id="${dlId}">${unitOpts.map(u => `<option value="${escH(u)}"></option>`).join('')}</datalist>
+        </td>
+        <td>
+          <input data-ds-field="conductor" list="${condDlId}" value="${escH(it.conductor || '')}" placeholder="Ej.: P. NAJARRO" style="text-transform:uppercase"/>
+          <datalist id="${condDlId}">${knownConds.map(c => `<option value="${escH(c)}"></option>`).join('')}</datalist>
+        </td>
+        <td>
           <select data-ds-field="centro">
             <option value="">—</option>
             <option value="1003" ${it.centro === '1003' ? 'selected' : ''}>1003 San Juan</option>
             <option value="1004" ${it.centro === '1004' ? 'selected' : ''}>1004 Vitarte</option>
           </select>
         </td>
-        <td>
-          <input data-ds-field="unidad" list="${dlId}" value="${escH(it.unidad || '')}" placeholder="Ej.: F5X-815"/>
-          <datalist id="${dlId}">${unitOpts.map(u => `<option value="${escH(u)}"></option>`).join('')}</datalist>
-        </td>
-        <td style="max-width:220px"><span class="small" title="${escH(it.description)}">${escH(it.description || '')}</span></td>
+        <td style="max-width:210px"><span class="small" title="${escH(it.description)}">${escH(it.description || '')}</span></td>
         <td style="text-align:center"><button type="button" class="btn danger" data-ds-del="${idx}" style="padding:3px 7px;font-size:11px">×</button></td>
       </tr>`;
     }).join('');
+  }
+
+  function getTodayISO(){
+    return typeof localISODate === 'function' ? localISODate() : new Date().toISOString().slice(0,10);
+  }
+
+  function addDaysISO(baseIso, days){
+    const parts = String(baseIso || getTodayISO()).split('-').map(Number);
+    const d = new Date(parts[0], (parts[1] || 1) - 1, parts[2] || 1);
+    d.setDate(d.getDate() + Number(days || 0));
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function setModalDate(isoDate, applyToDraft = true){
+    const today = getTodayISO();
+    const chosen = (isoDate && isoDate >= today) ? isoDate : today;
+    draftDate = chosen;
+    const dateInp = document.getElementById('bmDsDateInput');
+    if(dateInp){
+      dateInp.min = today;
+      dateInp.value = chosen;
+    }
+    if(applyToDraft && Array.isArray(draftItems)){
+      draftItems.forEach(it => { it.fecha = chosen; });
+    }
   }
 
   function openScheduleDialog(){
     const dlg = document.getElementById('dailyScheduleDialog');
     if(!dlg) return;
     const sched = getSchedule();
+    const today = getTodayISO();
     draftItems = (sched.items || []).map(x => ({ ...x, unidades: [...(x.unidades || [])] }));
     draftSupMap = JSON.parse(JSON.stringify(sched.supMap || {}));
-    draftDate = sched.date || document.getElementById('fechaPedido')?.value || (typeof localISODate === 'function' ? localISODate() : '');
+    const curFormDate = document.getElementById('fechaPedido')?.value || '';
+    const initialDate = (sched.date && sched.date >= today)
+      ? sched.date
+      : ((curFormDate && curFormDate >= today) ? curFormDate : today);
     draftLabel = sched.label || '';
-    const dateInp = document.getElementById('bmDsDateInput');
-    if(dateInp) dateInp.value = draftDate;
+    setModalDate(initialDate, false);
     const st = document.getElementById('bmDsParseStatus');
     if(st) st.textContent = '';
     renderModalPreview();
@@ -15352,7 +15542,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       ${items.length ? `<select id="bmScheduleOmSelect" class="bm-sched-select" title="Selecciona una OM programada para llenar todos los datos automáticamente">
         <option value="">⚡ Cargar OM del día${dateTag} (${items.length})...</option>
         ${items.map(it => {
-          const info = [it.om, it.alimentador, it.supervisor || it.responsableRaw, it.unidad, it.centro].filter(Boolean).join(' · ');
+          const info = [it.om, it.alimentador, it.supervisor || it.responsableRaw, it.unidad, it.conductor, it.centro].filter(Boolean).join(' · ');
           return `<option value="${escH(it.om)}" ${it.om === curOm ? 'selected' : ''}>${escH(info)}</option>`;
         }).join('')}
       </select>` : ''}
@@ -15364,7 +15554,6 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       </button>
     `;
 
-    // Update datalist on #omPedido
     let omDl = document.getElementById('bmScheduleOmDatalist');
     if(!omDl){
       omDl = document.createElement('datalist');
@@ -15372,7 +15561,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       document.body.appendChild(omDl);
     }
     omDl.innerHTML = items.map(it => {
-      const lbl = [it.alimentador, it.supervisor || it.responsableRaw, it.unidad].filter(Boolean).join(' · ');
+      const lbl = [it.alimentador, it.supervisor || it.responsableRaw, it.unidad, it.conductor].filter(Boolean).join(' · ');
       return `<option value="${escH(it.om)}">${escH(lbl)}</option>`;
     }).join('');
     const omEl = document.getElementById('omPedido');
@@ -15380,9 +15569,11 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       omEl.setAttribute('list', 'bmScheduleOmDatalist');
     }
 
-    // Group units quick switcher bar (shown when active OM or selected Supervisor has units in supMap)
+    refreshConductoresDatalist();
+
     const curSup = normKey(document.getElementById('dest')?.value || '');
     const curUnit = String(document.getElementById('movil')?.value || '').trim().toUpperCase();
+    const curCond = String(document.getElementById('conductorPedido')?.value || '').trim().toUpperCase();
     const supInfo = (sched.supMap && curSup && sched.supMap[curSup]) ? sched.supMap[curSup] : null;
     const groupUnits = [...new Set([...(activeItem?.unidades || []), ...(supInfo?.unidades || [])].filter(Boolean))];
     let groupBar = document.getElementById('bmScheduleGroupBar');
@@ -15393,9 +15584,10 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
         groupBar.className = 'bm-sched-group-bar';
         head.insertAdjacentElement('afterend', groupBar);
       }
-      const descShort = activeItem?.description ? `${activeItem.description.slice(0,85)}${activeItem.description.length > 85 ? '…' : ''}` : '';
+      const descShort = activeItem?.description ? `${activeItem.description.slice(0,80)}${activeItem.description.length > 80 ? '…' : ''}` : '';
+      const condBadge = activeItem?.conductor || curCond || supInfo?.conductor || '';
       groupBar.innerHTML = `
-        ${activeItem ? `<span>📌 <b>OM ${escH(activeItem.om)}</b>${descShort ? ` · ${escH(descShort)}` : ''}</span>` : ''}
+        ${activeItem ? `<span>📌 <b>OM ${escH(activeItem.om)}</b>${descShort ? ` · ${escH(descShort)}` : ''}${condBadge ? ` · 🧑‍✈️ <b>${escH(condBadge)}</b>` : ''}</span>` : ''}
         ${groupUnits.length ? `<span style="margin-left:${activeItem ? 'auto' : '0'};display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap"><b>Unidades del grupo:</b> ${groupUnits.map(u => `<button type="button" class="bm-chip-unit ${u === curUnit ? 'active' : ''}" data-bm-pick-unit="${escH(u)}">${escH(u)}</button>`).join('')}</span>` : ''}
       `;
     } else if(groupBar){
@@ -15421,6 +15613,43 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       omEl.addEventListener('change', tryMatchOm);
     }
 
+    const condEl = document.getElementById('conductorPedido');
+    if(condEl && !condEl.dataset.v475Wired){
+      condEl.dataset.v475Wired = '1';
+      if(!condEl.value && state?.defaults?.conductor){
+        condEl.value = String(state.defaults.conductor).trim().toUpperCase();
+      }
+      const syncCond = () => {
+        const up = String(condEl.value || '').trim().toUpperCase();
+        if(condEl.value !== up && document.activeElement !== condEl) condEl.value = up;
+        if(typeof state !== 'undefined' && state){
+          state.defaults = state.defaults || {};
+          state.defaults.conductor = up;
+          if(typeof save === 'function') save();
+        }
+      };
+      condEl.addEventListener('change', () => { syncCond(); renderScheduleBar(); });
+      condEl.addEventListener('blur', syncCond);
+    }
+
+    const movilEl = document.getElementById('movil');
+    if(movilEl && !movilEl.dataset.v475CentroRuleWired){
+      movilEl.dataset.v475CentroRuleWired = '1';
+      movilEl.addEventListener('change', () => {
+        if(suppressMovilCentroRule) return;
+        const unitVal = String(movilEl.value || '').trim().toUpperCase();
+        const autoCentro = defaultCentroForUnit(unitVal);
+        const centerEl = document.getElementById('centroGlobal');
+        if(autoCentro && centerEl && centerEl.value !== autoCentro){
+          setFieldClean(centerEl, autoCentro);
+          if(typeof msg === 'function'){
+            msg(`🚚 Unidad ${unitVal} → Almacén ${autoCentro} (${autoCentro === '1004' ? 'Vitarte' : 'San Juan'}). Puedes cambiarlo manualmente si lo requieres.`);
+          }
+        }
+        renderScheduleBar();
+      });
+    }
+
     const destEl = document.getElementById('dest');
     if(destEl && !destEl.dataset.v475Wired){
       destEl.dataset.v475Wired = '1';
@@ -15429,15 +15658,30 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
         const info = getSchedule().supMap?.[supKey];
         if(info){
           const centerEl = document.getElementById('centroGlobal');
-          const movilEl = document.getElementById('movil');
-          if(centerEl && (info.centro === '1003' || info.centro === '1004') && centerEl.value !== info.centro){
-            setFieldClean(centerEl, info.centro);
-          }
-          if(movilEl && Array.isArray(info.unidades) && info.unidades.length){
-            const curU = String(movilEl.value || '').trim().toUpperCase();
+          const mEl = document.getElementById('movil');
+          const cEl = document.getElementById('conductorPedido');
+          const targetUnit = Array.isArray(info.unidades) && info.unidades.length ? info.unidades[0] : '';
+          if(mEl && targetUnit){
+            const curU = String(mEl.value || '').trim().toUpperCase();
             if(!info.unidades.includes(curU)){
-              ensureUnitInSelectAndCatalog(info.unidades[0], false);
-              setFieldClean(movilEl, info.unidades[0]);
+              ensureUnitInSelectAndCatalog(targetUnit, false);
+              suppressMovilCentroRule = true;
+              try {
+                setFieldClean(mEl, targetUnit);
+              } finally {
+                suppressMovilCentroRule = false;
+              }
+            }
+          }
+          const targetCentro = info.centro || defaultCentroForUnit(mEl?.value || targetUnit);
+          if(centerEl && (targetCentro === '1003' || targetCentro === '1004') && centerEl.value !== targetCentro){
+            setFieldClean(centerEl, targetCentro);
+          }
+          if(cEl && info.conductor){
+            setFieldClean(cEl, info.conductor);
+            if(typeof state !== 'undefined' && state){
+              state.defaults = state.defaults || {};
+              state.defaults.conductor = info.conductor;
             }
           }
         }
@@ -15446,7 +15690,6 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     }
   }
 
-  // Event delegation for UI & modal actions
   document.addEventListener('click', e => {
     if(e.target.closest('#bmOpenScheduleBtn')){ openScheduleDialog(); return; }
     if(e.target.closest('#bmQuickTemplateBtn') || e.target.closest('#bmDsTemplateBtn')){ downloadScheduleTemplate(); return; }
@@ -15457,11 +15700,21 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
     if(unitChip){
       const u = unitChip.getAttribute('data-bm-pick-unit');
       const movilEl = document.getElementById('movil');
+      const centerEl = document.getElementById('centroGlobal');
       if(movilEl && u){
         ensureUnitInSelectAndCatalog(u, false);
-        setFieldClean(movilEl, u);
+        suppressMovilCentroRule = true;
+        try {
+          setFieldClean(movilEl, u);
+        } finally {
+          suppressMovilCentroRule = false;
+        }
+        const autoCentro = defaultCentroForUnit(u);
+        if(autoCentro && centerEl && centerEl.value !== autoCentro){
+          setFieldClean(centerEl, autoCentro);
+        }
         renderScheduleBar();
-        if(typeof msg === 'function') msg(`🚚 Unidad cambiada a ${u}.`);
+        if(typeof msg === 'function') msg(`🚚 Unidad ${u}${autoCentro ? ` · Almacén ${autoCentro}` : ''}.`);
       }
       return;
     }
@@ -15476,6 +15729,9 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       return;
     }
 
+    if(e.target.closest('#bmDsTodayBtn')){ setModalDate(getTodayISO(), true); return; }
+    if(e.target.closest('#bmDsTomorrowBtn')){ setModalDate(addDaysISO(getTodayISO(), 1), true); return; }
+
     if(e.target.closest('#bmDsParsePasteBtn')){
       const omText = document.getElementById('bmDsPasteOm')?.value || '';
       const grpText = document.getElementById('bmDsPasteGroup')?.value || '';
@@ -15488,25 +15744,27 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       }
       const res = extractScheduleFromMatrices(mats);
       const prevSupMap = Object.keys(res.supMap || {}).length ? res.supMap : draftSupMap;
-      // Re-enrich items using preserved supMap if user pasted only Table 1 without pasting Table 2 again
       const mergedSupMap = { ...(draftSupMap || {}), ...(res.supMap || {}) };
       const enriched = res.items.map(it => {
         const sEntry = mergedSupMap[it.supervisor] || mergedSupMap[normKey(it.responsableRaw)] || null;
         if(!sEntry) return it;
         const allUnits = [...new Set([...(it.unidades || []), ...(sEntry.unidades || [])])];
+        const useUnit = it.unidad || allUnits[0] || '';
         return {
           ...it,
-          centro: it.centro || sEntry.centro || '',
-          unidad: it.unidad || allUnits[0] || '',
+          unidad: useUnit,
+          conductor: it.conductor || sEntry.conductor || '',
+          centro: it.centro || defaultCentroForUnit(useUnit) || sEntry.centro || '',
           unidades: allUnits
         };
       });
       if(enriched.length) draftItems = enriched;
       draftSupMap = Object.keys(mergedSupMap).length ? mergedSupMap : prevSupMap;
-      if(res.date){
-        draftDate = res.date;
-        const di = document.getElementById('bmDsDateInput');
-        if(di) di.value = res.date;
+      const today = getTodayISO();
+      if(res.date && res.date >= today){
+        setModalDate(res.date, true);
+      } else if(!draftDate || draftDate < today){
+        setModalDate(today, true);
       }
       if(res.label) draftLabel = res.label;
       renderModalPreview();
@@ -15532,8 +15790,29 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
 
     if(e.target.closest('#bmDsSaveBtn')){
       const addUnits = Boolean(document.getElementById('bmDsAddNewUnitsChk')?.checked);
-      const dateVal = document.getElementById('bmDsDateInput')?.value || draftDate || '';
+      const today = getTodayISO();
+      const rawDateVal = document.getElementById('bmDsDateInput')?.value || draftDate || today;
+      if(rawDateVal < today){
+        if(typeof msg === 'function') msg('La fecha programada debe ser de hoy en adelante.', true);
+        setModalDate(today, true);
+        document.getElementById('bmDsDateInput')?.focus();
+        return;
+      }
+      const dateVal = rawDateVal;
       const activeUser = (typeof window.bmGetActiveUserSession === 'function' ? window.bmGetActiveUserSession()?.username : '') || '';
+
+      // Ensure supMap reflects final edits from modal rows
+      draftItems.forEach(it => {
+        const k = it.supervisor || normKey(it.responsableRaw);
+        if(!k) return;
+        const prev = draftSupMap[k] || { rawName: it.responsableRaw || k, grupo:'', centro:'', conductor:'', unidades:[] };
+        draftSupMap[k] = {
+          ...prev,
+          centro: it.centro || prev.centro || defaultCentroForUnit(it.unidad),
+          conductor: it.conductor || prev.conductor || '',
+          unidades: [...new Set([...(prev.unidades || []), ...(it.unidades || []), it.unidad].filter(Boolean))]
+        };
+      });
 
       if(addUnits){
         const allPlates = new Set();
@@ -15562,7 +15841,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           label: draftLabel,
           updatedAt: new Date().toISOString(),
           updatedBy: activeUser,
-          items: draftItems.map(it => ({ ...it, fecha: it.fecha || dateVal })),
+          items: draftItems.map(it => ({ ...it, fecha: dateVal })),
           supMap: draftSupMap
         };
         if(typeof save === 'function') save();
@@ -15570,13 +15849,25 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       closeScheduleDialog();
       renderScheduleBar();
       if(typeof msg === 'function'){
-        msg(`✅ Programación guardada (${draftItems.length} OMs) y sincronizada con Drive. Elige una OM arriba para autollenar.`);
+        msg(`✅ Programación guardada (${draftItems.length} OMs · ${dateVal}) y sincronizada con Drive. Elige una OM arriba para autollenar.`);
       }
       return;
     }
   });
 
   document.addEventListener('change', async e => {
+    if(e.target?.id === 'bmDsDateInput'){
+      const today = getTodayISO();
+      const val = String(e.target.value || '').trim();
+      if(val && val < today){
+        if(typeof msg === 'function') msg('La fecha programada debe ser de hoy en adelante.', true);
+        setModalDate(today, true);
+      } else {
+        setModalDate(val || today, true);
+      }
+      return;
+    }
+
     if(e.target?.id === 'bmScheduleOmSelect'){
       const om = String(e.target.value || '').trim();
       if(!om) return;
@@ -15599,10 +15890,11 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
         const res = extractScheduleFromMatrices(matrices);
         draftItems = res.items;
         draftSupMap = Object.keys(res.supMap || {}).length ? res.supMap : draftSupMap;
-        if(res.date){
-          draftDate = res.date;
-          const di = document.getElementById('bmDsDateInput');
-          if(di) di.value = res.date;
+        const today = getTodayISO();
+        if(res.date && res.date >= today){
+          setModalDate(res.date, true);
+        } else if(!draftDate || draftDate < today){
+          setModalDate(today, true);
         }
         if(res.label) draftLabel = res.label;
         renderModalPreview();
@@ -15624,14 +15916,47 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       const tr = e.target.closest('tr[data-ds-idx]');
       const idx = Number(tr?.getAttribute('data-ds-idx'));
       if(Number.isInteger(idx) && draftItems[idx]){
+        const rowItem = draftItems[idx];
         const val = String(e.target.value || '').trim().toUpperCase();
-        draftItems[idx][dsField] = val;
-        if(dsField === 'unidad' && val){
-          draftItems[idx].unidades = [...new Set([val, ...(draftItems[idx].unidades || [])])];
-        }
-        if(dsField === 'supervisor' && draftSupMap[val]){
-          if(!draftItems[idx].centro && draftSupMap[val].centro) draftItems[idx].centro = draftSupMap[val].centro;
-          if(!draftItems[idx].unidad && draftSupMap[val].unidades?.[0]) draftItems[idx].unidad = draftSupMap[val].unidades[0];
+        const propagate = Boolean(document.getElementById('bmDsPropagateByRespChk')?.checked);
+        const respKey = rowItem.supervisor || normKey(rowItem.responsableRaw);
+
+        rowItem[dsField] = val;
+
+        if(dsField === 'unidad'){
+          const autoCentro = defaultCentroForUnit(val);
+          if(val){
+            rowItem.unidades = [...new Set([val, ...(rowItem.unidades || [])])];
+            if(autoCentro) rowItem.centro = autoCentro;
+          }
+          if(propagate && respKey){
+            draftItems.forEach((other, j) => {
+              if(j !== idx && (other.supervisor || normKey(other.responsableRaw)) === respKey){
+                other.unidad = val;
+                if(val){
+                  other.unidades = [...new Set([val, ...(other.unidades || [])])];
+                  if(autoCentro) other.centro = autoCentro;
+                }
+              }
+            });
+          }
+          renderModalPreview();
+        } else if(dsField === 'conductor'){
+          if(propagate && respKey){
+            draftItems.forEach((other, j) => {
+              if(j !== idx && (other.supervisor || normKey(other.responsableRaw)) === respKey){
+                other.conductor = val;
+              }
+            });
+          }
+          renderModalPreview();
+        } else if(dsField === 'supervisor' && draftSupMap[val]){
+          if(!rowItem.centro && draftSupMap[val].centro) rowItem.centro = draftSupMap[val].centro;
+          if(!rowItem.unidad && draftSupMap[val].unidades?.[0]){
+            rowItem.unidad = draftSupMap[val].unidades[0];
+            if(!rowItem.centro) rowItem.centro = defaultCentroForUnit(rowItem.unidad);
+          }
+          if(!rowItem.conductor && draftSupMap[val].conductor) rowItem.conductor = draftSupMap[val].conductor;
           renderModalPreview();
         }
       }
@@ -15650,6 +15975,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
   };
   window.bmParseScheduleMatrices = extractScheduleFromMatrices;
   window.bmParseTSVWithQuotes = parseTSVWithQuotes;
+  window.bmDefaultCentroForUnit = defaultCentroForUnit;
 
   function boot(){
     wireOrderInputs();
