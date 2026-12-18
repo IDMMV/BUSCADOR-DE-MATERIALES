@@ -1565,7 +1565,7 @@ function normalizeDailySchedule(ds){
     supMap
   };
 }
-function migrateState(x){x=x&&Array.isArray(x.materials)?x:clone(BASE_DATA);let baseByCode=new Map(BASE_DATA.materials.map(m=>[String(m.code),m]));x.materials.forEach(m=>{m.unit=normalizedUnit(m);let b=baseByCode.get(String(m.code));let own=Array.isArray(m.aliases)?m.aliases:[];let fallbackImg=(b&&String(b.image||'').trim())||EMBEDDED_IMAGE_BY_CODE.get(String(m.code))||'';if(b){let fresh=Array.isArray(b.aliases)?b.aliases:[];let sourceAliases=m._aliasesEdited?own:[...own,...fresh];m.aliases=[...new Set(sourceAliases.map(a=>String(a).trim().toUpperCase()).filter(a=>a&&!['3','UND','UN','L','0','10','GG01'].includes(a)))];if(!m.description)m.description=b.description;}else{m.aliases=[...new Set(own.map(a=>String(a).trim().toUpperCase()).filter(Boolean))];}if(m._imageDeleted){m.image='';m.driveUrl='';m.driveFileId='';}else if(!m._imageCustom&&fallbackImg&&(/\?v=461$/i.test(fallbackImg)||(isBuiltInCatalogImg(m.image)&&(!String(m.driveUrl||'').trim()||/^\/material-images\//i.test(String(m.image||'')))))){if(m.image!==fallbackImg){m.image=fallbackImg;if(/\?v=461$/i.test(fallbackImg)){m.imageDriveUrl=fallbackImg;m.driveUrl='';}else{m._imagePendingDrive=true;}}}});for(let b of BASE_DATA.materials){if(!x.materials.some(m=>String(m.code)===String(b.code))){let nb=clone(b);if(!nb._imageDeleted&&!nb._imageCustom&&isBuiltInCatalogImg(nb.image)){const embImg=EMBEDDED_IMAGE_BY_CODE.get(String(nb.code));if(embImg&&nb.image!==embImg)nb.image=embImg;}x.materials.push(nb);}}x.supervisors=Array.isArray(x.supervisors)?[...new Set(x.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))]:[];x.supervisorInitials={...DEFAULT_SUPERVISOR_INITIALS,...(x.supervisorInitials||{})};x.supervisors.forEach(n=>{if(!x.supervisorInitials[n])x.supervisorInitials[n]=deriveInitials(n)});x.units=Array.isArray(x.units)?[...new Set(x.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:(Array.isArray(BASE_DATA.units)?[...BASE_DATA.units]:[]);x.deletedUnits=Array.isArray(x.deletedUnits)?[...new Set(x.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100):[];x.templates=Array.isArray(x.templates)?x.templates:[];x.dailySchedule=normalizeDailySchedule(x.dailySchedule);x.omLiquidations=(x.omLiquidations&&typeof x.omLiquidations==='object'&&!Array.isArray(x.omLiquidations))?x.omLiquidations:{};x.omProgramCache=(x.omProgramCache&&typeof x.omProgramCache==='object'&&!Array.isArray(x.omProgramCache))?x.omProgramCache:{};x.omReservas=(x.omReservas&&typeof x.omReservas==='object'&&!Array.isArray(x.omReservas))?x.omReservas:{};x.userAccounts=Array.isArray(x.userAccounts)?x.userAccounts:[];x.deletedUserIds=Array.isArray(x.deletedUserIds)?x.deletedUserIds:[];x.authLogs=Array.isArray(x.authLogs)?x.authLogs:[];x.authSettings={...(x.authSettings&&typeof x.authSettings==='object'?x.authSettings:{}),requireLogin:true,allowGuest:false};return x}
+function migrateState(x){x=x&&Array.isArray(x.materials)?x:clone(BASE_DATA);let baseByCode=new Map(BASE_DATA.materials.map(m=>[String(m.code),m]));x.materials.forEach(m=>{m.unit=normalizedUnit(m);let b=baseByCode.get(String(m.code));let own=Array.isArray(m.aliases)?m.aliases:[];let fallbackImg=(b&&String(b.image||'').trim())||EMBEDDED_IMAGE_BY_CODE.get(String(m.code))||'';if(b){let fresh=Array.isArray(b.aliases)?b.aliases:[];let sourceAliases=m._aliasesEdited?own:[...own,...fresh];m.aliases=[...new Set(sourceAliases.map(a=>String(a).trim().toUpperCase()).filter(a=>a&&!['3','UND','UN','L','0','10','GG01'].includes(a)))];if(!m.description)m.description=b.description;}else{m.aliases=[...new Set(own.map(a=>String(a).trim().toUpperCase()).filter(Boolean))];}if(m._imageDeleted){m.image='';m.driveUrl='';m.driveFileId='';}else if(!m._imageCustom&&fallbackImg&&(/\?v=461$/i.test(fallbackImg)||(isBuiltInCatalogImg(m.image)&&(!String(m.driveUrl||'').trim()||/^\/material-images\//i.test(String(m.image||'')))))){if(m.image!==fallbackImg){m.image=fallbackImg;if(/\?v=461$/i.test(fallbackImg)){m.imageDriveUrl=fallbackImg;m.driveUrl='';}else{m._imagePendingDrive=true;}}}});for(let b of BASE_DATA.materials){if(!x.materials.some(m=>String(m.code)===String(b.code))){let nb=clone(b);if(!nb._imageDeleted&&!nb._imageCustom&&isBuiltInCatalogImg(nb.image)){const embImg=EMBEDDED_IMAGE_BY_CODE.get(String(nb.code));if(embImg&&nb.image!==embImg)nb.image=embImg;}x.materials.push(nb);}}x.supervisors=Array.isArray(x.supervisors)?[...new Set(x.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))]:[];x.supervisorInitials={...DEFAULT_SUPERVISOR_INITIALS,...(x.supervisorInitials||{})};x.supervisors.forEach(n=>{if(!x.supervisorInitials[n])x.supervisorInitials[n]=deriveInitials(n)});x.units=Array.isArray(x.units)?[...new Set(x.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:(Array.isArray(BASE_DATA.units)?[...BASE_DATA.units]:[]);x.deletedUnits=Array.isArray(x.deletedUnits)?[...new Set(x.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100):[];x.deletedOrderKeys=Array.isArray(x.deletedOrderKeys)?[...new Set(x.deletedOrderKeys.map(k=>String(k||'').trim()).filter(Boolean))].slice(-500):[];x.deletedOms=(x.deletedOms&&typeof x.deletedOms==='object'&&!Array.isArray(x.deletedOms))?x.deletedOms:{};x.templates=Array.isArray(x.templates)?x.templates:[];x.dailySchedule=normalizeDailySchedule(x.dailySchedule);x.omLiquidations=(x.omLiquidations&&typeof x.omLiquidations==='object'&&!Array.isArray(x.omLiquidations))?x.omLiquidations:{};x.omProgramCache=(x.omProgramCache&&typeof x.omProgramCache==='object'&&!Array.isArray(x.omProgramCache))?x.omProgramCache:{};x.omReservas=(x.omReservas&&typeof x.omReservas==='object'&&!Array.isArray(x.omReservas))?x.omReservas:{};x.userAccounts=Array.isArray(x.userAccounts)?x.userAccounts:[];x.deletedUserIds=Array.isArray(x.deletedUserIds)?x.deletedUserIds:[];x.authLogs=Array.isArray(x.authLogs)?x.authLogs:[];x.authSettings={...(x.authSettings&&typeof x.authSettings==='object'?x.authSettings:{}),requireLogin:true,allowGuest:false};return x}
 function load(){try{const raw=localStorage.getItem(KEY);const parsed=raw?JSON.parse(raw):null;const migrated=migrateState(parsed);try{const listsRaw=localStorage.getItem(ADMIN_LISTS_KEY);const lists=listsRaw?JSON.parse(listsRaw):null;if(lists&&typeof lists==='object'&&String(lists.updatedAt||'')>String(migrated._listsUpdatedAt||'')){if(Array.isArray(lists.units))migrated.units=[...new Set(lists.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))];if(Array.isArray(lists.deletedUnits))migrated.deletedUnits=[...new Set(lists.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100);if(Array.isArray(lists.supervisors)&&lists.supervisors.length)migrated.supervisors=[...new Set(lists.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))];if(lists.supervisorInitials&&typeof lists.supervisorInitials==='object')migrated.supervisorInitials={...migrated.supervisorInitials,...lists.supervisorInitials};migrated._listsUpdatedAt=lists.updatedAt;}}catch(_){}try{const schedRaw=localStorage.getItem(SCHEDULE_CACHE_KEY);const sched=schedRaw?JSON.parse(schedRaw):null;if(sched&&typeof sched==='object'&&String(sched.updatedAt||'')>String(migrated.dailySchedule?.updatedAt||'')){migrated.dailySchedule=normalizeDailySchedule(sched);}}catch(_){}if(raw){try{localStorage.setItem(KEY,JSON.stringify(migrated))}catch(_){}}return migrated}catch{return migrateState(clone(BASE_DATA))}}
 function save(){state=migrateState(state);try{localStorage.setItem(ADMIN_LISTS_KEY,JSON.stringify({units:state.units,deletedUnits:state.deletedUnits||[],supervisors:state.supervisors,supervisorInitials:state.supervisorInitials,updatedAt:state._listsUpdatedAt||new Date().toISOString()}));}catch(_){}try{localStorage.setItem(SCHEDULE_CACHE_KEY,JSON.stringify(state.dailySchedule));}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_e){try{if(Array.isArray(state.materials)){const baseMap=new Map((BASE_DATA?.materials||[]).map(b=>[String(b.code),b]));state.materials.forEach(m=>{if(m&&typeof m.image==='string'&&m.image.startsWith('data:image/')){if(m.driveUrl&&!m._imagePendingDrive){m.image=m.driveUrl;}else if(!m._imageCustom){const b=baseMap.get(String(m.code));if(b?.image)m.image=b.image;}}});}localStorage.setItem(KEY,JSON.stringify(state));}catch(__){try{const compactCopy={...state,authLogs:Array.isArray(state.authLogs)?state.authLogs.slice(0,100):[]};localStorage.setItem(KEY,JSON.stringify(compactCopy));}catch(___){}}}if(typeof queueSync==='function')queueSync('app');if(typeof scheduleDriveSync==='function')scheduleDriveSync(800,'app');}function fill(el,a){let cur=el.value;el.innerHTML=a.map(x=>`<option>${esc(x)}</option>`).join('');if(a.includes(cur))el.value=cur}function localISODate(){let d=new Date(),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10)}
 function showView(id){
@@ -1601,7 +1601,28 @@ function updateMobileOrderSummary(){let sup=$('#dest')?.value||'Sin supervisor',
 function init(){loadStockCache();applyTheme(localStorage.getItem('bm_theme')||'light');fill($('#dest'),state.supervisors);fill($('#movil'),state.units);$('#dest').value=state.defaults?.destinatario||state.supervisors[0]||'';$('#fechaPedido').value=state.defaults?.fechaPedido||localISODate();$('#puesto').value=['PEDIDO','RECUPERO','DEVOLUCION'].includes(state.defaults?.puestoDescarga)?state.defaults.puestoDescarga:'PEDIDO';let center=['1003','1004'].includes(String(state.defaults?.ce))?String(state.defaults.ce):'1003';$('#ce').value=center;$('#centroGlobal').value=center;renderStockStatus();renderResults();renderCart();renderAdmin();bind();setupPWA();if(typeof initMaterialsExcel==='function')initMaterialsExcel();let s2=$('#stockStatus2');if(s2)s2.textContent=$('#stockStatus').textContent}
 function applyTheme(theme){document.documentElement.dataset.theme=theme;localStorage.setItem('bm_theme',theme);let b=$('#themeToggle');if(b)b.textContent=theme==='dark'?'☀ Modo día':'🌙 Modo nocturno'}
 function loadStockCache(){try{let x=JSON.parse(localStorage.getItem(STOCK_KEY)||'{}');stockRows=Array.isArray(x.rows)?x.rows:[];stockMeta=x.meta||{}}catch{stockRows=[];stockMeta={}}}
-function saveStockCache(){try{localStorage.setItem(STOCK_KEY,JSON.stringify({rows:stockRows,meta:stockMeta}))}catch{msg('El archivo de stock es demasiado grande para guardarlo completo en este navegador.',true)}}
+function saveStockCache(){
+  try{
+    localStorage.setItem(STOCK_KEY,JSON.stringify({rows:stockRows,meta:stockMeta}));
+    return true;
+  }catch(_e){
+    try{
+      const compactRows=(Array.isArray(stockRows)?stockRows:[]).map(r=>({
+        material:r.material,
+        centro:r.centro,
+        almacen:r.almacen,
+        lote:r.lote,
+        libre:r.libre,
+        unidad:r.unidad
+      }));
+      localStorage.setItem(STOCK_KEY,JSON.stringify({rows:compactRows,meta:stockMeta}));
+      return true;
+    }catch(__){
+      console.warn('saveStockCache: navegador sin espacio en localStorage para caché completo de stock.');
+      return false;
+    }
+  }
+}
 function todayKey(){return localISODate()}
 function formatDurationEs(ms){
   const totalMins=Math.max(0,Math.floor(ms/60000));
@@ -1656,7 +1677,132 @@ function expiredStockMessage(){const elapsed=stockExpiryElapsed();return elapsed
 function renderStockStatus(){let el=$('#stockStatus'),fresh=stockMeta.date===todayKey()&&stockRows.length;el.className='stock-status '+(fresh?'ok':'stale');el.textContent=fresh?`✓ Stock actualizado hoy: ${stockMeta.file||''} · ${stockRows.length} registros`:`⚠ ${expiredStockMessage()}`}
 function cleanHeader(x){return norm(x).replace(/\s+/g,' ')}
 function pickCol(row,names){let keys=Object.keys(row);for(let n of names){let k=keys.find(k=>cleanHeader(k)===n||cleanHeader(k).includes(n));if(k!=null)return row[k]}return''}
-function parseStockWorkbook(file){return new Promise((resolve,reject)=>{if(!window.XLSX)return reject(new Error('No se cargó el lector de Excel. Abre la app una vez con internet o verifica xlsx.full.min.js.'));let fr=new FileReader();fr.onload=e=>{try{let wb=XLSX.read(e.target.result,{type:'array'}),all=[];wb.SheetNames.forEach(sn=>{let arr=XLSX.utils.sheet_to_json(wb.Sheets[sn],{defval:''});arr.forEach(r=>{let material=String(pickCol(r,['material'])).trim().replace(/\.0$/,''),centro=String(pickCol(r,['centro'])).trim(),almacen=String(pickCol(r,['almacen'])).trim().toUpperCase(),lote=String(pickCol(r,['lote'])).trim().toUpperCase(),libre=Number(String(pickCol(r,['libre utilizacion','libre utilización','libre'])).replace(/,/g,''))||0,unidad=String(pickCol(r,['unidad medida base','unidad medida','um'])).trim().toUpperCase(),texto=String(pickCol(r,['texto breve de material','texto breve','descripcion'])).trim();if(material&&centro&&libre>0)all.push({material,centro,almacen,lote,libre,unidad,texto})})});resolve(all)}catch(err){reject(err)}};fr.onerror=reject;fr.readAsArrayBuffer(file)})}
+async function ensureXlsxLoaded(){
+  if(window.XLSX) return window.XLSX;
+  if(window.__bmXlsxLoadPromise) return window.__bmXlsxLoadPromise;
+  const urls=[
+    'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',
+    'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',
+    'https://unpkg.com/xlsx@0.18.5/dist/xlsx.full.min.js'
+  ];
+  window.__bmXlsxLoadPromise=(async ()=>{
+    for(const src of urls){
+      if(window.XLSX) return window.XLSX;
+      try{
+        await new Promise((res,rej)=>{
+          const s=document.createElement('script');
+          s.src=src;
+          s.async=true;
+          const timer=setTimeout(()=>rej(new Error('timeout')),8000);
+          s.onload=()=>{clearTimeout(timer);res();};
+          s.onerror=()=>{clearTimeout(timer);rej(new Error('error'));};
+          document.head.appendChild(s);
+        });
+        if(window.XLSX) return window.XLSX;
+      }catch(_){}
+    }
+    throw new Error('No se pudo cargar el lector de Excel (XLSX). Verifica tu conexión a internet e intenta nuevamente.');
+  })();
+  try{
+    return await window.__bmXlsxLoadPromise;
+  }finally{
+    if(!window.XLSX) window.__bmXlsxLoadPromise=null;
+  }
+}
+function parseSapNumber(raw){
+  if(typeof raw==='number') return Number.isFinite(raw)?raw:0;
+  let s=String(raw??'').replace(/\u00a0/g,' ').trim();
+  if(!s) return 0;
+  const neg=s.endsWith('-')||s.startsWith('-');
+  s=s.replace(/^-|-$/g,'').replace(/\s+/g,'');
+  if(!s) return 0;
+  const hasComma=s.includes(','),hasDot=s.includes('.');
+  if(hasComma&&hasDot){
+    if(s.lastIndexOf(',')>s.lastIndexOf('.')) s=s.replace(/\./g,'').replace(',','.');
+    else s=s.replace(/,/g,'');
+  }else if(hasComma){
+    const parts=s.split(',');
+    if(parts.length===2&&parts[1].length<=3&&!/^000$/.test(parts[1])) s=parts[0]+'.'+parts[1];
+    else if(parts.length===2&&parts[1].length!==3) s=parts[0]+'.'+parts[1];
+    else s=s.replace(/,/g,'');
+  }
+  const n=Number(s);
+  if(!Number.isFinite(n)) return 0;
+  return neg?-n:n;
+}
+function findStockColIndex(headersNorm,exactCandidates,partialCandidates){
+  for(const c of exactCandidates){
+    const i=headersNorm.indexOf(c);
+    if(i>=0) return i;
+  }
+  for(const c of partialCandidates){
+    const i=headersNorm.findIndex(h=>h===c||h.includes(c));
+    if(i>=0) return i;
+  }
+  return -1;
+}
+async function parseStockWorkbook(file){
+  await ensureXlsxLoaded();
+  let buf;
+  if(typeof file.arrayBuffer==='function'){
+    buf=await file.arrayBuffer();
+  }else{
+    buf=await new Promise((resolve,reject)=>{
+      const fr=new FileReader();
+      fr.onload=e=>resolve(e.target.result);
+      fr.onerror=reject;
+      fr.readAsArrayBuffer(file);
+    });
+  }
+  const wb=XLSX.read(buf,{type:'array',cellDates:false,cellNF:false,cellStyles:false});
+  const all=[];
+  for(const sn of (wb.SheetNames||[])){
+    const ws=wb.Sheets[sn];
+    if(!ws) continue;
+    const matrix=XLSX.utils.sheet_to_json(ws,{header:1,defval:'',raw:true});
+    if(!Array.isArray(matrix)||!matrix.length) continue;
+
+    let headerRowIdx=-1;
+    let idxMat=-1,idxCen=-1,idxAlm=-1,idxLot=-1,idxLib=-1,idxUni=-1,idxTxt=-1;
+    const scanLimit=Math.min(matrix.length,30);
+    for(let r=0;r<scanLimit;r++){
+      const rowArr=Array.isArray(matrix[r])?matrix[r]:[];
+      if(!rowArr.length) continue;
+      const hNorm=rowArr.map(v=>cleanHeader(v));
+      const mI=findStockColIndex(hNorm,['material','matricula','matnr'],['material','matricula','matnr']);
+      const cI=findStockColIndex(hNorm,['centro','ce','werks'],['centro','werks']);
+      const lI=findStockColIndex(hNorm,['libre utilizacion','utilizacion libre','stock libre','libre','labst'],['libre utilizacion','utilizacion libre','stock libre','libre']);
+      if(mI>=0&&cI>=0&&lI>=0){
+        headerRowIdx=r;
+        idxMat=mI;
+        idxCen=cI;
+        idxLib=lI;
+        idxAlm=findStockColIndex(hNorm,['almacen','alm','alim','lgort'],['almacen','alim','lgort']);
+        idxLot=findStockColIndex(hNorm,['lote','charg'],['lote','charg']);
+        idxUni=findStockColIndex(hNorm,['unidad medida base','unidad de medida base','umb','um','unidad','meins'],['unidad medida','unidad de medida','umb','unidad']);
+        idxTxt=findStockColIndex(hNorm,['texto breve de material','texto breve','descripcion'],['texto breve','descripcion']);
+        break;
+      }
+    }
+    if(headerRowIdx<0) continue;
+
+    for(let r=headerRowIdx+1;r<matrix.length;r++){
+      const row=matrix[r];
+      if(!Array.isArray(row)||!row.length) continue;
+      const material=String(row[idxMat]??'').trim().replace(/\.0$/,'');
+      const centro=String(row[idxCen]??'').trim().replace(/\.0$/,'');
+      if(!material||!centro) continue;
+      const libre=parseSapNumber(row[idxLib]);
+      if(!(libre>0)) continue;
+      const almacen=idxAlm>=0?String(row[idxAlm]??'').trim().toUpperCase():'';
+      const lote=idxLot>=0?String(row[idxLot]??'').trim().toUpperCase():'';
+      const unidad=idxUni>=0?String(row[idxUni]??'').trim().toUpperCase():'';
+      const texto=idxTxt>=0?String(row[idxTxt]??'').trim():'';
+      all.push({material,centro,almacen,lote,libre,unidad,texto});
+    }
+  }
+  return all;
+}
 let __stockIndexMap=new Map(),__stockIndexRowsRef=null,__stockIndexLen=-1,__stockIndexRev='';
 function rebuildStockIndex(){
   const map=new Map();
@@ -1686,44 +1832,79 @@ function stockFor(code,center=$('#centroGlobal')?.value||$('#ce').value){
 }
 function availableStock(code){return stockFor(code).reduce((a,x)=>a+x.libre,0)}
 function allocateStock(code,qty){let left=Number(qty)||0,out=[];for(let x of stockFor(code).sort((a,b)=>b.libre-a.libre)){if(left<=0)break;let take=Math.min(left,x.libre);out.push({...x,qty:take});left-=take}return{rows:out,missing:Math.max(0,left)}}
-async function importStock(){
-  let f=$('#stockFile')?.files?.[0]||$('#stockFile2')?.files?.[0];
+function setStockBusyUi(fileName){
+  window.__bmStockLoadingFileName=fileName||'';
+  if(!fileName) return;
+  ['stockStatus','stockStatus2'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el) return;
+    el.className='stock-status warn-1h';
+    el.innerHTML=`<div class="stock-status-alert-row"><div class="stock-status-alert-main"><div class="stock-status-headline">⏳ Reconociendo y leyendo archivo de stock...</div><div class="stock-status-meta">Archivo: <b>${esc(fileName)}</b> · Procesando registros SAP...</div></div><button type="button" class="btn stock-update-cta" disabled>Leyendo...</button></div>`;
+  });
+}
+async function importStock(directFile=null){
+  const inp1=$('#stockFile'),inp2=$('#stockFile2');
+  const f=directFile||inp1?.files?.[0]||inp2?.files?.[0];
   if(!f)return msg('Selecciona el Excel de stock SAP.',true);
+  if(window.__bmStockImportInFlight){
+    msg('⏳ Ya se está procesando un archivo de stock. Espera un momento...',true);
+    return;
+  }
+  window.__bmStockImportInFlight=true;
+  setStockBusyUi(f.name);
+  msg(`⏳ Procesando "${f.name}"...`);
   try{
-    let rows=await parseStockWorkbook(f);
-    if(!rows.length)throw new Error('No se encontraron filas con Material, Centro, Almacén, Lote y Libre utilización.');
+    await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0)));
+    const rows=await parseStockWorkbook(f);
+    if(!rows.length)throw new Error('No se encontraron filas con Material, Centro, Almacén, Lote y Libre utilización > 0.');
     const lm=Number(f.lastModified);
     const hasFileTime=Number.isFinite(lm)&&lm>0&&lm<=Date.now()+120000;
+    const nowMs=Date.now();
+    const rev=crypto.randomUUID?crypto.randomUUID():(nowMs+'-'+Math.random().toString(36).slice(2));
     stockRows=rows;
     stockMeta={
       date:todayKey(),
       file:f.name,
       fileModifiedAt:hasFileTime?new Date(lm).toISOString():'',
-      loadedAt:new Date().toISOString(),
+      loadedAt:new Date(nowMs).toISOString(),
       source:'EXCEL_SAP',
-      revision:(crypto.randomUUID?crypto.randomUUID():(Date.now()+'-'+Math.random().toString(36).slice(2)))
+      revision:rev
     };
+    window.__bmLastLocalStockUploadAt=nowMs;
+    window.__bmLastLocalStockRevision=rev;
     if(typeof window.__bmResetSapStockAgeAck==='function')window.__bmResetSapStockAgeAck();
+    rebuildStockIndex();
     saveStockCache();
+    window.__bmStockLoadingFileName='';
     renderStockStatus();
     cart.forEach(m=>m.available=availableStock(m.code));
     renderCart();
     renderResults();
     const freshInfo=getSapStockFreshnessInfo();
     if(freshInfo.isOverOneHour){
-      msg(`⚠ Archivo cargado con ${freshInfo.elapsedLabel} desde su descarga (máx. 1 hora). Los lotes o almacén en SAP pueden haber variado.`,true);
+      msg(`⚠ Archivo cargado (${rows.length} reg.) con ${freshInfo.elapsedLabel} desde su descarga (máx. 1 hora). Los lotes o almacén en SAP pueden haber variado.`,true);
     }else{
-      msg(`Stock cargado: ${rows.length} registros. Guardando en Google Drive...`);
+      msg(`✓ Stock cargado al instante: ${rows.length} registros de "${f.name}".`);
     }
     if(navigator.onLine){
-      let ok=await replaceStockInDrive();
-      if(ok && !freshInfo.isOverOneHour) msg(`✓ Stock actualizado y verificado en Drive: ${rows.length} registros.`,false,'#adminStatus');
+      replaceStockInDrive(rev).then(ok=>{
+        if(ok && window.__bmLastLocalStockRevision===rev && !freshInfo.isOverOneHour){
+          msg(`✓ Stock actualizado y respaldado en Drive: ${rows.length} registros.`,false,'#adminStatus');
+        }
+      }).catch(()=>{});
     }else{
       queueSync('stock');
       if(!freshInfo.isOverOneHour) msg('Stock cargado en este dispositivo (sin conexión). Se sincronizará al volver la red.',false,'#adminStatus');
     }
   }catch(e){
-    msg('No se pudo cargar el stock: '+e.message,true);
+    window.__bmStockLoadingFileName='';
+    renderStockStatus();
+    msg('No se pudo cargar el stock: '+(e?.message||e),true);
+  }finally{
+    window.__bmStockImportInFlight=false;
+    window.__bmStockLoadingFileName='';
+    if(inp1)try{inp1.value='';}catch(_){}
+    if(inp2)try{inp2.value='';}catch(_){}
   }
 }
 function searchText(v){return norm(v).replace(/\s*([\/-])\s*/g,'$1').replace(/\s+/g,' ').trim()}
@@ -3808,10 +3989,10 @@ function bind(){
   if($('#mobileMenu')) $('#mobileMenu').onclick=()=>{$('#sidebar')?.classList.toggle('open');$('#sidebarBackdrop')?.classList.toggle('open')};
   if($('#sidebarBackdrop')) $('#sidebarBackdrop').onclick=()=>{$('#sidebar')?.classList.remove('open');$('#sidebarBackdrop')?.classList.remove('open')};
   if($('#themeToggle')) $('#themeToggle').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
-  if($('#loadStock')) $('#loadStock').onclick=()=>{if($('#stockFile')?.files?.length)importStock();else $('#stockFile')?.click();};
-  if($('#stockFile')) $('#stockFile').onchange=()=>{if($('#stockFile')?.files?.length)importStock();};
-  if($('#loadStock2')) $('#loadStock2').onclick=()=>{let f=$('#stockFile2')?.files?.[0];if(f){let dt=new DataTransfer();dt.items.add(f);if($('#stockFile'))$('#stockFile').files=dt.files;importStock()}else $('#stockFile2')?.click();};
-  if($('#stockFile2')) $('#stockFile2').onchange=()=>{let f=$('#stockFile2')?.files?.[0];if(f){let dt=new DataTransfer();dt.items.add(f);if($('#stockFile'))$('#stockFile').files=dt.files;importStock()}};
+  if($('#loadStock')) $('#loadStock').onclick=()=>{const f=$('#stockFile')?.files?.[0];if(f)importStock(f);else{try{if($('#stockFile'))$('#stockFile').value='';}catch(_){}$('#stockFile')?.click();}};
+  if($('#stockFile')) $('#stockFile').onchange=()=>{const f=$('#stockFile')?.files?.[0];if(f)importStock(f);};
+  if($('#loadStock2')) $('#loadStock2').onclick=()=>{const f=$('#stockFile2')?.files?.[0];if(f)importStock(f);else{try{if($('#stockFile2'))$('#stockFile2').value='';}catch(_){}$('#stockFile2')?.click();}};
+  if($('#stockFile2')) $('#stockFile2').onchange=()=>{const f=$('#stockFile2')?.files?.[0];if(f)importStock(f);};
   if($('#centroGlobal2')){ $('#centroGlobal2').value=$('#centroGlobal')?.value||'1003'; $('#centroGlobal2').onchange=()=>{ if($('#centroGlobal')) $('#centroGlobal').value=$('#centroGlobal2').value; $('#centroGlobal')?.dispatchEvent(new Event('change')); }; }
   if($('#driveBackup')) $('#driveBackup').onclick=async()=>{let b=$('#driveBackup'),t=b.textContent;b.disabled=true;b.classList.add('is-loading');b.textContent='Actualizando desde Drive...';try{await restoreFromDrive({silent:false,stockOnly:true})}finally{b.disabled=false;b.classList.remove('is-loading');b.textContent=t}};
   if($('#driveBackup2')) $('#driveBackup2').onclick=async()=>{let b=$('#driveBackup2'),t=b.textContent;b.disabled=true;b.textContent='Actualizando desde Drive...';try{await restoreFromDrive({silent:false,stockOnly:true})}finally{b.disabled=false;b.textContent=t}};
@@ -4177,7 +4358,7 @@ function renderSyncState(){
   if(typeof updateSearchPhotoSyncButton==='function') updateSearchPhotoSyncButton();
 }
 
-async function replaceStockInDrive(){
+async function replaceStockInDrive(uploadRevision=''){
   await ensureConfigReady();
   const cfg=syncConfig();
   if(!cfg.url){
@@ -4185,19 +4366,24 @@ async function replaceStockInDrive(){
     return false;
   }
   if(!navigator.onLine){msg('No hay conexión a internet.',true,'#adminStatus');return false}
+  window.__bmStockUploadInFlight=true;
   try{
     const payload={action:'replaceStock',token:cfg.token,stockRows,stockMeta};
     const j = await callGoogleScript('replaceStock', 'POST', payload);
-    const next=syncConfig();
-    next.pending=false;
-    next.lastSync=j.savedAt||new Date().toISOString();
-    localStorage.setItem(SYNC_KEY,JSON.stringify(next));
-    renderSyncState();
+    if(!uploadRevision || !window.__bmLastLocalStockRevision || window.__bmLastLocalStockRevision===uploadRevision){
+      const next=syncConfig();
+      next.pending=false;
+      next.lastSync=j.savedAt||new Date().toISOString();
+      localStorage.setItem(SYNC_KEY,JSON.stringify(next));
+      renderSyncState();
+    }
     return true;
   }catch(e){
     queueSync('stock');
     console.warn('replaceStockInDrive error:', e);
     return false;
+  }finally{
+    window.__bmStockUploadInFlight=false;
   }
 }
 
@@ -4335,11 +4521,18 @@ function mergeAppStateSafely(localState, remoteState){
   const local = localState && typeof localState === 'object' ? localState : {};
   const remote = { ...remoteState };
 
-  // Fusionar historial de pedidos sin perder registros creados en paralelo en otra PC
+  // Fusionar historial de pedidos sin perder registros creados en paralelo en otra PC y respetando eliminaciones
+  const deletedOrderKeys = Array.from(new Set([
+    ...(Array.isArray(remote.deletedOrderKeys) ? remote.deletedOrderKeys : []),
+    ...(Array.isArray(local.deletedOrderKeys) ? local.deletedOrderKeys : [])
+  ].map(k => String(k || '').trim()).filter(Boolean))).slice(-500);
+  const deletedOrderSet = new Set(deletedOrderKeys);
+
   const localHist = Array.isArray(local.orderHistory) ? local.orderHistory : [];
   const remoteHist = Array.isArray(remote.orderHistory) ? remote.orderHistory : [];
   const histMap = new Map();
   const orderKey = o => String(o?.id || `${o?.om||''}_${o?.centro||''}_${o?.createdAt||''}`);
+  const fallbackOrderKey = o => `${o?.om||''}_${o?.centro||''}_${o?.createdAt||''}`;
   const orderScore = o => {
     const ts = String(o?.updatedAt || o?.fechaGuardadoHistorial || o?.createdAt || '');
     const flags = (o?.controlArchivado ? 2 : 0) + (o?.devolucionArchivada ? 2 : 0) + (String(o?.reserva||'').trim() ? 1 : 0);
@@ -4348,6 +4541,8 @@ function mergeAppStateSafely(localState, remoteState){
   [...remoteHist, ...localHist].forEach(o => {
     if(!o || typeof o !== 'object') return;
     const k = orderKey(o);
+    const fk = fallbackOrderKey(o);
+    if(deletedOrderSet.has(k) || deletedOrderSet.has(fk)) return;
     const prev = histMap.get(k);
     if(!prev) histMap.set(k, o);
     else {
@@ -4361,6 +4556,7 @@ function mergeAppStateSafely(localState, remoteState){
       histMap.set(k, mergedOrder);
     }
   });
+  remote.deletedOrderKeys = deletedOrderKeys;
   remote.orderHistory = Array.from(histMap.values())
     .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
 
@@ -4423,6 +4619,36 @@ function mergeAppStateSafely(localState, remoteState){
     });
   }
   remote.omReservas = mergedOmRes;
+
+  const mergedDeletedOms = { ...(remote.deletedOms && typeof remote.deletedOms === 'object' ? remote.deletedOms : {}) };
+  if(local.deletedOms && typeof local.deletedOms === 'object'){
+    Object.entries(local.deletedOms).forEach(([omKey, ts]) => {
+      if(!omKey || !ts) return;
+      if(!mergedDeletedOms[omKey] || String(ts) > String(mergedDeletedOms[omKey])) mergedDeletedOms[omKey] = String(ts);
+    });
+  }
+  remote.deletedOms = mergedDeletedOms;
+  Object.entries(mergedDeletedOms).forEach(([omKey, delTs]) => {
+    const liq = remote.omLiquidations?.[omKey];
+    if(liq && String(delTs) >= String(liq.updatedAt || '')) delete remote.omLiquidations[omKey];
+    const res = remote.omReservas?.[omKey];
+    const resTs = res && typeof res === 'object' ? String(res.updatedAt || '') : '';
+    if(res !== undefined && String(delTs) >= resTs) delete remote.omReservas[omKey];
+  });
+
+  // Conservar en omProgramCache solo OMs activas en programación o con pedidos/liquidación/reserva real
+  const keepCacheOms = new Set();
+  (remote.dailySchedule?.items || []).forEach(it => { const k = String(it?.om || '').trim().toUpperCase(); if(k) keepCacheOms.add(k); });
+  (remote.orderHistory || []).forEach(o => { const k = String(o?.om || '').trim().toUpperCase(); if(k) keepCacheOms.add(k); });
+  Object.keys(remote.omLiquidations || {}).forEach(k => { const u = String(k || '').trim().toUpperCase(); if(u) keepCacheOms.add(u); });
+  Object.entries(remote.omReservas || {}).forEach(([k, v]) => {
+    const r = (v && typeof v === 'object') ? String(v.reserva || '').trim() : String(v || '').trim();
+    if(r && k) keepCacheOms.add(String(k).trim().toUpperCase());
+  });
+  Object.keys(mergedProg).forEach(k => {
+    if(!keepCacheOms.has(String(k || '').trim().toUpperCase())) delete mergedProg[k];
+  });
+  remote.omProgramCache = mergedProg;
 
   return remote;
 }
@@ -4497,14 +4723,26 @@ async function restoreFromDrive(options={}){
       localStorage.setItem(PENDING_KEY,JSON.stringify(pendingItems));
     }
     if(Array.isArray(data.stockRows)&&data.stockRows.length){
-      stockRows=data.stockRows;
-      stockMeta=data.stockMeta||{};
-      saveStockCache();
-      recoveredSomething = true;
+      const localUploadMs=Number(window.__bmLastLocalStockUploadAt||0);
+      const localLoadedMs=stockMeta?.loadedAt?Date.parse(stockMeta.loadedAt):NaN;
+      const remoteLoadedMs=data.stockMeta?.loadedAt?Date.parse(data.stockMeta.loadedAt):NaN;
+      const sameRev=Boolean(stockMeta?.revision&&data.stockMeta?.revision&&stockMeta.revision===data.stockMeta.revision);
+      const recentLocal=!stockOnly&&localUploadMs>0&&(Date.now()-localUploadMs)<120000;
+      const localIsNewer=!force&&!stockOnly&&((Number.isFinite(localLoadedMs)&&Number.isFinite(remoteLoadedMs)&&localLoadedMs>remoteLoadedMs+2000)||recentLocal);
+      const uploadBusy=Boolean(window.__bmStockImportInFlight||window.__bmStockUploadInFlight||(cfg.pending&&cfg.pendingType==='stock'));
+      if(!uploadBusy&&!localIsNewer){
+        const prevFileModified=sameRev?(stockMeta?.fileModifiedAt||''):'';
+        stockRows=data.stockRows;
+        stockMeta={...(data.stockMeta||{}),...(prevFileModified?{fileModifiedAt:prevFileModified}:{})};
+        saveStockCache();
+        recoveredSomething = true;
+      }
     }
     
     cfg.lastSync=data.updatedAt||j.serverTime||new Date().toISOString();
-    cfg.pending=false;
+    if(!(window.__bmStockImportInFlight||window.__bmStockUploadInFlight||(cfg.pending&&cfg.pendingType==='stock'))){
+      cfg.pending=false;
+    }
     localStorage.setItem(SYNC_KEY,JSON.stringify(cfg));
     
     if(stockOnly){
@@ -4536,7 +4774,7 @@ async function restoreFromDrive(options={}){
 }
 
 const _save=save;save=function(){_save();scheduleDriveSync(900,'app')}
-const _importStock=importStock;importStock=async function(){await _importStock()}
+const _importStock=importStock;importStock=async function(directFile=null){await _importStock(directFile)}
 window.addEventListener('online',()=>{renderSyncState();let cfg=syncConfig();if(cfg.pending&&cfg.url)syncToDrive({isManual:false});if(typeof flushPendingCustomPhotosToDrive==='function')flushPendingCustomPhotosToDrive();});window.addEventListener('offline',renderSyncState);
 
 setTimeout(async ()=>{
@@ -4559,6 +4797,7 @@ setTimeout(async ()=>{
   $('#pendingList')?.addEventListener('click',e=>{let del=e.target.closest('[data-delete-pending]');if(del){pendingItems.splice(+del.dataset.deletePending,1);savePending()}let rev=e.target.closest('[data-review-pending]');if(rev){let x=pendingItems[+rev.dataset.reviewPending],m=state.materials.find(y=>y.code===x.code);if(m&&!cart.some(y=>y.code===m.code)){cart.push({...clone(m),qty:String(x.pendingQty)});renderCart();let idx=cart.length-1;openStockDecision(idx)}}});
 
   setInterval(()=>{
+    if(window.__bmStockImportInFlight||window.__bmStockUploadInFlight) return;
     if(navigator.onLine && typeof restoreFromDrive==='function'){
       let c = syncConfig();
       if(c.url) restoreFromDrive({silent:true}).catch(()=> {});
@@ -4566,9 +4805,13 @@ setTimeout(async ()=>{
   }, 45000);
 
   document.addEventListener('visibilitychange', ()=>{
-    if(document.visibilityState==='visible' && navigator.onLine && typeof restoreFromDrive==='function'){
-      let c = syncConfig();
-      if(c.url) restoreFromDrive({silent:true}).catch(()=> {});
+    if(document.visibilityState==='visible'){
+      const pickerAge=Date.now()-Number(window.__bmStockPickerOpenedAt||0);
+      if(window.__bmStockImportInFlight||window.__bmStockUploadInFlight||(pickerAge>=0&&pickerAge<20000)) return;
+      if(navigator.onLine && typeof restoreFromDrive==='function'){
+        let c = syncConfig();
+        if(c.url) restoreFromDrive({silent:true}).catch(()=> {});
+      }
     }
   });
 },0);
@@ -4879,8 +5122,13 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
   const fmtDateTime=iso=>{if(!iso)return'';const d=new Date(iso);return Number.isNaN(d.getTime())?'':d.toLocaleString('es-PE',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});};
 
   function focusAndTriggerStockFileInput(targetInputId){
+    if(window.__bmStockImportInFlight){
+      if(typeof msg==='function') msg('⏳ Ya se está procesando un archivo de stock...',true);
+      return;
+    }
     const inp=document.getElementById(targetInputId)||document.getElementById('stockFile')||document.getElementById('stockFile2');
     if(!inp)return;
+    window.__bmStockPickerOpenedAt=Date.now();
     try{inp.value='';inp.click();}catch(_){}
   }
 
@@ -4895,6 +5143,15 @@ html[data-theme="dark"] .stock-alt-note{background:#473b16;color:#ffe39a;border-
   }
 
   function renderStatusV27(){
+    if(window.__bmStockImportInFlight && window.__bmStockLoadingFileName){
+      [['stockStatus','stockFile'],['stockStatus2','stockFile2']].forEach(([id])=>{
+        const el=document.getElementById(id);
+        if(!el) return;
+        el.className='stock-status warn-1h';
+        el.innerHTML=`<div class="stock-status-alert-row"><div class="stock-status-alert-main"><div class="stock-status-headline">⏳ Reconociendo y leyendo archivo de stock...</div><div class="stock-status-meta">Archivo: <b>${escV27(window.__bmStockLoadingFileName)}</b> · Procesando registros SAP...</div></div><button type="button" class="btn stock-update-cta" disabled>Leyendo...</button></div>`;
+      });
+      return;
+    }
     const info=typeof window.getSapStockFreshnessInfo==='function'?window.getSapStockFreshnessInfo():null;
     const freshToday=stockMeta?.date===todayKey()&&Array.isArray(stockRows)&&stockRows.length>0;
     const uploadedExact=fmtDateTime(stockMeta?.loadedAt);
@@ -8573,11 +8830,12 @@ html[data-theme="dark"] .hist-pill.active,html[data-theme="dark"] .v39-history-t
           <div style="font-size:12px;line-height:1.45">${matsHtml}</div>
         </td>
         <td style="white-space:nowrap">${typeof window.bmFormatOperatorBadge === 'function' ? window.bmFormatOperatorBadge(r.creadoPor, r.creadoPorNombre) : esc(r.creadoPor || '---')}</td>
-        <td style="text-align:center;white-space:nowrap;min-width:210px">
+        <td style="text-align:center;white-space:nowrap;min-width:240px">
           <div style="display:inline-flex;gap:5px;align-items:center;justify-content:center;flex-wrap:nowrap">
             <button type="button" class="btn secondary" data-copy-history-row="${esc(r.orderKey)}" style="padding:4px 8px;font-size:11.5px;font-weight:700" title="Copiar fila para Excel (A–K)">📋</button>
             <button type="button" class="btn secondary" data-repeat-order="${esc(r.orderKey)}" style="padding:4px 9px;font-size:11.5px;font-weight:700" title="Cargar materiales para repetir o devolver">🔁 Repetir</button>
             <button type="button" class="btn primary" data-devolver-order="${esc(r.orderKey)}" style="padding:4px 9px;font-size:11.5px;font-weight:700;background:#b45309;border-color:#b45309;color:#fff" title="Cargar todos estos materiales directamente en modo Devolución">🔄 Devolver</button>
+            <button type="button" class="btn secondary" data-delete-history-order="${esc(r.orderKey)}" style="padding:4px 8px;font-size:11.5px;font-weight:700;color:#b91c1c;border-color:#fca5a5" title="Eliminar este registro del historial">🗑️</button>
           </div>
         </td>
       </tr>`;
@@ -8720,6 +8978,47 @@ html[data-theme="dark"] .hist-pill.active,html[data-theme="dark"] .v39-history-t
     });
     view.querySelectorAll('[data-devolver-order]').forEach(btn => {
       btn.addEventListener('click', () => repeatOrderFromHistory(btn.dataset.devolverOrder, 'DEVOLUCION'));
+    });
+    view.querySelectorAll('[data-delete-history-order]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const orderKey = btn.dataset.deleteHistoryOrder;
+        const { target, index } = findOrderByControlKey39(orderKey);
+        if(!target || index < 0) return;
+        const omLabel = String(target.om || 'sin OM').trim();
+        const movLabel = String(target.movimiento || 'PEDIDO').toUpperCase();
+        const execDelete = () => {
+          state.deletedOrderKeys = Array.isArray(state.deletedOrderKeys) ? state.deletedOrderKeys : [];
+          if(target.id) state.deletedOrderKeys.push(String(target.id));
+          if(target.om) state.deletedOrderKeys.push(`${target.om}_${target.centro || ''}_${target.createdAt || ''}`);
+          state.deletedOrderKeys.push(String(orderKey));
+          state.deletedOrderKeys = [...new Set(state.deletedOrderKeys)].slice(-500);
+          state.orderHistory.splice(index, 1);
+          if(state.controlEdits) delete state.controlEdits[orderKey];
+          if(state.reservasEdits){
+            Object.keys(state.reservasEdits).forEach(k => { if(k.startsWith(`${orderKey}_item_`)) delete state.reservasEdits[k]; });
+          }
+          if(typeof window.bmPruneOmProgramCache === 'function') window.bmPruneOmProgramCache();
+          save();
+          if(typeof updateControlBadge === 'function') updateControlBadge();
+          if(typeof updateHistoryBadgeV41 === 'function') updateHistoryBadgeV41();
+          if(typeof renderControl37 === 'function') renderControl37();
+          renderHistory37();
+          if(typeof window.updateOmOpenBadge === 'function') window.updateOmOpenBadge();
+          if(typeof window.renderOmWorkView === 'function') window.renderOmWorkView();
+          if(typeof window.renderOmDevolucionesView === 'function') window.renderOmDevolucionesView();
+          msg(`🗑️ Registro (${movLabel}${omLabel !== 'sin OM' ? ' · OM ' + omLabel : ''}) eliminado del historial.`);
+        };
+        if(typeof window.customConfirm === 'function'){
+          window.customConfirm(
+            `¿Eliminar este registro (${movLabel} · OM ${omLabel}) del historial?\n\nTambién se quitará de Solicitud y Reservas y de los movimientos de la OM.`,
+            execDelete,
+            null,
+            { title: 'Eliminar del Historial', okText: '🗑️ Sí, eliminar', okClass: 'btn danger' }
+          );
+        } else {
+          execDelete();
+        }
+      });
     });
     view.querySelectorAll('[data-copy-om]').forEach(btn => {
       btn.addEventListener('click', async () => {
@@ -11964,6 +12263,7 @@ html[data-theme="dark"] .v45-op-card.active{background:#1e293b}
       if(toolbar) toolbar.scrollIntoView({ behavior: 'smooth', block: 'center' });
       const fileInp = document.getElementById('stockFile');
       if(fileInp){
+        window.__bmStockPickerOpenedAt = Date.now();
         try{ fileInp.value = ''; fileInp.click(); }catch(_){}
       }
     });
@@ -16273,11 +16573,15 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
       draftLabel = '';
       if(typeof state !== 'undefined' && state){
         state.dailySchedule = { date:'', label:'', updatedAt:new Date().toISOString(), updatedBy:'', items:[], supMap:{} };
+        if(typeof window.bmPruneOmProgramCache === 'function') window.bmPruneOmProgramCache();
         if(typeof save === 'function') save();
       }
       renderModalPreview();
       renderScheduleBar();
-      if(typeof msg === 'function') msg('Programación del día eliminada.');
+      if(typeof window.renderOmWorkView === 'function') window.renderOmWorkView();
+      if(typeof window.renderOmDevolucionesView === 'function') window.renderOmDevolucionesView();
+      if(typeof window.updateOmOpenBadge === 'function') window.updateOmOpenBadge();
+      if(typeof msg === 'function') msg('Programación del día eliminada y lista de OMs sin movimientos limpiada.');
       return;
     }
 
@@ -16337,6 +16641,7 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
           items: draftItems.map(it => ({ ...it, fecha: dateVal })),
           supMap: draftSupMap
         };
+        if(typeof window.bmPruneOmProgramCache === 'function') window.bmPruneOmProgramCache();
         if(typeof window.bmSyncOmProgramCache === 'function') window.bmSyncOmProgramCache(state.dailySchedule);
         if(typeof save === 'function') save();
       }
@@ -16543,6 +16848,8 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   const normOm = v => String(v || '').trim().toUpperCase();
 
   let activeOm = '';
+  let omLastSearchQuery = '';
+  let omSearchError = '';
   let omCompFilter = 'ALL'; // 'ALL' | 'PEDIDO' | 'RECUPERO' | 'DEVOLUCION'
   let omDirSearch = '';
   let omDirStatusFilter = 'ALL'; // 'ALL' | 'ABIERTA' | 'CERRADA'
@@ -16634,9 +16941,34 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     activeOm = normOm(om);
   };
 
+  function pruneOmProgramCache(){
+    if(!state || typeof state !== 'object') return 0;
+    ensureOmStateStores();
+    const keep = new Set();
+    (state.dailySchedule?.items || []).forEach(it => { const k = normOm(it?.om); if(k) keep.add(k); });
+    (state.orderHistory || []).forEach(o => { const k = normOm(o?.om); if(k) keep.add(k); });
+    Object.keys(state.omLiquidations || {}).forEach(k => { const u = normOm(k); if(u) keep.add(u); });
+    Object.entries(state.omReservas || {}).forEach(([k, v]) => {
+      if(extractReservaString(v)){ const u = normOm(k); if(u) keep.add(u); }
+    });
+    let removed = 0;
+    Object.keys(state.omProgramCache || {}).forEach(k => {
+      if(!keep.has(normOm(k))){
+        delete state.omProgramCache[k];
+        removed++;
+      }
+    });
+    if(activeOm && !keep.has(activeOm)){
+      activeOm = '';
+    }
+    return removed;
+  }
+  window.bmPruneOmProgramCache = pruneOmProgramCache;
+
   function syncOmProgramCache(sched){
     if(!state || typeof state !== 'object') return;
     ensureOmStateStores();
+    pruneOmProgramCache();
     const list = Array.isArray(sched?.items) ? sched.items : (Array.isArray(state.dailySchedule?.items) ? state.dailySchedule.items : []);
     const now = new Date().toISOString();
     list.forEach(it => {
@@ -16777,17 +17109,6 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
       if(!e.lastActivity && it.fecha) e.lastActivity = it.fecha;
     });
 
-    Object.values(state?.omProgramCache || {}).forEach(it => {
-      const e = ensureEntry(it?.om);
-      if(!e) return;
-      if(!e.program) e.program = it;
-      if(!e.supervisor) e.supervisor = it.supervisor || it.responsableRaw || '';
-      if(!e.alimentador) e.alimentador = it.alimentador || '';
-      if(!e.unidad) e.unidad = it.unidad || '';
-      if(!e.conductor) e.conductor = it.conductor || '';
-      if(!e.centro) e.centro = it.centro || '';
-    });
-
     (state?.orderHistory || []).forEach(o => {
       const e = ensureEntry(o?.om);
       if(!e) return;
@@ -16809,8 +17130,20 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     });
 
     Object.keys(state?.omLiquidations || {}).forEach(k => ensureEntry(k));
+    Object.entries(state?.omReservas || {}).forEach(([k, v]) => {
+      if(extractReservaString(v)) ensureEntry(k);
+    });
 
     map.forEach((e, k) => {
+      const cached = state?.omProgramCache?.[k];
+      if(cached){
+        if(!e.program) e.program = cached;
+        if(!e.supervisor) e.supervisor = cached.supervisor || cached.responsableRaw || '';
+        if(!e.alimentador) e.alimentador = cached.alimentador || '';
+        if(!e.unidad) e.unidad = cached.unidad || '';
+        if(!e.conductor) e.conductor = cached.conductor || '';
+        if(!e.centro) e.centro = cached.centro || '';
+      }
       e.reserva = getOmUniqueReserva(k);
     });
 
@@ -17382,6 +17715,11 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
         items.splice(mov.itemIdx, 1);
         order.total = round3(items.reduce((a, x) => a + (Number(x.qty || x.CANT) || 0), 0));
       } else {
+        state.deletedOrderKeys = Array.isArray(state.deletedOrderKeys) ? state.deletedOrderKeys : [];
+        if(order.id) state.deletedOrderKeys.push(String(order.id));
+        if(order.om) state.deletedOrderKeys.push(`${order.om}_${order.centro || ''}_${order.createdAt || ''}`);
+        state.deletedOrderKeys.push(String(mov.orderKey));
+        state.deletedOrderKeys = [...new Set(state.deletedOrderKeys)].slice(-500);
         hist.splice(orderIdx, 1);
       }
 
@@ -17603,89 +17941,126 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     openPrintModal(`🗂️ LIQUIDACIÓN OM ${data.om}`, docHtml, `Liquidacion_OM_${data.om}.html`);
   }
 
+  function resolveOmFromSearchQuery(rawQuery){
+    const q = normOm(rawQuery);
+    if(!q) return { om: '', matchedBy: '', found: false };
+    const all = collectAllOms();
+    // 1. Exact OM match across history/program/liquidations/reservas
+    const exactOm = all.find(x => normOm(x.om) === q);
+    if(exactOm) return { om: exactOm.om, matchedBy: 'OM', found: true };
+
+    // 2. Exact Reserva SAP match in orderHistory, controlEdits, or omReservas
+    const editMap = state?.controlEdits || {};
+    const hist = Array.isArray(state?.orderHistory) ? state.orderHistory : [];
+    const sortedHist = hist.slice().sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+    for(const o of sortedHist){
+      if(!o || !o.om) continue;
+      const oIdx = hist.indexOf(o);
+      const orderKey = String(o.id || `${o.om || 'sinom'}_${o.centro || ''}_${o.createdAt || oIdx}`);
+      const edit = editMap[orderKey] || {};
+      const itemRes = Array.isArray(o.items) ? (o.items.find(it => it && String(it.reserva || '').trim())?.reserva || '') : '';
+      const r = normOm(edit.reserva !== undefined ? edit.reserva : (o.reserva || itemRes || ''));
+      if(r && r === q){
+        return { om: normOm(o.om), matchedBy: 'RESERVA', found: true };
+      }
+    }
+    for(const [omK, resV] of Object.entries(state?.omReservas || {})){
+      const r = normOm(extractReservaString(resV));
+      if(r && r === q){
+        return { om: normOm(omK), matchedBy: 'RESERVA', found: true };
+      }
+    }
+    const exactResAll = all.find(x => normOm(x.reserva) === q);
+    if(exactResAll) return { om: exactResAll.om, matchedBy: 'RESERVA', found: true };
+
+    // 3. Partial match on OM or Reserva SAP if unambiguous/most recent
+    const partialOm = all.find(x => normOm(x.om).includes(q));
+    if(partialOm) return { om: partialOm.om, matchedBy: 'OM', found: true };
+    const partialRes = all.find(x => normOm(x.reserva).includes(q));
+    if(partialRes) return { om: partialRes.om, matchedBy: 'RESERVA', found: true };
+
+    return { om: '', matchedBy: '', found: false };
+  }
+
+  function deleteOmFromHistory(om){
+    const key = normOm(om);
+    if(!key) return;
+    const exec = () => {
+      const hist = Array.isArray(state?.orderHistory) ? state.orderHistory : [];
+      state.deletedOrderKeys = Array.isArray(state.deletedOrderKeys) ? state.deletedOrderKeys : [];
+      const kept = [];
+      let removedCount = 0;
+      hist.forEach((o, idx) => {
+        if(o && normOm(o.om) === key){
+          removedCount++;
+          const ok = String(o.id || `${o.om || 'sinom'}_${o.centro || ''}_${o.createdAt || idx}`);
+          if(o.id) state.deletedOrderKeys.push(String(o.id));
+          state.deletedOrderKeys.push(`${o.om || ''}_${o.centro || ''}_${o.createdAt || ''}`);
+          state.deletedOrderKeys.push(ok);
+          if(state.controlEdits) delete state.controlEdits[ok];
+          if(state.reservasEdits){
+            Object.keys(state.reservasEdits).forEach(k => { if(k.startsWith(`${ok}_item_`)) delete state.reservasEdits[k]; });
+          }
+        } else {
+          kept.push(o);
+        }
+      });
+      state.orderHistory = kept;
+      state.deletedOrderKeys = [...new Set(state.deletedOrderKeys.filter(Boolean))].slice(-500);
+      state.deletedOms = state.deletedOms && typeof state.deletedOms === 'object' ? state.deletedOms : {};
+      state.deletedOms[key] = new Date().toISOString();
+      if(state.omLiquidations) delete state.omLiquidations[key];
+      if(state.omReservas) delete state.omReservas[key];
+      if(state.omProgramCache) delete state.omProgramCache[key];
+      if(state.dailySchedule && Array.isArray(state.dailySchedule.items)){
+        state.dailySchedule.items = state.dailySchedule.items.filter(it => normOm(it?.om) !== key);
+      }
+      activeOm = '';
+      omLastSearchQuery = '';
+      omSearchError = '';
+      devDraftMap = {};
+      lastGeneratedDevSapText = '';
+      if(typeof save === 'function') save();
+      if(typeof window.bmRefreshScheduleBar === 'function') window.bmRefreshScheduleBar();
+      if(typeof updateControlBadge === 'function') updateControlBadge();
+      if(typeof updateHistoryBadgeV41 === 'function') updateHistoryBadgeV41();
+      if(typeof renderControl37 === 'function') renderControl37();
+      if(typeof renderHistory37 === 'function') renderHistory37();
+      updateOmOpenBadge();
+      updateDevolucionesBadgeOm();
+      renderOmWorkView();
+      renderOmDevolucionesView();
+      if(typeof msg === 'function'){
+        msg(`🗑️ OM ${key} eliminada del historial (${removedCount} movimiento(s) borrados).`);
+      }
+    };
+    if(typeof window.customConfirm === 'function'){
+      window.customConfirm(
+        `¿Eliminar definitivamente la OM ${key} y todos sus movimientos del historial?\n\nSe borrará del Historial, Solicitud y Reservas y de Liquidación.`,
+        exec,
+        null,
+        { title: `Eliminar OM ${key}`, okText: '🗑️ Sí, eliminar OM', okClass: 'btn danger' }
+      );
+    } else {
+      exec();
+    }
+  }
+
   function renderOmWorkView(){
     const view = document.getElementById('omWorkView');
     if(!view) return;
 
-    const allOms = collectAllOms();
-    if(!activeOm){
-      const curOmInput = normOm(document.getElementById('omPedido')?.value);
-      if(curOmInput && allOms.some(x => x.om === curOmInput)) activeOm = curOmInput;
-    }
-
     const activeData = activeOm ? getOmWorkData(activeOm) : null;
-
-    const datalistHtml = `
-      <datalist id="bmOmWorkAllDatalist">
-        ${allOms.map(x => `<option value="${esc(x.om)}">${esc([x.status, x.reserva ? 'Res ' + x.reserva : '', x.program?.description || '', x.alimentador].filter(Boolean).join(' · '))}</option>`).join('')}
-      </datalist>`;
 
     let bodyHtml = '';
 
     if(!activeData){
-      const q = omDirSearch.trim().toLowerCase();
-      const filteredDir = allOms.filter(x => {
-        if(omDirStatusFilter !== 'ALL' && x.status !== omDirStatusFilter) return false;
-        if(q){
-          const hay = `${x.om} ${x.reserva || ''} ${x.program?.description || ''} ${x.supervisor} ${x.alimentador} ${x.unidad} ${x.conductor}`.toLowerCase();
-          if(!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
       bodyHtml = `
-        <div class="om-section-card">
-          <div class="om-section-head">
-            <h3>📋 Órdenes de Trabajo (Programa + Movimientos registrados)</h3>
-            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-              <button type="button" class="hist-pill ${omDirStatusFilter==='ALL'?'active':''}" data-om-dir-st="ALL">Todas (${allOms.length})</button>
-              <button type="button" class="hist-pill ${omDirStatusFilter==='ABIERTA'?'active':''}" data-om-dir-st="ABIERTA">🟢 Abiertas (${allOms.filter(x=>x.status==='ABIERTA').length})</button>
-              <button type="button" class="hist-pill ${omDirStatusFilter==='CERRADA'?'active':''}" data-om-dir-st="CERRADA">🔒 Cerradas (${allOms.filter(x=>x.status==='CERRADA').length})</button>
-            </div>
-          </div>
-          <div style="margin-bottom:12px">
-            <input id="bmOmDirSearchInput" type="search" value="${esc(omDirSearch)}" placeholder="Filtrar lista por OM, reserva, descripción, responsable, alimentador o unidad..." style="width:100%;max-width:460px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text);font-size:13px">
-          </div>
-          <div class="v39-table">
-            <table>
-              <thead>
-                <tr>
-                  <th>OM</th>
-                  <th>RESERVA SAP</th>
-                  <th>DESCRIPCIÓN DEL TRABAJO</th>
-                  <th>RESPONSABLE</th>
-                  <th>ALIM.</th>
-                  <th>UNIDAD</th>
-                  <th>SOLICITADO</th>
-                  <th>RECUPERO</th>
-                  <th>DEVUELTO (-)</th>
-                  <th>ESTADO LIQUIDACIÓN</th>
-                  <th style="text-align:center">ACCIÓN</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${filteredDir.map(x => `
-                  <tr>
-                    <td><button type="button" class="btn secondary" data-om-pick="${esc(x.om)}" style="padding:4px 9px;font-weight:800;font-family:monospace">${esc(x.om)}</button></td>
-                    <td style="font-family:monospace;font-weight:800">${esc(x.reserva || '---')}</td>
-                    <td><b>${esc(x.program?.description || 'Sin descripción en programa')}</b></td>
-                    <td>${esc(formatEncargadoShort(x.supervisor) || '---')}</td>
-                    <td>${esc(x.alimentador || '---')}</td>
-                    <td>${esc(x.unidad || '---')}</td>
-                    <td style="text-align:right;font-weight:800">${esc(fmt3(x.pedQty))}</td>
-                    <td style="text-align:right;font-weight:800;color:#7e22ce">${esc(fmt3(x.recQty))}</td>
-                    <td style="text-align:right;font-weight:800;color:#b91c1c">${x.devQty > 0 ? esc(fmt3(x.devQty, true)) : '0.000'}</td>
-                    <td>
-                      <span class="om-status-pill ${x.status==='CERRADA'?'closed':'open'}">${x.status==='CERRADA'?'🔒 CERRADA':'🟢 ABIERTA'}</span>
-                    </td>
-                    <td style="text-align:center">
-                      <button type="button" class="btn primary" data-om-pick="${esc(x.om)}" style="padding:5px 12px;font-size:12px;font-weight:700">📂 Abrir OM</button>
-                    </td>
-                  </tr>`).join('')}
-              </tbody>
-            </table>
-            ${!filteredDir.length ? '<div class="v39-empty">No hay OMs registradas aún. Carga el Programa de trabajo o registra un pedido con N° de OM.</div>' : ''}
-          </div>
+        <div class="om-section-card" style="text-align:center;padding:34px 20px">
+          ${omSearchError ? `<div style="margin:0 auto 14px;max-width:560px;padding:10px 14px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-weight:700;font-size:13px">${esc(omSearchError)}</div>` : ''}
+          <div style="font-size:28px;margin-bottom:8px">🔍</div>
+          <h3 style="margin:0 0 6px;font-size:16px">Busca una OM o N° de Reserva SAP en el Historial</h3>
+          <p class="small" style="margin:0 auto;max-width:560px;color:var(--muted)">Ingresa arriba el N° de <b>Orden de Trabajo (OM)</b> o el N° de <b>Reserva SAP</b> para consultar todo el material solicitado, recuperos y devoluciones del historial, realizar el cuadre y cerrar la liquidación.</p>
         </div>`;
     } else {
       const d = activeData;
@@ -17719,6 +18094,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
               ` : `
                 <button type="button" class="btn primary" id="bmOmReopenBtn" style="padding:7px 12px;font-size:12.5px;background:#b45309;border-color:#b45309;font-weight:800" title="Reabrir la OM para regularizar materiales">🔓 Abrir liquidación (Regularizar)</button>
               `}
+              <button type="button" class="btn secondary" id="bmOmDeleteHistoryBtn" style="padding:7px 10px;font-size:12px;color:#b91c1c;border-color:#fca5a5;font-weight:700" title="Eliminar esta OM y sus movimientos del historial">🗑️ Borrar OM</button>
             </div>
           </div>
         </div>
@@ -17818,13 +18194,13 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
         </div>`;
     }
 
+    const searchBoxVal = activeData ? (omLastSearchQuery || activeOm) : omLastSearchQuery;
     view.innerHTML = `
-      ${datalistHtml}
       <div class="om-shell">
         <div class="om-head">
           <div>
             <h2>🗂️ Orden de Trabajo (OM) y Liquidación de Materiales</h2>
-            <p class="small">Busca una OM para ver sus componentes y movimientos SAP, gestionar su Reserva única, cargar programa de trabajo y cerrar o abrir liquidación.</p>
+            <p class="small">Busca por N° de OM o N° de Reserva SAP en el historial para revisar sus materiales asignados, generar devoluciones y cerrar liquidación.</p>
           </div>
           <div class="om-actions-top">
             <button type="button" class="btn secondary" id="bmOmLoadProgramBtn">📅 Cargar programa de trabajo</button>
@@ -17835,13 +18211,9 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
 
         <div class="om-finder-card">
           <div class="om-finder-row">
-            <input id="bmOmWorkSearchInput" list="bmOmWorkAllDatalist" value="${esc(activeOm)}" placeholder="Ingresa o pega el N° de OM (Ej.: 6000025680)...">
-            <button type="button" class="btn primary" id="bmOmWorkFindBtn" style="font-weight:800;padding:10px 18px">🔍 Buscar OM</button>
-            <select id="bmOmWorkQuickSelect" title="Elegir una Orden de Trabajo">
-              <option value="">-- Seleccionar OM (${allOms.length}) --</option>
-              ${allOms.map(x => `<option value="${esc(x.om)}" ${x.om === activeOm ? 'selected' : ''}>${x.status === 'CERRADA' ? '🔒' : '🟢'} ${esc(x.om)}${x.reserva ? ' · Res ' + esc(x.reserva) : ''}${x.program?.description ? ' · ' + esc(x.program.description.slice(0, 38)) : ''}${x.ordersCount ? ' (' + x.ordersCount + ' mov)' : ''}</option>`).join('')}
-            </select>
-            ${activeOm ? `<button type="button" class="btn secondary" id="bmOmWorkClearBtn" title="Limpiar selección de OM">✕ Limpiar</button>` : ''}
+            <input id="bmOmWorkSearchInput" value="${esc(searchBoxVal)}" placeholder="Ingresa N° de OM o N° de Reserva SAP (Ej.: 6000012345 o 10004589)...">
+            <button type="button" class="btn primary" id="bmOmWorkFindBtn" style="font-weight:800;padding:10px 18px">🔍 Buscar en Historial</button>
+            ${(activeOm || omLastSearchQuery) ? `<button type="button" class="btn secondary" id="bmOmWorkClearBtn" title="Limpiar búsqueda">✕ Limpiar</button>` : ''}
           </div>
         </div>
 
@@ -17849,25 +18221,39 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
       </div>`;
 
     const runSearch = () => {
-      const val = normOm(document.getElementById('bmOmWorkSearchInput')?.value);
-      if(!val){ activeOm = ''; renderOmWorkView(); return; }
-      activeOm = val;
+      const raw = document.getElementById('bmOmWorkSearchInput')?.value || '';
+      const val = normOm(raw);
+      omLastSearchQuery = val;
+      if(!val){
+        activeOm = '';
+        omSearchError = '';
+        renderOmWorkView();
+        return;
+      }
+      const res = resolveOmFromSearchQuery(val);
+      if(!res.found){
+        activeOm = '';
+        omSearchError = `No se encontraron movimientos ni programación en el historial para "${val}".`;
+        renderOmWorkView();
+        return;
+      }
+      activeOm = res.om;
+      omSearchError = '';
       omCompFilter = 'ALL';
       lastGeneratedDevSapText = '';
       renderOmWorkView();
+      if(res.matchedBy === 'RESERVA' && typeof msg === 'function'){
+        msg(`🔎 Reserva ${val} encontrada → OM ${res.om}.`);
+      }
     };
     document.getElementById('bmOmWorkFindBtn')?.addEventListener('click', runSearch);
     document.getElementById('bmOmWorkSearchInput')?.addEventListener('keydown', e => {
       if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
     });
-    document.getElementById('bmOmWorkQuickSelect')?.addEventListener('change', e => {
-      activeOm = normOm(e.target.value);
-      omCompFilter = 'ALL';
-      lastGeneratedDevSapText = '';
-      renderOmWorkView();
-    });
     document.getElementById('bmOmWorkClearBtn')?.addEventListener('click', () => {
       activeOm = '';
+      omLastSearchQuery = '';
+      omSearchError = '';
       lastGeneratedDevSapText = '';
       renderOmWorkView();
     });
@@ -17875,36 +18261,11 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
       document.getElementById('bmOpenScheduleBtn')?.click();
     });
 
-    view.querySelectorAll('[data-om-pick]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeOm = normOm(btn.getAttribute('data-om-pick'));
-        omCompFilter = 'ALL';
-        lastGeneratedDevSapText = '';
-        renderOmWorkView();
-      });
-    });
-
-    view.querySelectorAll('[data-om-dir-st]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        omDirStatusFilter = btn.getAttribute('data-om-dir-st') || 'ALL';
-        renderOmWorkView();
-      });
-    });
-    const dirInp = document.getElementById('bmOmDirSearchInput');
-    dirInp?.addEventListener('input', e => {
-      omDirSearch = e.target.value;
-      renderOmWorkView();
-      const next = document.getElementById('bmOmDirSearchInput');
-      if(next){
-        next.focus();
-        next.selectionStart = next.selectionEnd = next.value.length;
-      }
-    });
-
     if(!activeData) return;
 
     document.getElementById('bmOmExportExcelBtn')?.addEventListener('click', () => exportOmExcel(activeData));
     document.getElementById('bmOmPrintBtn')?.addEventListener('click', () => printOmLiquidation(activeData));
+    document.getElementById('bmOmDeleteHistoryBtn')?.addEventListener('click', () => deleteOmFromHistory(activeData.om));
     document.getElementById('bmOmCloseBtn')?.addEventListener('click', () => toggleOmLiquidationState(activeData.om, 'CERRADA'));
     document.getElementById('bmOmReopenBtn')?.addEventListener('click', () => toggleOmLiquidationState(activeData.om, 'ABIERTA'));
     document.getElementById('bmOmReopenBtnInline')?.addEventListener('click', () => toggleOmLiquidationState(activeData.om, 'ABIERTA'));
@@ -18216,7 +18577,12 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     const runDevSearch = () => {
       const val = normOm(document.getElementById('bmDevOmSearchInput')?.value);
       if(!val){ activeOm = ''; devDirectFromOm = false; renderOmDevolucionesView(); return; }
-      activeOm = val;
+      const res = resolveOmFromSearchQuery(val);
+      if(!res.found){
+        if(typeof msg === 'function') msg(`No se encontraron movimientos para la OM o Reserva "${val}".`, true);
+        return;
+      }
+      activeOm = res.om;
       devDirectFromOm = false;
       lastGeneratedDevSapText = '';
       renderOmDevolucionesView();
@@ -18411,6 +18777,8 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   window.updateDevolucionesBadge = updateDevolucionesBadgeOm;
   window.openOmWorkViewAt = om => {
     activeOm = normOm(om);
+    omLastSearchQuery = activeOm;
+    omSearchError = '';
     omCompFilter = 'ALL';
     lastGeneratedDevSapText = '';
     if(typeof showView === 'function') showView('omWorkView');
