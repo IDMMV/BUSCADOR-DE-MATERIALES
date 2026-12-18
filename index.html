@@ -1240,8 +1240,8 @@ body.bm-authenticated #enterpriseLoginOverlay {
 <div class="bm-sidebar-hover-zone" id="bmSidebarHoverZone" aria-hidden="true"></div>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
-<div class="side-title">MÓDULOS</div>
-<nav class="side-nav">
+<div class="side-title"><span>MÓDULOS</span><button type="button" class="side-reorder-toggle" id="bmSidebarOrderBtn" title="Ordenar pestañas de la barra lateral">⇅ Ordenar</button></div>
+<nav class="side-nav" id="sidebarNav">
 <button class="side-btn active" data-view="searchView">🔎 Buscar materiales</button>
 <button class="side-btn" data-view="orderView">📋 Pedido de materiales <span class="side-count" id="sideCartCount">0</span></button>
 <button class="side-btn" data-view="controlView">📑 Solicitud y Reservas <span class="side-count hidden" id="controlNewCount">0</span></button>
@@ -1565,7 +1565,7 @@ function normalizeDailySchedule(ds){
     supMap
   };
 }
-function migrateState(x){x=x&&Array.isArray(x.materials)?x:clone(BASE_DATA);let baseByCode=new Map(BASE_DATA.materials.map(m=>[String(m.code),m]));x.materials.forEach(m=>{m.unit=normalizedUnit(m);let b=baseByCode.get(String(m.code));let own=Array.isArray(m.aliases)?m.aliases:[];let fallbackImg=(b&&String(b.image||'').trim())||EMBEDDED_IMAGE_BY_CODE.get(String(m.code))||'';if(b){let fresh=Array.isArray(b.aliases)?b.aliases:[];let sourceAliases=m._aliasesEdited?own:[...own,...fresh];m.aliases=[...new Set(sourceAliases.map(a=>String(a).trim().toUpperCase()).filter(a=>a&&!['3','UND','UN','L','0','10','GG01'].includes(a)))];if(!m.description)m.description=b.description;}else{m.aliases=[...new Set(own.map(a=>String(a).trim().toUpperCase()).filter(Boolean))];}if(m._imageDeleted){m.image='';m.driveUrl='';m.driveFileId='';}else if(!m._imageCustom&&fallbackImg&&(/\?v=461$/i.test(fallbackImg)||(isBuiltInCatalogImg(m.image)&&(!String(m.driveUrl||'').trim()||/^\/material-images\//i.test(String(m.image||'')))))){if(m.image!==fallbackImg){m.image=fallbackImg;if(/\?v=461$/i.test(fallbackImg)){m.imageDriveUrl=fallbackImg;m.driveUrl='';}else{m._imagePendingDrive=true;}}}});for(let b of BASE_DATA.materials){if(!x.materials.some(m=>String(m.code)===String(b.code))){let nb=clone(b);if(!nb._imageDeleted&&!nb._imageCustom&&isBuiltInCatalogImg(nb.image)){const embImg=EMBEDDED_IMAGE_BY_CODE.get(String(nb.code));if(embImg&&nb.image!==embImg)nb.image=embImg;}x.materials.push(nb);}}x.supervisors=Array.isArray(x.supervisors)?[...new Set(x.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))]:[];x.supervisorInitials={...DEFAULT_SUPERVISOR_INITIALS,...(x.supervisorInitials||{})};x.supervisors.forEach(n=>{if(!x.supervisorInitials[n])x.supervisorInitials[n]=deriveInitials(n)});x.units=Array.isArray(x.units)?[...new Set(x.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:(Array.isArray(BASE_DATA.units)?[...BASE_DATA.units]:[]);x.deletedUnits=Array.isArray(x.deletedUnits)?[...new Set(x.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100):[];x.deletedOrderKeys=Array.isArray(x.deletedOrderKeys)?[...new Set(x.deletedOrderKeys.map(k=>String(k||'').trim()).filter(Boolean))].slice(-500):[];x.deletedOms=(x.deletedOms&&typeof x.deletedOms==='object'&&!Array.isArray(x.deletedOms))?x.deletedOms:{};x.templates=Array.isArray(x.templates)?x.templates:[];x.dailySchedule=normalizeDailySchedule(x.dailySchedule);x.omLiquidations=(x.omLiquidations&&typeof x.omLiquidations==='object'&&!Array.isArray(x.omLiquidations))?x.omLiquidations:{};x.omProgramCache=(x.omProgramCache&&typeof x.omProgramCache==='object'&&!Array.isArray(x.omProgramCache))?x.omProgramCache:{};x.omReservas=(x.omReservas&&typeof x.omReservas==='object'&&!Array.isArray(x.omReservas))?x.omReservas:{};x.userAccounts=Array.isArray(x.userAccounts)?x.userAccounts:[];x.deletedUserIds=Array.isArray(x.deletedUserIds)?x.deletedUserIds:[];x.authLogs=Array.isArray(x.authLogs)?x.authLogs:[];x.authSettings={...(x.authSettings&&typeof x.authSettings==='object'?x.authSettings:{}),requireLogin:true,allowGuest:false};return x}
+function migrateState(x){x=x&&Array.isArray(x.materials)?x:clone(BASE_DATA);let baseByCode=new Map(BASE_DATA.materials.map(m=>[String(m.code),m]));x.materials.forEach(m=>{m.unit=normalizedUnit(m);let b=baseByCode.get(String(m.code));let own=Array.isArray(m.aliases)?m.aliases:[];let fallbackImg=(b&&String(b.image||'').trim())||EMBEDDED_IMAGE_BY_CODE.get(String(m.code))||'';if(b){let fresh=Array.isArray(b.aliases)?b.aliases:[];let sourceAliases=m._aliasesEdited?own:[...own,...fresh];m.aliases=[...new Set(sourceAliases.map(a=>String(a).trim().toUpperCase()).filter(a=>a&&!['3','UND','UN','L','0','10','GG01'].includes(a)))];if(!m.description)m.description=b.description;}else{m.aliases=[...new Set(own.map(a=>String(a).trim().toUpperCase()).filter(Boolean))];}if(m._imageDeleted){m.image='';m.driveUrl='';m.driveFileId='';}else if(!m._imageCustom&&fallbackImg&&(/\?v=461$/i.test(fallbackImg)||(isBuiltInCatalogImg(m.image)&&(!String(m.driveUrl||'').trim()||/^\/material-images\//i.test(String(m.image||'')))))){if(m.image!==fallbackImg){m.image=fallbackImg;if(/\?v=461$/i.test(fallbackImg)){m.imageDriveUrl=fallbackImg;m.driveUrl='';}else{m._imagePendingDrive=true;}}}});for(let b of BASE_DATA.materials){if(!x.materials.some(m=>String(m.code)===String(b.code))){let nb=clone(b);if(!nb._imageDeleted&&!nb._imageCustom&&isBuiltInCatalogImg(nb.image)){const embImg=EMBEDDED_IMAGE_BY_CODE.get(String(nb.code));if(embImg&&nb.image!==embImg)nb.image=embImg;}x.materials.push(nb);}}x.supervisors=Array.isArray(x.supervisors)?[...new Set(x.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))]:[];x.supervisorInitials={...DEFAULT_SUPERVISOR_INITIALS,...(x.supervisorInitials||{})};x.supervisors.forEach(n=>{if(!x.supervisorInitials[n])x.supervisorInitials[n]=deriveInitials(n)});x.units=Array.isArray(x.units)?[...new Set(x.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))]:(Array.isArray(BASE_DATA.units)?[...BASE_DATA.units]:[]);x.deletedUnits=Array.isArray(x.deletedUnits)?[...new Set(x.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100):[];x.deletedOrderKeys=Array.isArray(x.deletedOrderKeys)?[...new Set(x.deletedOrderKeys.map(k=>String(k||'').trim()).filter(Boolean))].slice(-500):[];x.deletedOms=(x.deletedOms&&typeof x.deletedOms==='object'&&!Array.isArray(x.deletedOms))?x.deletedOms:{};x.templates=Array.isArray(x.templates)?x.templates:[];x.dailySchedule=normalizeDailySchedule(x.dailySchedule);x.omLiquidations=(x.omLiquidations&&typeof x.omLiquidations==='object'&&!Array.isArray(x.omLiquidations))?x.omLiquidations:{};x.omProgramCache=(x.omProgramCache&&typeof x.omProgramCache==='object'&&!Array.isArray(x.omProgramCache))?x.omProgramCache:{};x.omReservas=(x.omReservas&&typeof x.omReservas==='object'&&!Array.isArray(x.omReservas))?x.omReservas:{};x.sidebarOrder=Array.isArray(x.sidebarOrder)?[...new Set(x.sidebarOrder.map(v=>String(v||'').trim()).filter(Boolean))]:[];x.sidebarOrderUpdatedAt=String(x.sidebarOrderUpdatedAt||'');x.sidebarOrderByUser=(x.sidebarOrderByUser&&typeof x.sidebarOrderByUser==='object'&&!Array.isArray(x.sidebarOrderByUser))?x.sidebarOrderByUser:{};x.userAccounts=Array.isArray(x.userAccounts)?x.userAccounts:[];x.deletedUserIds=Array.isArray(x.deletedUserIds)?x.deletedUserIds:[];x.authLogs=Array.isArray(x.authLogs)?x.authLogs:[];x.authSettings={...(x.authSettings&&typeof x.authSettings==='object'?x.authSettings:{}),requireLogin:true,allowGuest:false};return x}
 function load(){try{const raw=localStorage.getItem(KEY);const parsed=raw?JSON.parse(raw):null;const migrated=migrateState(parsed);try{const listsRaw=localStorage.getItem(ADMIN_LISTS_KEY);const lists=listsRaw?JSON.parse(listsRaw):null;if(lists&&typeof lists==='object'&&String(lists.updatedAt||'')>String(migrated._listsUpdatedAt||'')){if(Array.isArray(lists.units))migrated.units=[...new Set(lists.units.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))];if(Array.isArray(lists.deletedUnits))migrated.deletedUnits=[...new Set(lists.deletedUnits.map(u=>String(u||'').trim().toUpperCase()).filter(Boolean))].slice(-100);if(Array.isArray(lists.supervisors)&&lists.supervisors.length)migrated.supervisors=[...new Set(lists.supervisors.map(s=>String(s||'').trim().toUpperCase()).filter(Boolean))];if(lists.supervisorInitials&&typeof lists.supervisorInitials==='object')migrated.supervisorInitials={...migrated.supervisorInitials,...lists.supervisorInitials};migrated._listsUpdatedAt=lists.updatedAt;}}catch(_){}try{const schedRaw=localStorage.getItem(SCHEDULE_CACHE_KEY);const sched=schedRaw?JSON.parse(schedRaw):null;if(sched&&typeof sched==='object'&&String(sched.updatedAt||'')>String(migrated.dailySchedule?.updatedAt||'')){migrated.dailySchedule=normalizeDailySchedule(sched);}}catch(_){}if(raw){try{localStorage.setItem(KEY,JSON.stringify(migrated))}catch(_){}}return migrated}catch{return migrateState(clone(BASE_DATA))}}
 function save(){state=migrateState(state);try{localStorage.setItem(ADMIN_LISTS_KEY,JSON.stringify({units:state.units,deletedUnits:state.deletedUnits||[],supervisors:state.supervisors,supervisorInitials:state.supervisorInitials,updatedAt:state._listsUpdatedAt||new Date().toISOString()}));}catch(_){}try{localStorage.setItem(SCHEDULE_CACHE_KEY,JSON.stringify(state.dailySchedule));}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(state));}catch(_e){try{if(Array.isArray(state.materials)){const baseMap=new Map((BASE_DATA?.materials||[]).map(b=>[String(b.code),b]));state.materials.forEach(m=>{if(m&&typeof m.image==='string'&&m.image.startsWith('data:image/')){if(m.driveUrl&&!m._imagePendingDrive){m.image=m.driveUrl;}else if(!m._imageCustom){const b=baseMap.get(String(m.code));if(b?.image)m.image=b.image;}}});}localStorage.setItem(KEY,JSON.stringify(state));}catch(__){try{const compactCopy={...state,authLogs:Array.isArray(state.authLogs)?state.authLogs.slice(0,100):[]};localStorage.setItem(KEY,JSON.stringify(compactCopy));}catch(___){}}}if(typeof queueSync==='function')queueSync('app');if(typeof scheduleDriveSync==='function')scheduleDriveSync(800,'app');}function fill(el,a){let cur=el.value;el.innerHTML=a.map(x=>`<option>${esc(x)}</option>`).join('');if(a.includes(cur))el.value=cur}function localISODate(){let d=new Date(),off=d.getTimezoneOffset();return new Date(d.getTime()-off*60000).toISOString().slice(0,10)}
 function showView(id){
@@ -4514,6 +4514,7 @@ function renderRecoveredData(){
     const editingOm=omView && document.activeElement && omView.contains(document.activeElement) && document.activeElement.matches('input,select,textarea');
     if(!editingOm && typeof window.renderOmWorkView==='function')window.renderOmWorkView();
   }catch(e){console.warn('renderOmWorkView',e)}
+  try{if(typeof window.bmApplySyncedSidebarOrder==='function')window.bmApplySyncedSidebarOrder()}catch(e){console.warn('bmApplySyncedSidebarOrder',e)}
 }
 
 function mergeAppStateSafely(localState, remoteState){
@@ -4649,6 +4650,28 @@ function mergeAppStateSafely(localState, remoteState){
     if(!keepCacheOms.has(String(k || '').trim().toUpperCase())) delete mergedProg[k];
   });
   remote.omProgramCache = mergedProg;
+
+  const localSideTs = String(local.sidebarOrderUpdatedAt || '');
+  const remoteSideTs = String(remote.sidebarOrderUpdatedAt || '');
+  if(localSideTs > remoteSideTs && Array.isArray(local.sidebarOrder)){
+    remote.sidebarOrder = [...local.sidebarOrder];
+    remote.sidebarOrderUpdatedAt = localSideTs;
+  } else if(!Array.isArray(remote.sidebarOrder)){
+    remote.sidebarOrder = Array.isArray(local.sidebarOrder) ? [...local.sidebarOrder] : [];
+    remote.sidebarOrderUpdatedAt = localSideTs || remoteSideTs || '';
+  }
+
+  const mergedSideByUser = { ...(remote.sidebarOrderByUser && typeof remote.sidebarOrderByUser === 'object' ? remote.sidebarOrderByUser : {}) };
+  if(local.sidebarOrderByUser && typeof local.sidebarOrderByUser === 'object'){
+    Object.entries(local.sidebarOrderByUser).forEach(([uname, lEntry]) => {
+      if(!uname || !lEntry || !Array.isArray(lEntry.order)) return;
+      const rEntry = mergedSideByUser[uname];
+      if(!rEntry || String(lEntry.updatedAt || '') >= String(rEntry.updatedAt || '')){
+        mergedSideByUser[uname] = { order: [...lEntry.order], updatedAt: String(lEntry.updatedAt || '') };
+      }
+    });
+  }
+  remote.sidebarOrderByUser = mergedSideByUser;
 
   return remote;
 }
@@ -14033,14 +14056,19 @@ html[data-theme="dark"] .v47-force-pw-box{background:#451a03;color:#fde68a;borde
       if(!prev || String(u.updatedAt || '') >= String(prev.updatedAt || '')){
         if(prev && prev.id !== id) byId.delete(prev.id);
         if(prev && prev.username && prev.username !== uname) byUsername.delete(prev.username);
+        const keepPrevSide = prev && String(prev.sidebarOrderUpdatedAt || '') > String(u.sidebarOrderUpdatedAt || '');
         const clean = normalizeMasterAdminUser({
           ...u,
           id,
           username: uname,
-          email: String(u.email || '').trim().toLowerCase()
+          email: String(u.email || '').trim().toLowerCase(),
+          ...(keepPrevSide && Array.isArray(prev.sidebarOrder) ? { sidebarOrder: prev.sidebarOrder, sidebarOrderUpdatedAt: prev.sidebarOrderUpdatedAt } : {})
         });
         byId.set(id, clean);
         byUsername.set(clean.username, clean);
+      } else if(prev && Array.isArray(u.sidebarOrder) && String(u.sidebarOrderUpdatedAt || '') > String(prev.sidebarOrderUpdatedAt || '')){
+        prev.sidebarOrder = u.sidebarOrder;
+        prev.sidebarOrderUpdatedAt = u.sidebarOrderUpdatedAt;
       }
     };
     (state.userAccounts || []).forEach(applyUser);
@@ -14426,6 +14454,8 @@ html[data-theme="dark"] .v47-force-pw-box{background:#451a03;color:#fde68a;borde
       isDefaultSeed: Boolean(user.isDefaultSeed),
       defaultCenter: user.defaultCenter || '',
       defaultSupervisor: user.defaultSupervisor || '',
+      sidebarOrder: Array.isArray(user.sidebarOrder) ? user.sidebarOrder : [],
+      sidebarOrderUpdatedAt: user.sidebarOrderUpdatedAt || '',
       loggedInAt: new Date().toISOString()
     };
     try{
@@ -14434,6 +14464,7 @@ html[data-theme="dark"] .v47-force-pw-box{background:#451a03;color:#fde68a;borde
     }catch(_){}
     applyAuthBodyState(payload);
     updateUserSessionUI();
+    try{ if(typeof window.bmApplySyncedSidebarOrder === 'function') window.bmApplySyncedSidebarOrder(payload); }catch(_){}
     startInactivityWatcher();
   }
 
@@ -16792,17 +16823,30 @@ html[data-theme="dark"] .bm-ds-card h4{color:#93c5fd}
 })();
 </script>
 <style id="v50OmWorkStyles">
-#omWorkView .om-shell,#reservasView .om-shell{margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 4px 20px -2px rgba(0,0,0,0.05)}
+#omWorkView .om-shell,#reservasView .om-shell{margin:16px 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:0 4px 20px -2px rgba(0,0,0,0.05);box-sizing:border-box;max-width:100%}
 #omWorkView .om-head,#reservasView .om-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
 #omWorkView .om-head h2,#reservasView .om-head h2{margin:0;font-size:19px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px}
 #omWorkView .om-head p,#reservasView .om-head p{margin:3px 0 0;color:var(--muted);font-size:12.5px}
 #omWorkView .om-actions-top,#reservasView .om-actions-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #omWorkView .om-finder-card,#reservasView .om-finder-card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:12px}
-#omWorkView .om-finder-row,#reservasView .om-finder-row{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
-#omWorkView .om-finder-row input,#reservasView .om-finder-row input{flex:1 1 240px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700}
+#omWorkView .om-finder-row,#reservasView .om-finder-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#omWorkView .om-search-wrap{position:relative;flex:1 1 280px;min-width:220px}
+#omWorkView .om-search-wrap input{width:100%;box-sizing:border-box;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700}
+#omWorkView .om-live-dropdown{position:absolute;left:0;right:0;top:calc(100% + 5px);z-index:120;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 30px rgba(15,23,42,0.16);max-height:300px;overflow-y:auto;padding:4px}
+#omWorkView .om-live-item{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13px}
+#omWorkView .om-live-item:hover,#omWorkView .om-live-item.active{background:rgba(29,112,184,0.11)}
+#omWorkView .om-live-main{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+#omWorkView .om-live-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:900;font-size:13.5px;white-space:nowrap}
+#omWorkView .om-live-desc{color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#omWorkView .om-live-meta{display:flex;align-items:center;gap:6px;flex-shrink:0;font-size:11.5px;font-weight:700;color:var(--muted)}
+#omWorkView .om-live-res{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:2px 6px;color:var(--text)}
+#omWorkView .om-live-empty{padding:9px 11px;font-size:12.5px;color:var(--muted)}
+html[data-theme="dark"] #omWorkView .om-live-dropdown{box-shadow:0 12px 30px rgba(0,0,0,0.45)}
+html[data-theme="dark"] #omWorkView .om-live-item:hover,html[data-theme="dark"] #omWorkView .om-live-item.active{background:rgba(59,130,246,0.2)}
+#reservasView .om-finder-row input{flex:1 1 240px;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:14px;font-weight:700}
 #omWorkView .om-finder-row select,#reservasView .om-finder-row select{flex:1 1 260px;max-width:420px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);font-size:13px;font-weight:700}
 #omWorkView .om-sap-cab,#reservasView .om-sap-cab{border:1px solid var(--line);border-radius:14px;padding:13px 16px;background:rgba(29,112,184,0.03);margin-bottom:14px}
-#omWorkView .om-sap-cab-top,#reservasView .om-sap-cab-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#omWorkView .om-sap-cab-top,#reservasView .om-sap-cab-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 #omWorkView .om-code-title,#reservasView .om-code-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 #omWorkView .om-sap-tag,#reservasView .om-sap-tag{background:#0f2942;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:6px;letter-spacing:.03em}
 #omWorkView .om-num-badge,#reservasView .om-num-badge{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:18px;font-weight:900;color:var(--text)}
@@ -16847,10 +16891,13 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   };
   const normOm = v => String(v || '').trim().toUpperCase();
 
-  let activeOm = '';
+  const OM_WORK_STICKY_KEY = 'bm_om_work_sticky';
+  let activeWorkOm = '';
+  let activeDevOm = '';
   let omLastSearchQuery = '';
   let omSearchError = '';
   let omCompFilter = 'ALL'; // 'ALL' | 'PEDIDO' | 'RECUPERO' | 'DEVOLUCION'
+  let omSuggestIndex = -1;
   let omDirSearch = '';
   let omDirStatusFilter = 'ALL'; // 'ALL' | 'ABIERTA' | 'CERRADA'
   let devDirSearch = '';
@@ -16858,6 +16905,33 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   let devDraftMap = {}; // { [code]: { selected: bool, qty: string, centro: '1003'|'1004' } }
   let lastGeneratedDevSapText = '';
   let devDirectFromOm = false;
+
+  function persistOmWorkSession(){
+    try{
+      if(typeof sessionStorage !== 'undefined'){
+        sessionStorage.setItem(OM_WORK_STICKY_KEY, JSON.stringify({
+          om: activeWorkOm,
+          query: omLastSearchQuery,
+          filter: omCompFilter
+        }));
+      }
+    }catch(_){}
+  }
+
+  function restoreOmWorkSession(){
+    try{
+      if(typeof sessionStorage === 'undefined') return;
+      const raw = sessionStorage.getItem(OM_WORK_STICKY_KEY);
+      if(!raw) return;
+      const parsed = JSON.parse(raw);
+      if(parsed && typeof parsed === 'object'){
+        activeWorkOm = normOm(parsed.om || '');
+        omLastSearchQuery = String(parsed.query || activeWorkOm || '');
+        omCompFilter = parsed.filter || 'ALL';
+      }
+    }catch(_){}
+  }
+  restoreOmWorkSession();
 
   function ensureOmStateStores(){
     if(!state || typeof state !== 'object') return;
@@ -16938,7 +17012,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   }
   window.bmSetOmUniqueReserva = setOmUniqueReserva;
   window.bmSetActiveOm = om => {
-    activeOm = normOm(om);
+    activeDevOm = normOm(om);
   };
 
   function pruneOmProgramCache(){
@@ -16958,9 +17032,6 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
         removed++;
       }
     });
-    if(activeOm && !keep.has(activeOm)){
-      activeOm = '';
-    }
     return removed;
   }
   window.bmPruneOmProgramCache = pruneOmProgramCache;
@@ -18015,11 +18086,14 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
       if(state.dailySchedule && Array.isArray(state.dailySchedule.items)){
         state.dailySchedule.items = state.dailySchedule.items.filter(it => normOm(it?.om) !== key);
       }
-      activeOm = '';
+      activeWorkOm = '';
+      if(activeDevOm === key) activeDevOm = '';
       omLastSearchQuery = '';
       omSearchError = '';
+      omSuggestIndex = -1;
       devDraftMap = {};
       lastGeneratedDevSapText = '';
+      persistOmWorkSession();
       if(typeof save === 'function') save();
       if(typeof window.bmRefreshScheduleBar === 'function') window.bmRefreshScheduleBar();
       if(typeof updateControlBadge === 'function') updateControlBadge();
@@ -18046,11 +18120,51 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     }
   }
 
+  function findMatchingOmsForInput(rawQuery){
+    const q = normOm(rawQuery);
+    if(!q) return [];
+    const all = collectAllOms();
+    const extraResByOm = new Map();
+    const editMap = state?.controlEdits || {};
+    (state?.orderHistory || []).forEach((o, idx) => {
+      const om = normOm(o?.om);
+      if(!om) return;
+      const ok = String(o.id || `${o.om || 'sinom'}_${o.centro || ''}_${o.createdAt || idx}`);
+      const edit = editMap[ok] || {};
+      const itemRes = Array.isArray(o.items) ? (o.items.find(it => it && String(it.reserva || '').trim())?.reserva || '') : '';
+      const r = normOm(edit.reserva !== undefined ? edit.reserva : (o.reserva || itemRes || ''));
+      if(r){
+        if(!extraResByOm.has(om)) extraResByOm.set(om, new Set());
+        extraResByOm.get(om).add(r);
+      }
+    });
+    const ranked = [];
+    all.forEach(item => {
+      const omU = normOm(item.om);
+      const resSet = new Set([normOm(item.reserva), ...(extraResByOm.get(omU) || [])].filter(Boolean));
+      const resList = [...resSet];
+      let rank = 99;
+      let matchedBy = 'OM';
+      if(omU === q){ rank = 0; }
+      else if(omU.startsWith(q)){ rank = 1; }
+      else if(resList.some(r => r === q)){ rank = 2; matchedBy = 'RESERVA'; }
+      else if(resList.some(r => r.startsWith(q))){ rank = 3; matchedBy = 'RESERVA'; }
+      else if(omU.includes(q)){ rank = 4; }
+      else if(resList.some(r => r.includes(q))){ rank = 5; matchedBy = 'RESERVA'; }
+      if(rank < 99){
+        ranked.push({ item, rank, matchedBy });
+      }
+    });
+    ranked.sort((a, b) => a.rank - b.rank || String(b.item.lastCreatedAt || '').localeCompare(String(a.item.lastCreatedAt || '')));
+    return ranked.slice(0, 12);
+  }
+  window.bmFindMatchingOmsForInput = findMatchingOmsForInput;
+
   function renderOmWorkView(){
     const view = document.getElementById('omWorkView');
     if(!view) return;
 
-    const activeData = activeOm ? getOmWorkData(activeOm) : null;
+    const activeData = activeWorkOm ? getOmWorkData(activeWorkOm) : null;
 
     let bodyHtml = '';
 
@@ -18060,7 +18174,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
           ${omSearchError ? `<div style="margin:0 auto 14px;max-width:560px;padding:10px 14px;border-radius:9px;background:#fef2f2;border:1px solid #fecaca;color:#b91c1c;font-weight:700;font-size:13px">${esc(omSearchError)}</div>` : ''}
           <div style="font-size:28px;margin-bottom:8px">🔍</div>
           <h3 style="margin:0 0 6px;font-size:16px">Busca una OM o N° de Reserva SAP en el Historial</h3>
-          <p class="small" style="margin:0 auto;max-width:560px;color:var(--muted)">Ingresa arriba el N° de <b>Orden de Trabajo (OM)</b> o el N° de <b>Reserva SAP</b> para consultar todo el material solicitado, recuperos y devoluciones del historial, realizar el cuadre y cerrar la liquidación.</p>
+          <p class="small" style="margin:0 auto;max-width:560px;color:var(--muted)">Empieza a escribir arriba el N° de <b>Orden de Trabajo (OM)</b> o el N° de <b>Reserva SAP</b> para ver las coincidencias existentes y abrir su liquidación.</p>
         </div>`;
     } else {
       const d = activeData;
@@ -18194,7 +18308,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
         </div>`;
     }
 
-    const searchBoxVal = activeData ? (omLastSearchQuery || activeOm) : omLastSearchQuery;
+    const searchBoxVal = omLastSearchQuery || (activeData ? activeWorkOm : '');
     view.innerHTML = `
       <div class="om-shell">
         <div class="om-head">
@@ -18211,51 +18325,179 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
 
         <div class="om-finder-card">
           <div class="om-finder-row">
-            <input id="bmOmWorkSearchInput" value="${esc(searchBoxVal)}" placeholder="Ingresa N° de OM o N° de Reserva SAP (Ej.: 6000012345 o 10004589)...">
+            <div class="om-search-wrap">
+              <input id="bmOmWorkSearchInput" autocomplete="off" value="${esc(searchBoxVal)}" placeholder="Escribe N° de OM o Reserva SAP (Ej.: 6000012345 o 10004589)...">
+              <div id="bmOmLiveSuggestions" class="om-live-dropdown hidden" role="listbox"></div>
+            </div>
             <button type="button" class="btn primary" id="bmOmWorkFindBtn" style="font-weight:800;padding:10px 18px">🔍 Buscar en Historial</button>
-            ${(activeOm || omLastSearchQuery) ? `<button type="button" class="btn secondary" id="bmOmWorkClearBtn" title="Limpiar búsqueda">✕ Limpiar</button>` : ''}
+            <button type="button" class="btn secondary" id="bmOmWorkClearBtn" title="Limpiar búsqueda y cerrar la OM actual" style="font-weight:700;padding:10px 14px">✕ Limpiar</button>
           </div>
         </div>
 
         ${bodyHtml}
       </div>`;
 
+    const searchInp = document.getElementById('bmOmWorkSearchInput');
+    const suggestBox = document.getElementById('bmOmLiveSuggestions');
+
+    const hideLiveSuggestions = () => {
+      omSuggestIndex = -1;
+      if(suggestBox) suggestBox.classList.add('hidden');
+    };
+
+    const selectWorkOm = (om, matchedBy = 'OM') => {
+      const picked = normOm(om);
+      if(!picked) return;
+      activeWorkOm = picked;
+      omLastSearchQuery = picked;
+      omSearchError = '';
+      omCompFilter = 'ALL';
+      omSuggestIndex = -1;
+      lastGeneratedDevSapText = '';
+      persistOmWorkSession();
+      hideLiveSuggestions();
+      renderOmWorkView();
+      if(matchedBy === 'RESERVA' && typeof msg === 'function'){
+        msg(`🔎 Reserva encontrada → OM ${picked}.`);
+      }
+    };
+
+    const renderLiveSuggestions = (rawVal) => {
+      if(!suggestBox) return;
+      const q = normOm(rawVal);
+      if(!q){
+        suggestBox.innerHTML = '';
+        hideLiveSuggestions();
+        return;
+      }
+      const matches = findMatchingOmsForInput(q);
+      if(!matches.length){
+        omSuggestIndex = -1;
+        suggestBox.innerHTML = `<div class="om-live-empty">Sin coincidencias para "<b>${esc(q)}</b>" en el historial o programación.</div>`;
+        suggestBox.classList.remove('hidden');
+        return;
+      }
+      if(omSuggestIndex >= matches.length) omSuggestIndex = 0;
+      suggestBox.innerHTML = matches.map((m, idx) => {
+        const x = m.item;
+        const icon = x.status === 'CERRADA' ? '🔒' : '🟢';
+        const desc = x.program?.description ? x.program.description : `${x.ordersCount || 0} mov.`;
+        return `
+          <button type="button" class="om-live-item ${idx === omSuggestIndex ? 'active' : ''}" data-om-suggest="${esc(x.om)}" data-om-suggest-by="${esc(m.matchedBy)}" role="option">
+            <span class="om-live-main">
+              <span>${icon}</span>
+              <span class="om-live-code">${esc(x.om)}</span>
+              <span class="om-live-desc">${esc(desc)}</span>
+            </span>
+            <span class="om-live-meta">
+              ${x.reserva ? `<span class="om-live-res">Res ${esc(x.reserva)}</span>` : ''}
+              <span>${x.netQty > 0 ? `Saldo ${esc(fmt3(x.netQty))}` : `${x.ordersCount || 0} mov`}</span>
+            </span>
+          </button>`;
+      }).join('');
+      suggestBox.classList.remove('hidden');
+
+      suggestBox.querySelectorAll('[data-om-suggest]').forEach(btn => {
+        btn.addEventListener('mousedown', e => {
+          e.preventDefault();
+          selectWorkOm(btn.getAttribute('data-om-suggest'), btn.getAttribute('data-om-suggest-by') || 'OM');
+        });
+        btn.addEventListener('click', e => {
+          e.preventDefault();
+          selectWorkOm(btn.getAttribute('data-om-suggest'), btn.getAttribute('data-om-suggest-by') || 'OM');
+        });
+      });
+    };
+
     const runSearch = () => {
-      const raw = document.getElementById('bmOmWorkSearchInput')?.value || '';
+      const raw = searchInp?.value || '';
       const val = normOm(raw);
       omLastSearchQuery = val;
       if(!val){
-        activeOm = '';
+        activeWorkOm = '';
         omSearchError = '';
+        persistOmWorkSession();
+        hideLiveSuggestions();
         renderOmWorkView();
         return;
       }
       const res = resolveOmFromSearchQuery(val);
       if(!res.found){
-        activeOm = '';
+        activeWorkOm = '';
         omSearchError = `No se encontraron movimientos ni programación en el historial para "${val}".`;
+        persistOmWorkSession();
+        hideLiveSuggestions();
         renderOmWorkView();
         return;
       }
-      activeOm = res.om;
-      omSearchError = '';
-      omCompFilter = 'ALL';
-      lastGeneratedDevSapText = '';
-      renderOmWorkView();
-      if(res.matchedBy === 'RESERVA' && typeof msg === 'function'){
-        msg(`🔎 Reserva ${val} encontrada → OM ${res.om}.`);
-      }
+      selectWorkOm(res.om, res.matchedBy);
     };
-    document.getElementById('bmOmWorkFindBtn')?.addEventListener('click', runSearch);
-    document.getElementById('bmOmWorkSearchInput')?.addEventListener('keydown', e => {
-      if(e.key === 'Enter'){ e.preventDefault(); runSearch(); }
+
+    searchInp?.addEventListener('input', e => {
+      omLastSearchQuery = String(e.target.value || '');
+      omSuggestIndex = -1;
+      persistOmWorkSession();
+      renderLiveSuggestions(omLastSearchQuery);
     });
+    searchInp?.addEventListener('focus', () => {
+      const cur = normOm(searchInp.value);
+      if(cur && cur !== activeWorkOm){
+        renderLiveSuggestions(searchInp.value);
+      }
+    });
+    searchInp?.addEventListener('keydown', e => {
+      const isOpen = suggestBox && !suggestBox.classList.contains('hidden');
+      const items = isOpen ? Array.from(suggestBox.querySelectorAll('[data-om-suggest]')) : [];
+      if(e.key === 'ArrowDown' && items.length){
+        e.preventDefault();
+        omSuggestIndex = (omSuggestIndex + 1) % items.length;
+        items.forEach((el, idx) => el.classList.toggle('active', idx === omSuggestIndex));
+        return;
+      }
+      if(e.key === 'ArrowUp' && items.length){
+        e.preventDefault();
+        omSuggestIndex = omSuggestIndex <= 0 ? items.length - 1 : omSuggestIndex - 1;
+        items.forEach((el, idx) => el.classList.toggle('active', idx === omSuggestIndex));
+        return;
+      }
+      if(e.key === 'Escape'){
+        hideLiveSuggestions();
+        return;
+      }
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        if(isOpen && omSuggestIndex >= 0 && items[omSuggestIndex]){
+          const picked = items[omSuggestIndex];
+          selectWorkOm(picked.getAttribute('data-om-suggest'), picked.getAttribute('data-om-suggest-by') || 'OM');
+          return;
+        }
+        runSearch();
+      }
+    });
+
+    if(!window.__bmOmLiveDocBound){
+      window.__bmOmLiveDocBound = true;
+      document.addEventListener('click', e => {
+        if(!e.target.closest('#omWorkView .om-search-wrap')){
+          const box = document.getElementById('bmOmLiveSuggestions');
+          if(box) box.classList.add('hidden');
+          omSuggestIndex = -1;
+        }
+      });
+    }
+
+    document.getElementById('bmOmWorkFindBtn')?.addEventListener('click', runSearch);
     document.getElementById('bmOmWorkClearBtn')?.addEventListener('click', () => {
-      activeOm = '';
+      activeWorkOm = '';
       omLastSearchQuery = '';
       omSearchError = '';
+      omCompFilter = 'ALL';
+      omSuggestIndex = -1;
       lastGeneratedDevSapText = '';
+      persistOmWorkSession();
+      hideLiveSuggestions();
       renderOmWorkView();
+      document.getElementById('bmOmWorkSearchInput')?.focus();
     });
     document.getElementById('bmOmLoadProgramBtn')?.addEventListener('click', () => {
       document.getElementById('bmOpenScheduleBtn')?.click();
@@ -18275,7 +18517,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
       if(window.bmIsOmClosed(activeData.om)){
         return typeof msg === 'function' && msg(`🔒 La OM ${activeData.om} está cerrada. Ábrela para generar devoluciones.`, true);
       }
-      activeOm = activeData.om;
+      activeDevOm = activeData.om;
       devDirectFromOm = true;
       lastGeneratedDevSapText = '';
       if(typeof showView === 'function') showView('reservasView');
@@ -18311,6 +18553,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     view.querySelectorAll('[data-om-comp-filter]').forEach(btn => {
       btn.addEventListener('click', () => {
         omCompFilter = btn.getAttribute('data-om-comp-filter') || 'ALL';
+        persistOmWorkSession();
         renderOmWorkView();
       });
     });
@@ -18352,12 +18595,12 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
     if(!view) return;
 
     const allOms = collectAllOms();
-    if(!activeOm){
+    if(!activeDevOm){
       const curOmInput = normOm(document.getElementById('omPedido')?.value);
-      if(curOmInput && allOms.some(x => x.om === curOmInput)) activeOm = curOmInput;
+      if(curOmInput && allOms.some(x => x.om === curOmInput)) activeDevOm = curOmInput;
     }
 
-    const activeData = activeOm ? getOmWorkData(activeOm) : null;
+    const activeData = activeDevOm ? getOmWorkData(activeDevOm) : null;
     if(activeData) syncDevDraftForBalances(activeData.balances);
 
     const datalistHtml = `
@@ -18562,11 +18805,11 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
         ${showDevFinder ? `
           <div class="om-finder-card">
             <div class="om-finder-row">
-              <input id="bmDevOmSearchInput" list="bmDevOmAllDatalist" value="${esc(activeOm)}" placeholder="Ingresa o pega el N° de OM (Ej.: 6000024341)...">
+              <input id="bmDevOmSearchInput" list="bmDevOmAllDatalist" value="${esc(activeDevOm)}" placeholder="Ingresa o pega el N° de OM (Ej.: 6000024341)...">
               <button type="button" class="btn primary" id="bmDevOmFindBtn" style="font-weight:800;padding:10px 18px">🔍 Buscar OM</button>
               <select id="bmDevOmQuickSelect" title="Elegir una Orden de Trabajo">
                 <option value="">-- Seleccionar OM (${allOms.length}) --</option>
-                ${allOms.map(x => `<option value="${esc(x.om)}" ${x.om === activeOm ? 'selected' : ''}>${x.status === 'CERRADA' ? '🔒' : '🟢'} ${esc(x.om)}${x.reserva ? ' · Res ' + esc(x.reserva) : ''}${x.netQty > 0 ? ' · Saldo ' + esc(fmt3(x.netQty)) : ''}</option>`).join('')}
+                ${allOms.map(x => `<option value="${esc(x.om)}" ${x.om === activeDevOm ? 'selected' : ''}>${x.status === 'CERRADA' ? '🔒' : '🟢'} ${esc(x.om)}${x.reserva ? ' · Res ' + esc(x.reserva) : ''}${x.netQty > 0 ? ' · Saldo ' + esc(fmt3(x.netQty)) : ''}</option>`).join('')}
               </select>
             </div>
           </div>` : ''}
@@ -18576,13 +18819,13 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
 
     const runDevSearch = () => {
       const val = normOm(document.getElementById('bmDevOmSearchInput')?.value);
-      if(!val){ activeOm = ''; devDirectFromOm = false; renderOmDevolucionesView(); return; }
+      if(!val){ activeDevOm = ''; devDirectFromOm = false; renderOmDevolucionesView(); return; }
       const res = resolveOmFromSearchQuery(val);
       if(!res.found){
         if(typeof msg === 'function') msg(`No se encontraron movimientos para la OM o Reserva "${val}".`, true);
         return;
       }
-      activeOm = res.om;
+      activeDevOm = res.om;
       devDirectFromOm = false;
       lastGeneratedDevSapText = '';
       renderOmDevolucionesView();
@@ -18592,13 +18835,13 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
       if(e.key === 'Enter'){ e.preventDefault(); runDevSearch(); }
     });
     document.getElementById('bmDevOmQuickSelect')?.addEventListener('change', e => {
-      activeOm = normOm(e.target.value);
+      activeDevOm = normOm(e.target.value);
       devDirectFromOm = false;
       lastGeneratedDevSapText = '';
       renderOmDevolucionesView();
     });
     document.getElementById('bmDevChangeOmBtn')?.addEventListener('click', () => {
-      activeOm = '';
+      activeDevOm = '';
       devDirectFromOm = false;
       lastGeneratedDevSapText = '';
       renderOmDevolucionesView();
@@ -18606,7 +18849,7 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
 
     view.querySelectorAll('[data-dev-om-pick]').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeOm = normOm(btn.getAttribute('data-dev-om-pick'));
+        activeDevOm = normOm(btn.getAttribute('data-dev-om-pick'));
         devDirectFromOm = false;
         lastGeneratedDevSapText = '';
         renderOmDevolucionesView();
@@ -18776,11 +19019,13 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   window.renderReservas = renderOmDevolucionesView;
   window.updateDevolucionesBadge = updateDevolucionesBadgeOm;
   window.openOmWorkViewAt = om => {
-    activeOm = normOm(om);
-    omLastSearchQuery = activeOm;
+    activeWorkOm = normOm(om);
+    omLastSearchQuery = activeWorkOm;
     omSearchError = '';
     omCompFilter = 'ALL';
+    omSuggestIndex = -1;
     lastGeneratedDevSapText = '';
+    persistOmWorkSession();
     if(typeof showView === 'function') showView('omWorkView');
     renderOmWorkView();
   };
@@ -18810,6 +19055,375 @@ html[data-theme="dark"] #omWorkView .om-dev-subbar{background:rgba(180,83,9,0.2)
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootOmWork, { once: true });
   else bootOmWork();
+})();
+</script>
+<style id="v51SidebarOrderStyles">
+.side-title{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}
+.side-title>span:first-child{margin-right:auto}
+.side-reorder-toggle{border:1px solid rgba(255,255,255,0.22);background:rgba(255,255,255,0.08);color:#dbeafe;border-radius:7px;padding:3px 7px;font-size:10.5px;font-weight:800;cursor:pointer;letter-spacing:0;text-transform:none;white-space:nowrap;transition:background .15s,border-color .15s}
+.side-reorder-toggle:hover{background:rgba(255,255,255,0.18);color:#fff}
+body.bm-sidebar-reordering .side-reorder-toggle{background:#16a34a;border-color:#22c55e;color:#fff}
+.bm-side-order-bar{display:none;align-items:center;justify-content:space-between;gap:6px;padding:7px 9px;margin-bottom:6px;border-radius:9px;background:rgba(59,130,246,0.18);border:1px dashed rgba(147,197,253,0.45);font-size:11px;color:#dbeafe;font-weight:700}
+body.bm-sidebar-reordering .bm-side-order-bar{display:flex}
+.bm-side-order-reset{border:1px solid rgba(255,255,255,0.28);background:rgba(15,23,42,0.35);color:#fff;border-radius:6px;padding:3px 7px;font-size:10.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.bm-side-order-reset:hover{background:rgba(255,255,255,0.18)}
+.bm-side-move-tools{display:none;align-items:center;gap:3px;margin-left:auto;flex-shrink:0}
+.side-count:not(.hidden) + .bm-side-move-tools{margin-left:6px}
+body.bm-sidebar-reordering .side-btn[data-view]:not(.hidden) .bm-side-move-tools{display:inline-flex}
+body.bm-sidebar-reordering .side-btn[data-view]:not(.hidden){cursor:grab;border:1px dashed rgba(147,197,253,0.38);background:rgba(255,255,255,0.05)}
+body.bm-sidebar-reordering .side-btn[data-view]:not(.hidden).bm-drag-over{border-color:#60a5fa;background:rgba(59,130,246,0.28);box-shadow:0 0 0 2px rgba(96,165,250,0.35) inset}
+body.bm-sidebar-reordering .side-btn[data-view]:not(.hidden).bm-dragging{opacity:0.45}
+.bm-side-grip{font-size:12px;opacity:.75;padding:0 2px;cursor:grab;user-select:none}
+.bm-side-arrow{border:1px solid rgba(255,255,255,0.25);background:rgba(15,23,42,0.45);color:#fff;border-radius:5px;width:21px;height:21px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;cursor:pointer}
+.bm-side-arrow:hover:not(:disabled){background:#2563eb;border-color:#93c5fd}
+.bm-side-arrow:disabled{opacity:.3;cursor:not-allowed}
+</style>
+<script id="v51SidebarOrderScript">
+(function(){
+  'use strict';
+
+  const LOCAL_PREF_KEY = 'bm_sidebar_order_v1';
+  const HIDDEN_UTILITY_VIEWS = new Set(['stockView']);
+  let defaultOrder = [];
+  let draggingViewId = '';
+  let syncPrefTimer = null;
+
+  const getSideNav = () => document.getElementById('sidebarNav') || document.querySelector('#sidebar .side-nav');
+
+  function getActiveUsername(){
+    try{
+      const raw = sessionStorage.getItem('bm_active_user_v1') || localStorage.getItem('bm_active_user_v1');
+      if(raw){
+        const u = JSON.parse(raw);
+        if(u && u.username) return String(u.username).trim().toUpperCase();
+      }
+    }catch(_){}
+    return '';
+  }
+
+  function getManagedButtons(){
+    const nav = getSideNav();
+    if(!nav) return [];
+    return Array.from(nav.querySelectorAll('.side-btn[data-view]')).filter(btn => {
+      const v = btn.getAttribute('data-view') || '';
+      return v && !HIDDEN_UTILITY_VIEWS.has(v);
+    });
+  }
+
+  function captureDefaultOrder(){
+    if(defaultOrder.length) return;
+    defaultOrder = getManagedButtons().map(b => b.getAttribute('data-view')).filter(Boolean);
+  }
+
+  function readLocalPref(){
+    try{
+      const raw = localStorage.getItem(LOCAL_PREF_KEY);
+      if(!raw) return null;
+      const p = JSON.parse(raw);
+      return p && Array.isArray(p.order) ? p : null;
+    }catch(_){ return null; }
+  }
+
+  function writeLocalPref(order, updatedAt, username){
+    try{
+      localStorage.setItem(LOCAL_PREF_KEY, JSON.stringify({
+        order,
+        updatedAt,
+        username: username || ''
+      }));
+    }catch(_){}
+  }
+
+  function applyOrderToDom(orderList){
+    const nav = getSideNav();
+    if(!nav || !Array.isArray(orderList) || !orderList.length) return false;
+    captureDefaultOrder();
+
+    const btnByView = new Map();
+    getManagedButtons().forEach(b => btnByView.set(b.getAttribute('data-view'), b));
+    const orderedBtns = [];
+    const seen = new Set();
+
+    orderList.forEach(viewId => {
+      const b = btnByView.get(viewId);
+      if(b && !seen.has(viewId)){
+        seen.add(viewId);
+        orderedBtns.push(b);
+      }
+    });
+    btnByView.forEach((b, viewId) => {
+      if(!seen.has(viewId)){
+        seen.add(viewId);
+        orderedBtns.push(b);
+      }
+    });
+
+    const trailingFixed = Array.from(nav.children).filter(el => {
+      if(el.id === 'bmSidebarOrderBar') return false;
+      const v = el.getAttribute?.('data-view') || '';
+      return !v || HIDDEN_UTILITY_VIEWS.has(v);
+    });
+
+    const bar = document.getElementById('bmSidebarOrderBar');
+    if(bar && bar.parentElement === nav){
+      nav.appendChild(bar);
+    }
+    orderedBtns.forEach(b => nav.appendChild(b));
+    trailingFixed.forEach(el => nav.appendChild(el));
+    refreshArrowDisabledStates();
+    return true;
+  }
+
+  function pickNewestOrder(sessionUserOverride = null){
+    const uname = String(sessionUserOverride?.username || getActiveUsername() || '').trim().toUpperCase();
+    const candidates = [];
+    const addCand = (order, ts, priority = 0) => {
+      if(Array.isArray(order) && order.length){
+        candidates.push({ order, ts: String(ts || ''), priority });
+      }
+    };
+
+    if(sessionUserOverride && Array.isArray(sessionUserOverride.sidebarOrder)){
+      addCand(sessionUserOverride.sidebarOrder, sessionUserOverride.sidebarOrderUpdatedAt, 3);
+    }
+    if(uname && typeof state === 'object' && state){
+      const acct = (state.userAccounts || []).find(u => String(u?.username || '').trim().toUpperCase() === uname);
+      if(acct && Array.isArray(acct.sidebarOrder)){
+        addCand(acct.sidebarOrder, acct.sidebarOrderUpdatedAt, 3);
+      }
+      const userEntry = state.sidebarOrderByUser?.[uname];
+      if(userEntry && Array.isArray(userEntry.order)){
+        addCand(userEntry.order, userEntry.updatedAt, 2);
+      }
+    }
+    if(typeof state === 'object' && state && Array.isArray(state.sidebarOrder)){
+      addCand(state.sidebarOrder, state.sidebarOrderUpdatedAt, 1);
+    }
+    const localPref = readLocalPref();
+    if(localPref && (!localPref.username || !uname || localPref.username === uname)){
+      addCand(localPref.order, localPref.updatedAt, 0);
+    }
+    if(!candidates.length) return null;
+
+    candidates.sort((a, b) => {
+      const cmpTs = String(b.ts || '').localeCompare(String(a.ts || ''));
+      if(cmpTs !== 0) return cmpTs;
+      return b.priority - a.priority;
+    });
+    return candidates[0];
+  }
+
+  function applySyncedSidebarOrder(sessionUserOverride = null){
+    const best = pickNewestOrder(sessionUserOverride);
+    if(!best || !best.order.length) return false;
+    applyOrderToDom(best.order);
+    writeLocalPref(best.order, best.ts, getActiveUsername());
+    return true;
+  }
+  window.bmApplySyncedSidebarOrder = applySyncedSidebarOrder;
+
+  function persistSidebarOrder(orderList){
+    const clean = Array.from(new Set((Array.isArray(orderList) ? orderList : []).map(String).filter(Boolean)));
+    if(!clean.length) return;
+    const now = new Date().toISOString();
+    const uname = getActiveUsername();
+
+    writeLocalPref(clean, now, uname);
+
+    if(typeof state === 'object' && state){
+      state.sidebarOrder = clean;
+      state.sidebarOrderUpdatedAt = now;
+      state.sidebarOrderByUser = state.sidebarOrderByUser && typeof state.sidebarOrderByUser === 'object' ? state.sidebarOrderByUser : {};
+      if(uname){
+        state.sidebarOrderByUser[uname] = { order: clean, updatedAt: now };
+        const acct = (state.userAccounts || []).find(u => String(u?.username || '').trim().toUpperCase() === uname);
+        if(acct){
+          acct.sidebarOrder = clean;
+          acct.sidebarOrderUpdatedAt = now;
+          acct.updatedAt = now;
+        }
+      }
+      if(typeof save === 'function') save();
+    }
+
+    clearTimeout(syncPrefTimer);
+    syncPrefTimer = setTimeout(async () => {
+      try{
+        const hdrs = typeof window.bmGetClientAuthHeaders === 'function'
+          ? window.bmGetClientAuthHeaders({ 'Content-Type': 'application/json' })
+          : { 'Content-Type': 'application/json' };
+        const r = await fetch('/api/auth/preferences', {
+          method: 'POST',
+          headers: hdrs,
+          body: JSON.stringify({ sidebarOrder: clean, updatedAt: now })
+        }).catch(() => null);
+        if(r && r.ok){
+          const data = await r.json().catch(() => null);
+          if(data?.user && typeof window.bmMergeUsersAndLogsIntoState === 'function'){
+            window.bmMergeUsersAndLogsIntoState({ userAccounts: [data.user] });
+            try{
+              const rawS = sessionStorage.getItem('bm_active_user_v1') || localStorage.getItem('bm_active_user_v1');
+              if(rawS){
+                const parsedS = JSON.parse(rawS);
+                parsedS.sidebarOrder = data.user.sidebarOrder || clean;
+                parsedS.sidebarOrderUpdatedAt = data.user.sidebarOrderUpdatedAt || now;
+                sessionStorage.setItem('bm_active_user_v1', JSON.stringify(parsedS));
+                localStorage.setItem('bm_active_user_v1', JSON.stringify(parsedS));
+              }
+            }catch(_){}
+          }
+        }
+      }catch(_){}
+    }, 280);
+  }
+  window.bmSaveSidebarOrder = persistSidebarOrder;
+
+  function refreshArrowDisabledStates(){
+    const btns = getManagedButtons();
+    btns.forEach((b, idx) => {
+      const up = b.querySelector('[data-side-move="up"]');
+      const dn = b.querySelector('[data-side-move="down"]');
+      if(up) up.disabled = idx === 0;
+      if(dn) dn.disabled = idx === btns.length - 1;
+    });
+  }
+
+  function moveButton(btn, dir){
+    const nav = getSideNav();
+    if(!nav || !btn) return;
+    const btns = getManagedButtons();
+    const idx = btns.indexOf(btn);
+    if(idx < 0) return;
+    const targetIdx = dir === 'up' ? idx - 1 : idx + 1;
+    if(targetIdx < 0 || targetIdx >= btns.length) return;
+    if(dir === 'up'){
+      nav.insertBefore(btn, btns[targetIdx]);
+    } else {
+      nav.insertBefore(btn, btns[targetIdx].nextSibling);
+    }
+    refreshArrowDisabledStates();
+    persistSidebarOrder(getManagedButtons().map(b => b.getAttribute('data-view')));
+  }
+
+  function ensureOrderControlsInstalled(){
+    const nav = getSideNav();
+    if(!nav) return;
+    captureDefaultOrder();
+
+    if(!document.getElementById('bmSidebarOrderBar')){
+      const bar = document.createElement('div');
+      bar.id = 'bmSidebarOrderBar';
+      bar.className = 'bm-side-order-bar';
+      bar.innerHTML = `<span>Arrastra o usa ▲ ▼</span><button type="button" class="bm-side-order-reset" id="bmSidebarOrderResetBtn" title="Restaurar orden original">↺ Original</button>`;
+      nav.insertBefore(bar, nav.firstChild);
+      bar.querySelector('#bmSidebarOrderResetBtn')?.addEventListener('click', () => {
+        if(defaultOrder.length){
+          applyOrderToDom(defaultOrder);
+          persistSidebarOrder(defaultOrder);
+          if(typeof msg === 'function') msg('↺ Orden original de pestañas restaurado y guardado.');
+        }
+      });
+    }
+
+    getManagedButtons().forEach(btn => {
+      if(btn.dataset.bmReorderBound === '1') return;
+      btn.dataset.bmReorderBound = '1';
+
+      const tools = document.createElement('span');
+      tools.className = 'bm-side-move-tools';
+      tools.innerHTML = `<span class="bm-side-grip" title="Arrastrar pestaña">⋮⋮</span><button type="button" class="bm-side-arrow" data-side-move="up" title="Subir pestaña">▲</button><button type="button" class="bm-side-arrow" data-side-move="down" title="Bajar pestaña">▼</button>`;
+      btn.appendChild(tools);
+
+      btn.addEventListener('click', e => {
+        if(!document.body.classList.contains('bm-sidebar-reordering')) return;
+        const arrow = e.target.closest('[data-side-move]');
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if(arrow){
+          moveButton(btn, arrow.getAttribute('data-side-move'));
+        }
+      }, true);
+
+      btn.addEventListener('dragstart', e => {
+        if(!document.body.classList.contains('bm-sidebar-reordering')){
+          e.preventDefault();
+          return;
+        }
+        draggingViewId = btn.getAttribute('data-view') || '';
+        btn.classList.add('bm-dragging');
+        if(e.dataTransfer){
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/plain', draggingViewId);
+        }
+      });
+
+      btn.addEventListener('dragover', e => {
+        if(!document.body.classList.contains('bm-sidebar-reordering') || !draggingViewId) return;
+        const targetId = btn.getAttribute('data-view') || '';
+        if(!targetId || targetId === draggingViewId) return;
+        e.preventDefault();
+        btn.classList.add('bm-drag-over');
+      });
+
+      btn.addEventListener('dragleave', () => {
+        btn.classList.remove('bm-drag-over');
+      });
+
+      btn.addEventListener('drop', e => {
+        if(!document.body.classList.contains('bm-sidebar-reordering')) return;
+        e.preventDefault();
+        btn.classList.remove('bm-drag-over');
+        const srcId = draggingViewId || e.dataTransfer?.getData('text/plain') || '';
+        const targetId = btn.getAttribute('data-view') || '';
+        if(!srcId || !targetId || srcId === targetId) return;
+        const srcBtn = nav.querySelector(`.side-btn[data-view="${CSS.escape(srcId)}"]`);
+        if(!srcBtn) return;
+        const rect = btn.getBoundingClientRect();
+        const placeAfter = e.clientY > (rect.top + rect.height / 2);
+        nav.insertBefore(srcBtn, placeAfter ? btn.nextSibling : btn);
+        refreshArrowDisabledStates();
+        persistSidebarOrder(getManagedButtons().map(b => b.getAttribute('data-view')));
+      });
+
+      btn.addEventListener('dragend', () => {
+        draggingViewId = '';
+        nav.querySelectorAll('.side-btn').forEach(x => x.classList.remove('bm-dragging', 'bm-drag-over'));
+      });
+    });
+
+    refreshArrowDisabledStates();
+  }
+
+  function setReorderMode(on){
+    ensureOrderControlsInstalled();
+    const active = Boolean(on);
+    document.body.classList.toggle('bm-sidebar-reordering', active);
+    const toggleBtn = document.getElementById('bmSidebarOrderBtn');
+    if(toggleBtn){
+      toggleBtn.textContent = active ? '✓ Listo' : '⇅ Ordenar';
+      toggleBtn.title = active ? 'Guardar y salir del modo ordenamiento' : 'Ordenar pestañas de la barra lateral';
+    }
+    getManagedButtons().forEach(b => {
+      b.setAttribute('draggable', active ? 'true' : 'false');
+    });
+    if(!active && typeof msg === 'function'){
+      msg('✅ Orden de pestañas guardado para tu cuenta al cambiar de PC.');
+    }
+  }
+
+  function bootSidebarOrder(){
+    captureDefaultOrder();
+    ensureOrderControlsInstalled();
+    applySyncedSidebarOrder();
+    const toggleBtn = document.getElementById('bmSidebarOrderBtn');
+    toggleBtn?.addEventListener('click', () => {
+      const next = !document.body.classList.contains('bm-sidebar-reordering');
+      setReorderMode(next);
+    });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootSidebarOrder, { once: true });
+  else bootSidebarOrder();
 })();
 </script>
 </body></html>

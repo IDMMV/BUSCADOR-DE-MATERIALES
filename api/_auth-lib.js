@@ -404,6 +404,14 @@ export function mergeUsersLists(existingUsers = [], incomingUsers = [], deletedI
     const lastLoginA = String(prev.lastLoginAt || '');
     const lastLoginB = String(u.lastLoginAt || '');
 
+    const useNextSidebarOrder = String(u.sidebarOrderUpdatedAt || '') >= String(prev.sidebarOrderUpdatedAt || '');
+    const pickedSidebarOrder = useNextSidebarOrder
+      ? (Array.isArray(u.sidebarOrder) ? u.sidebarOrder : (Array.isArray(prev.sidebarOrder) ? prev.sidebarOrder : undefined))
+      : (Array.isArray(prev.sidebarOrder) ? prev.sidebarOrder : undefined);
+    const pickedSidebarOrderTs = useNextSidebarOrder
+      ? (u.sidebarOrderUpdatedAt || prev.sidebarOrderUpdatedAt || '')
+      : (prev.sidebarOrderUpdatedAt || '');
+
     const merged = normalizeMasterAdminFields({
       ...prev,
       ...profileSrc,
@@ -418,7 +426,8 @@ export function mergeUsersLists(existingUsers = [], incomingUsers = [], deletedI
       isDefaultSeed: Boolean(credsSrc.isDefaultSeed),
       mustChangePassword: Boolean(credsSrc.mustChangePassword),
       isMasterAdmin: Boolean(prev.isMasterAdmin || profileSrc.isMasterAdmin || isProtectedMasterAdmin(prev) || isProtectedMasterAdmin(profileSrc)),
-      lastLoginAt: lastLoginB > lastLoginA ? lastLoginB : lastLoginA
+      lastLoginAt: lastLoginB > lastLoginA ? lastLoginB : lastLoginA,
+      ...(pickedSidebarOrder ? { sidebarOrder: pickedSidebarOrder, sidebarOrderUpdatedAt: pickedSidebarOrderTs } : {})
     });
     if (prev.id !== id) byId.delete(prev.id);
     if (prev.username && prev.username !== merged.username) byUsername.delete(prev.username);

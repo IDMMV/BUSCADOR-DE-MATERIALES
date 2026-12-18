@@ -322,6 +322,14 @@ function mergeUsersLists(existingUsers = [], incomingUsers = [], deletedIds = []
     const lastLoginA = String(prev.lastLoginAt || '');
     const lastLoginB = String(u.lastLoginAt || '');
 
+    const useNextSidebarOrder = String(u.sidebarOrderUpdatedAt || '') >= String(prev.sidebarOrderUpdatedAt || '');
+    const pickedSidebarOrder = useNextSidebarOrder
+      ? (Array.isArray(u.sidebarOrder) ? u.sidebarOrder : (Array.isArray(prev.sidebarOrder) ? prev.sidebarOrder : undefined))
+      : (Array.isArray(prev.sidebarOrder) ? prev.sidebarOrder : undefined);
+    const pickedSidebarOrderTs = useNextSidebarOrder
+      ? (u.sidebarOrderUpdatedAt || prev.sidebarOrderUpdatedAt || '')
+      : (prev.sidebarOrderUpdatedAt || '');
+
     const merged = normalizeMasterAdminFields({
       ...prev,
       ...profileSrc,
@@ -336,7 +344,8 @@ function mergeUsersLists(existingUsers = [], incomingUsers = [], deletedIds = []
       isDefaultSeed: Boolean(credsSrc.isDefaultSeed),
       mustChangePassword: Boolean(credsSrc.mustChangePassword),
       isMasterAdmin: Boolean(prev.isMasterAdmin || profileSrc.isMasterAdmin || isProtectedMasterAdmin(prev) || isProtectedMasterAdmin(profileSrc)),
-      lastLoginAt: lastLoginB > lastLoginA ? lastLoginB : lastLoginA
+      lastLoginAt: lastLoginB > lastLoginA ? lastLoginB : lastLoginA,
+      ...(pickedSidebarOrder ? { sidebarOrder: pickedSidebarOrder, sidebarOrderUpdatedAt: pickedSidebarOrderTs } : {})
     });
     if (prev.id !== id) byId.delete(prev.id);
     if (prev.username && prev.username !== merged.username) byUsername.delete(prev.username);
@@ -924,6 +933,41 @@ app.post('/api/auth/elevate-admin', requireAuth, async (req, res) => {
   const admins = (store.userAccounts || []).filter(u => u && u.active !== false && u.role === 'admin');
   const matched = admins.some(a => verifyPasswordServer(a, pass));
   return res.json({ ok: matched });
+});
+
+app.post('/api/auth/preferences', requireAuth, async (req, res) => {
+  const rawOrder = Array.isArray(req.body?.sidebarOrder) ? req.body.sidebarOrder : null;
+  if (!rawOrder) {
+    return res.status(400).json({ ok: false, error: 'Lista de orden inválida.' });
+  }
+  const cleanOrder = Array.from(new Set(
+    rawOrder
+      .map(v => String(v || '').trim())
+      .filter(v => /^[A-Za-z0-9_-]{2,64}$/.test(v))
+  )).slice(0, 30);
+
+  const store = await hydrateUsersFromDrive(true);
+  const user = (store.userAccounts || []).find(
+    u => u.id === req.authUser.id || String(u.username || '').toUpperCase() === String(req.authUser.username).toUpperCase()
+  );
+  if (!user) {
+    return res.status(404).json({ ok: false, error: 'Usuario no encontrado.' });
+  }
+
+  const now = new Date().toISOString();
+  const reqTs = String(req.body?.updatedAt || '').trim();
+  const ts = reqTs && !Number.isNaN(Date.parse(reqTs)) ? reqTs : now;
+  user.sidebarOrder = cleanOrder;
+  user.sidebarOrderUpdatedAt = ts;
+  user.updatedAt = now;
+
+  writeSavedUsers(store);
+  const syncedToDrive = await syncUsersToDriveServer().catch(() => false);
+  return res.json({
+    ok: true,
+    syncedToDrive: Boolean(syncedToDrive),
+    user: sanitizeUser(user)
+  });
 });
 
 // =========================================================
